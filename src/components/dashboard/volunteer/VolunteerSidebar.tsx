@@ -12,13 +12,21 @@ type UserWithRole = {
 };
 
 const navigation = [
-  { label: "Overview", href: "/dashboard", icon: "⌂" },
+  {
+    label: "Overview",
+    href: "/dashboard",
+    icon: "⌂",
+  },
   {
     label: "All Donation Requests",
     href: "/dashboard/all-blood-donation-request",
     icon: "♡",
   },
-  { label: "My Profile", href: "/dashboard/profile", icon: "◉" },
+  {
+    label: "My Profile",
+    href: "/dashboard/profile",
+    icon: "◉",
+  },
 ];
 
 export default function VolunteerSidebar() {
@@ -35,31 +43,22 @@ export default function VolunteerSidebar() {
   };
 
   return (
-    <aside className="flex min-h-screen w-full shrink-0 flex-col border-r border-pink-100 bg-[#FFF1F3] text-gray-800 lg:sticky lg:top-0 lg:h-screen lg:w-72">
-      <div className="border-b border-pink-100 px-6 py-5">
-        <Link href="/" className="inline-flex items-center">
+    <aside className="flex min-h-screen w-full shrink-0 flex-col border-r border-gray-100 bg-white text-gray-800 lg:sticky lg:top-0 lg:h-screen lg:w-[280px]">
+      <div className="border-b border-gray-100 px-5 py-3">
+        <Link href="/" className="flex h-12 items-center">
           <Image
             src="/lifedrop-logo.png"
             alt="LifeDrop"
             width={180}
             height={55}
             priority
-            className="h-auto w-44 object-contain"
+            className="h-[104px] w-auto max-w-[460px] object-contain object-left"
           />
         </Link>
-
-        <div className="mt-0">
-          <h2 className="text-xl font-extrabold text-gray-900">
-            Volunteer Dashboard
-          </h2>
-          <p className="text-sm text-gray-500">
-            Support your community
-          </p>
-        </div>
       </div>
 
-      <div className="border-b border-pink-100 px-6 py-5">
-        <div className="flex items-center gap-3">
+      <div className="border-b border-gray-100 px-5 py-4">
+        <div className="flex items-center gap-3 rounded-xl bg-[#FFF5F6] p-3">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#C8102E] text-lg font-bold text-white">
             {user?.image ? (
               <img
@@ -72,7 +71,7 @@ export default function VolunteerSidebar() {
             )}
           </div>
 
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-bold text-gray-900">
               {user?.name || "Volunteer"}
             </p>
@@ -82,60 +81,74 @@ export default function VolunteerSidebar() {
           </div>
         </div>
 
-        <span className="mt-4 inline-block rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-bold capitalize text-[#C8102E]">
-          Volunteer
-        </span>
+        <div className="mt-3 flex items-center justify-between">
+          <span className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+            Account Role
+          </span>
+          <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-bold text-[#C8102E]">
+            Volunteer
+          </span>
+        </div>
       </div>
 
-      <nav className="flex-1 space-y-2 overflow-y-auto px-4 py-6">
-        <p className="mb-4 px-3 text-xs font-bold uppercase tracking-widest text-gray-400">
-          Volunteer Menu
+      <nav className="flex-1 overflow-y-auto px-4 py-5">
+        <p className="mb-3 px-3 text-[11px] font-bold uppercase tracking-[0.15em] text-gray-400">
+          Main Menu
         </p>
 
-        {navigation.map((item) => {
-          const active =
-            pathname === item.href ||
-            (item.href !== "/dashboard" &&
-              pathname.startsWith(`${item.href}/`));
+        <div className="space-y-1.5">
+          {navigation.map((item) => {
+            const active =
+              pathname === item.href ||
+              (item.href !== "/dashboard" &&
+                pathname.startsWith(`${item.href}/`));
 
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`flex min-h-[64px] items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition ${
-                active
-                  ? "bg-[#C8102E] text-white shadow-lg shadow-red-200"
-                  : "text-gray-600 hover:bg-white hover:text-[#C8102E]"
-              }`}
-            >
-              <span
-                className={`w-5 text-center text-lg ${
-                  active ? "text-white" : "text-gray-600"
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`group flex min-h-[48px] items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all duration-200 ${
+                  active
+                    ? "bg-[#C8102E] text-white shadow-md shadow-red-100"
+                    : "text-gray-600 hover:bg-[#FFF1F3] hover:text-[#C8102E]"
                 }`}
               >
-                {item.icon}
-              </span>
-              {item.label}
-            </Link>
-          );
-        })}
+                <span
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-lg transition ${
+                    active
+                      ? "bg-white/15 text-white"
+                      : "bg-gray-50 text-gray-500 group-hover:bg-white group-hover:text-[#C8102E]"
+                  }`}
+                >
+                  {item.icon}
+                </span>
+
+                <span className="flex-1">{item.label}</span>
+
+                {active && (
+                  <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                )}
+              </Link>
+            );
+          })}
+        </div>
       </nav>
 
-      <div className="border-t border-pink-100 p-4">
+      <div className="border-t border-gray-100 p-4">
         <Link
           href="/"
-          className="mb-2 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-gray-600 transition hover:bg-white hover:text-[#C8102E]"
+          className="mb-2 flex min-h-11 items-center gap-3 rounded-xl px-3.5 text-sm font-semibold text-gray-600 transition hover:bg-gray-50 hover:text-[#C8102E]"
         >
-          <span>⌂</span>
+          <span className="text-lg">⌂</span>
           Back to Home
         </Link>
 
         <button
           type="button"
           onClick={handleLogout}
-          className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-[#C8102E] transition hover:bg-red-100"
+          className="flex min-h-11 w-full items-center gap-3 rounded-xl bg-[#FFF1F3] px-3.5 text-sm font-semibold text-[#C8102E] transition hover:bg-red-100"
         >
-          <span>↪</span>
+          <span className="text-lg">↪</span>
           Logout
         </button>
       </div>
