@@ -2,9 +2,12 @@
 
 import { useState, type FormEvent } from "react";
 import { apiRequest } from "@/lib/api";
+import { authClient } from "@/lib/auth-client";
 import { toast } from "react-toastify";
 
 export default function ContactSection() {
+  const { data: session } = authClient.useSession();
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -24,6 +27,7 @@ export default function ContactSection() {
           name,
           email,
           message,
+          image: session?.user?.image || "",
         }),
       });
 
