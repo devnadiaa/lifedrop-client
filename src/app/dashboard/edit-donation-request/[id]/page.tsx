@@ -65,6 +65,12 @@ export default function EditDonationRequestPage() {
   const loadedRequestRef = useRef<string | null>(null);
 
   const requestId = params.id;
+  const role = (session?.user as { role?: string } | undefined)?.role?.toLowerCase();
+  const isAdmin = role === "admin";
+
+  const backLink = isAdmin
+    ? "/dashboard/all-blood-donation-request"
+    : "/dashboard/my-donation-requests";
 
   const loadRequest = useCallback(async () => {
     try {
@@ -83,10 +89,6 @@ export default function EditDonationRequestPage() {
         }
       );
 
-      if (result.success === false) {
-        throw new Error(result.message || "Could not load donation request.");
-      }
-
       const request =
         result.donationRequest ||
         result.request ||
@@ -94,13 +96,13 @@ export default function EditDonationRequestPage() {
           (item) => item._id === requestId
         );
 
-      if (!request) {
+      if (!result.success || !request) {
         throw new Error(result.message || "Donation request not found.");
       }
 
-      if (request.status !== "pending") {
+      if (!isAdmin && request.status !== "pending") {
         toast.error("Only pending requests can be edited.");
-        router.replace("/dashboard/my-donation-requests");
+        router.replace(backLink);
         return;
       }
 
@@ -114,7 +116,9 @@ export default function EditDonationRequestPage() {
         donationDate: request.donationDate
           ? request.donationDate.slice(0, 10)
           : "",
-        donationTime: request.donationTime || "",
+        donationTime: request.donationTime
+          ? request.donationTime.slice(0, 5)
+          : "",
         requestMessage: request.requestMessage || "",
       });
     } catch (error) {
@@ -123,10 +127,11 @@ export default function EditDonationRequestPage() {
           ? error.message
           : "Could not load donation request."
       );
+      router.replace(backLink);
     } finally {
       setLoading(false);
     }
-  }, [requestId, router]);
+  }, [requestId, isAdmin, router, backLink]);
 
   useEffect(() => {
     if (isPending || !session?.user || !requestId) return;
@@ -135,7 +140,7 @@ export default function EditDonationRequestPage() {
 
     loadedRequestRef.current = requestId;
     loadRequest();
-  }, [isPending, session, requestId, loadRequest]);
+  }, [isPending, session?.user, requestId, loadRequest]);
 
   const handleChange = (
     event: React.ChangeEvent<
@@ -152,6 +157,9 @@ export default function EditDonationRequestPage() {
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+
+    if (saving) return;
+
     setSaving(true);
 
     try {
@@ -162,20 +170,21 @@ export default function EditDonationRequestPage() {
         throw new Error("Authentication required.");
       }
 
-      const result = await apiRequest<RequestResponse>(
-        `/api/donation-requests/${requestId}`,
-        {
-          method: "PATCH",
-          token,
-          body: JSON.stringify(form),
-        }
-      );
+      const endpoint = isAdmin
+        ? `/api/donation-requests/manage/${requestId}`
+        : `/api/donation-requests/${requestId}`;
+
+      const result = await apiRequest<RequestResponse>(endpoint, {
+        method: "PATCH",
+        token,
+        body: JSON.stringify(form),
+      });
 
       toast.success(
         result.message || "Donation request updated successfully."
       );
 
-      router.push("/dashboard/my-donation-requests");
+      router.push(backLink);
     } catch (error) {
       toast.error(
         error instanceof Error
@@ -196,7 +205,7 @@ export default function EditDonationRequestPage() {
   }
 
   const inputClass =
-    "w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#C8102E] focus:ring-2 focus:ring-red-100";
+    "w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition focus:border-[#C8102E] focus:ring-2 focus:ring-red-100";
 
   const labelClass = "mb-2 block text-sm font-semibold text-gray-700";
 
@@ -204,10 +213,10 @@ export default function EditDonationRequestPage() {
     <div className="mx-auto max-w-4xl space-y-6">
       <div>
         <Link
-          href="/dashboard/my-donation-requests"
+          href={backLink}
           className="text-sm font-semibold text-[#C8102E] hover:underline"
         >
-          ← Back to My Requests
+          ← Back to Requests
         </Link>
 
         <h1 className="mt-4 text-2xl font-extrabold text-gray-900">
@@ -215,7 +224,7 @@ export default function EditDonationRequestPage() {
         </h1>
 
         <p className="mt-2 text-sm text-gray-500">
-          Update the information for your pending blood donation request.
+          Update the information for this blood donation request.
         </p>
       </div>
 
@@ -346,7 +355,7 @@ export default function EditDonationRequestPage() {
 
         <div className="flex flex-wrap justify-end gap-3 border-t border-gray-100 pt-5">
           <Link
-            href="/dashboard/my-donation-requests"
+            href={backLink}
             className="rounded-xl border border-gray-200 px-6 py-3 text-sm font-bold text-gray-600 hover:bg-gray-50"
           >
             Cancel

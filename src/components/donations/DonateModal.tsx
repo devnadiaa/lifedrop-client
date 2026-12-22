@@ -2,6 +2,8 @@ import type { DonationRequest } from "./DonationRequestCard";
 
 type DonateModalProps = {
   request: DonationRequest;
+  donorName: string;
+  donorEmail: string;
   onClose: () => void;
   onConfirm: () => void;
   isSubmitting: boolean;
@@ -9,6 +11,8 @@ type DonateModalProps = {
 
 export default function DonateModal({
   request,
+  donorName,
+  donorEmail,
   onClose,
   onConfirm,
   isSubmitting,
@@ -20,6 +24,16 @@ export default function DonateModal({
     month: "long",
     year: "numeric",
   });
+
+  const formattedTime = request.donationTime
+    ? new Date(
+        `2000-01-01T${request.donationTime}`
+      ).toLocaleTimeString("en-US", {
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+      })
+    : "";
 
   return (
     <div
@@ -50,7 +64,7 @@ export default function DonateModal({
           </p>
         </div>
 
-        <div className="p-6">
+        <div className="max-h-[75vh] overflow-y-auto p-6">
           <div className="rounded-2xl border border-gray-100 bg-gray-50 p-5">
             <div className="flex items-center gap-4">
               <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#C8102E] text-lg font-extrabold text-white">
@@ -107,9 +121,51 @@ export default function DonateModal({
                   </p>
 
                   <p className="mt-1 text-sm font-semibold text-gray-700">
-                    {request.donationTime}
+                    {formattedTime}
                   </p>
                 </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-6">
+            <h3 className="mb-4 text-base font-extrabold text-[#252525]">
+              Donor Information
+            </h3>
+
+            <div className="space-y-4">
+              <div>
+                <label
+                  htmlFor="donor-name"
+                  className="mb-2 block text-sm font-semibold text-gray-600"
+                >
+                  Donor Name
+                </label>
+
+                <input
+                  id="donor-name"
+                  type="text"
+                  value={donorName}
+                  readOnly
+                  className="w-full rounded-xl border border-gray-200 bg-gray-100 px-4 py-3 text-sm font-semibold text-gray-700 outline-none"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="donor-email"
+                  className="mb-2 block text-sm font-semibold text-gray-600"
+                >
+                  Donor Email
+                </label>
+
+                <input
+                  id="donor-email"
+                  type="email"
+                  value={donorEmail}
+                  readOnly
+                  className="w-full rounded-xl border border-gray-200 bg-gray-100 px-4 py-3 text-sm font-semibold text-gray-700 outline-none"
+                />
               </div>
             </div>
           </div>

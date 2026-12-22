@@ -72,6 +72,19 @@ export default function ContactSection() {
             </div>
 
             <div className="rounded-2xl bg-white p-5 shadow-sm">
+              <p className="font-bold text-[#C8102E]">📞 Contact Number</p>
+              <a
+                href="tel:+8801700000000"
+                className="mt-2 inline-block text-gray-600 transition hover:text-[#C8102E]"
+              >
+                +880 1700-000000
+              </a>
+              <p className="mt-1 text-xs text-gray-400">
+                Demo contact number
+              </p>
+            </div>
+
+            <div className="rounded-2xl bg-white p-5 shadow-sm">
               <p className="font-bold text-[#C8102E]">❤️ Our Mission</p>
               <p className="mt-2 text-gray-600">
                 Connecting blood donors with people in need.

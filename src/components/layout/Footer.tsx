@@ -1,47 +1,195 @@
+import Image from "next/image";
 import Link from "next/link";
+
+const quickLinks = [
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/#about" },
+  { label: "Donation Requests", href: "/donation-requests" },
+  { label: "Find Blood Donors", href: "/search-donors" },
+  { label: "Funding", href: "/funding" },
+];
+
+const usefulLinks = [
+  { label: "Become a Donor", href: "/register" },
+  { label: "How It Works", href: "/#how-it-works" },
+  { label: "Contact Us", href: "/#contact" },
+  { label: "Login", href: "/login" },
+];
+
+const socialLinks = [
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/your-page",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
+        <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V21h3.4Z" />
+      </svg>
+    ),
+  },
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/your-page",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5">
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" />
+      </svg>
+    ),
+  },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/company/your-page",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
+        <path d="M6.5 8.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM5 10h3v9H5v-9Zm5 0h2.9v1.2h.1a3.2 3.2 0 0 1 2.9-1.5c3.1 0 3.7 2 3.7 4.5V19h-3v-4.3c0-1 0-2.3-1.5-2.3s-1.8 1.1-1.8 2.2V19h-3v-9Z" />
+      </svg>
+    ),
+  },
+  {
+    name: "X",
+    href: "https://x.com/your-page",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
+        <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-7.5L5.5 22H2.3l7.3-8.4L1.8 2h6.5l4.4 6.9L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z" />
+      </svg>
+    ),
+  },
+];
 
 export default function Footer() {
   return (
-    <footer className="bg-[#252525] text-white">
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-3">
+    <footer className="bg-[#111827] text-white">
+      <div className="mx-auto max-w-7xl px-6 pb-8 pt-12">
+        <div className="grid items-start gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
+          <div>
+            <Link
+              href="/"
+              aria-label="LifeDrop Home"
+              className="inline-flex h-[72px] w-[236px] items-center justify-center rounded-xl bg-white p-1 shadow-[0_0_18px_rgba(255,255,255,0.25)]"
+            >
+              <Image
+                src="/lifedrop-logo.png"
+                alt="LifeDrop Logo"
+                width={240}
+                height={90}
+                className="h-[190%] w-[200%] translate-y-2 object-contain"
+              />
+            </Link>
 
-        <div>
-          <h2 className="text-2xl font-bold">
-            Life<span className="text-[#E63946]">Drop</span>
-          </h2>
+            <p className="mt-3 max-w-sm text-sm leading-7 text-gray-300">
+              Give Blood • Save Lives. Connecting generous blood donors with
+              people in need and building a healthier Bangladesh together.
+            </p>
 
-          <p className="mt-4 max-w-sm text-sm leading-7 text-gray-300">
-            Give Blood • Save Lives. Connecting blood donors with people
-            in need and building a healthier Bangladesh together.
-          </p>
-        </div>
+            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-red-400/20 bg-red-500/10 px-4 py-2 text-sm font-semibold text-red-300">
+              <span className="h-2 w-2 rounded-full bg-red-500" />
+              Every Drop Counts
+            </div>
 
-        <div>
-          <h3 className="mb-4 text-lg font-semibold">Quick Links</h3>
+            <div className="mt-5 flex items-center gap-3">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.name}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.name}
+                  title={social.name}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-gray-300 transition-all duration-200 hover:-translate-y-1 hover:border-red-400 hover:bg-[#E63946] hover:text-white"
+                >
+                  {social.icon}
+                </a>
+              ))}
+            </div>
+          </div>
 
-          <div className="flex flex-col gap-3 text-sm text-gray-300">
-            <Link href="/">Home</Link>
-            <Link href="/donation-requests">Donation Requests</Link>
-            <Link href="/search-donors">Find Blood Donors</Link>
-            <Link href="/funding">Funding</Link>
+          <div>
+            <h3 className="mb-6 text-lg font-bold">Quick Links</h3>
+
+            <ul className="space-y-4 text-sm text-gray-300">
+              {quickLinks.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    className="transition-colors duration-200 hover:text-[#F87171]"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="mb-6 text-lg font-bold">Useful Links</h3>
+
+            <ul className="space-y-4 text-sm text-gray-300">
+              {usefulLinks.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    className="transition-colors duration-200 hover:text-[#F87171]"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="mb-6 text-lg font-bold">Get In Touch</h3>
+
+            <div className="space-y-5 text-sm text-gray-300">
+              <div className="flex items-start gap-3">
+                <span className="text-lg text-[#F87171]">⌖</span>
+                <p className="leading-6">Dhaka, Bangladesh</p>
+              </div>
+
+              <a
+                href="mailto:info@lifedrop.com"
+                className="group inline-flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 transition-all duration-200 hover:border-red-400/40 hover:bg-red-500/10"
+              >
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-red-500/10 text-lg text-[#F87171] transition-colors group-hover:bg-[#E63946] group-hover:text-white">
+                  ✉
+                </span>
+
+                <span className="text-sm text-gray-300 transition-colors group-hover:text-white">
+                  info@lifedrop.com
+                </span>
+              </a>
+
+              <div className="flex items-start gap-3">
+                <span className="text-lg text-[#F87171]">♥</span>
+                <p className="leading-6">
+                  Connecting donors. Saving lives.
+                </p>
+              </div>
+            </div>
+
+            <Link
+              href="/register"
+              className="mt-7 inline-flex items-center gap-2 rounded-lg bg-[#E63946] px-5 py-3 text-sm font-bold text-white transition-all duration-200 hover:bg-[#C82333] hover:shadow-lg hover:shadow-red-900/30"
+            >
+              Join Our Community
+              <span>→</span>
+            </Link>
           </div>
         </div>
 
-        <div>
-          <h3 className="mb-4 text-lg font-semibold">Contact Us</h3>
+        <div className="mt-12 border-t border-white/10 pt-6">
+          <div className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
+            <p className="text-sm text-gray-400">
+              © {new Date().getFullYear()} LifeDrop. All rights reserved.
+            </p>
 
-          <div className="space-y-3 text-sm text-gray-300">
-            <p>Dhaka, Bangladesh</p>
-            <p>LifeDrop — Give Blood, Save Lives</p>
-            <a href="mailto:info@lifedrop.com">
-              info@lifedrop.com
-            </a>
+            <p className="text-sm font-medium text-gray-300">
+              Made with <span className="text-[#E63946]">♥</span> for a
+              healthier Bangladesh.
+            </p>
           </div>
         </div>
-      </div>
-
-      <div className="border-t border-gray-700 px-6 py-5 text-center text-sm text-gray-400">
-        © 2026 LifeDrop. All rights reserved.
       </div>
     </footer>
   );

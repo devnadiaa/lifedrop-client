@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import { apiRequest } from "@/lib/api";
 import { toast } from "react-toastify";
@@ -12,17 +13,25 @@ type DonationRequest = {
   recipientDistrict?: string;
   recipientUpazila?: string;
   hospitalName?: string;
+  fullAddress?: string;
   donationDate?: string;
   donationTime?: string;
+  requestMessage?: string;
   status: string;
+  requesterId?: string;
   requesterName?: string;
-  donorName?: string;
+  requesterEmail?: string;
+  donorId?: string | null;
+  donorName?: string | null;
+  donorEmail?: string | null;
+  createdAt?: string;
 };
 
 type RequestsResponse = {
   success: boolean;
   total: number;
   donationRequests: DonationRequest[];
+  message?: string;
 };
 
 const statusOptions = [
@@ -48,8 +57,49 @@ const getStatusStyle = (status: string) => {
   }
 };
 
+const formatDate = (date?: string) => {
+  if (!date) return "Not provided";
+
+  const parsedDate = new Date(`${date.slice(0, 10)}T00:00:00`);
+
+  if (Number.isNaN(parsedDate.getTime())) return date;
+
+  return parsedDate.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+};
+
+const formatTime = (time?: string) => {
+  if (!time) return "Time unavailable";
+
+  const value = time.trim();
+
+  const match24 = value.match(/^([01]\d|2[0-3]):([0-5]\d)$/);
+
+  if (match24) {
+    const hours = Number(match24[1]);
+    const minutes = match24[2];
+    const period = hours >= 12 ? "PM" : "AM";
+    const displayHours = hours % 12 || 12;
+
+    return `${displayHours}:${minutes} ${period}`;
+  }
+
+  const match12 = value.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+
+  if (match12) {
+    return `${Number(match12[1])}:${match12[2]} ${match12[3].toUpperCase()}`;
+  }
+
+  return value;
+};
+
 export default function AllBloodDonationRequestsPage() {
+  const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
+
   const user = session?.user as { role?: string } | undefined;
   const role = user?.role?.toLowerCase();
 
@@ -57,43 +107,74 @@ export default function AllBloodDonationRequestsPage() {
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState("all");
   const [updatingId, setUpdatingId] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [selectedRequest, setSelectedRequest] =
+    useState<DonationRequest | null>(null);
+  const [deleteTarget, setDeleteTarget] =
+    useState<DonationRequest | null>(null);
+
+  const loadRequests = useCallback(async () => {
+    try {
+      setLoading(true);
+
+      const tokenResult = await authClient.token();
+      const token = tokenResult.data?.token;
+
+      if (!token) {
+        throw new Error("Authentication required.");
+      }
+
+      const result = await apiRequest<RequestsResponse>(
+        "/api/donation-requests/manage/all",
+        {
+          token,
+          cache: "no-store",
+        }
+      );
+
+      setRequests(result.donationRequests || []);
+    } catch (error) {
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Could not load donation requests."
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
     if (isPending || !session?.user) return;
 
-    const loadRequests = async () => {
-      try {
-        const tokenResult = await authClient.token();
-        const token = tokenResult.data?.token;
-
-        if (!token) {
-          throw new Error("Authentication required.");
-        }
-
-        const endpoint =
-          filter === "all"
-            ? "/api/donation-requests/manage/all"
-            : `/api/donation-requests/manage/all?status=${filter}`;
-
-        const result = await apiRequest<RequestsResponse>(endpoint, {
-          token,
-          cache: "no-store",
-        });
-
-        setRequests(result.donationRequests || []);
-      } catch (error) {
-        toast.error(
-          error instanceof Error
-            ? error.message
-            : "Could not load donation requests."
-        );
-      } finally {
-        setLoading(false);
-      }
-    };
+    if (role !== "admin" && role !== "volunteer") {
+      setLoading(false);
+      return;
+    }
 
     loadRequests();
-  }, [filter, isPending, session]);
+  }, [isPending, session, role, loadRequests]);
+
+  const filteredRequests = useMemo(() => {
+    if (filter === "all") return requests;
+
+    return requests.filter((request) => request.status === filter);
+  }, [requests, filter]);
+
+  const counts = useMemo(
+    () => ({
+      all: requests.length,
+      pending: requests.filter((request) => request.status === "pending")
+        .length,
+      inprogress: requests.filter(
+        (request) => request.status === "inprogress"
+      ).length,
+      done: requests.filter((request) => request.status === "done").length,
+      canceled: requests.filter((request) => request.status === "canceled")
+        .length,
+    }),
+    [requests]
+  );
 
   const updateStatus = async (id: string, status: string) => {
     try {
@@ -106,18 +187,46 @@ export default function AllBloodDonationRequestsPage() {
         throw new Error("Authentication required.");
       }
 
-      await apiRequest(`/api/donation-requests/manage/${id}/status`, {
-        method: "PATCH",
-        token,
-        body: JSON.stringify({ status }),
-      });
+      const result = await apiRequest<{ success: boolean; message?: string }>(
+        `/api/donation-requests/manage/${id}/status`,
+        {
+          method: "PATCH",
+          token,
+          body: JSON.stringify({ status }),
+        }
+      );
 
-      toast.success("Request status updated.");
+      toast.success(result.message || "Request status updated.");
+
+      const updatedFields =
+        status === "pending"
+          ? {
+              donorId: null,
+              donorName: null,
+              donorEmail: null,
+            }
+          : {};
 
       setRequests((current) =>
         current.map((request) =>
-          request._id === id ? { ...request, status } : request
+          request._id === id
+            ? {
+                ...request,
+                status,
+                ...updatedFields,
+              }
+            : request
         )
+      );
+
+      setSelectedRequest((current) =>
+        current?._id === id
+          ? {
+              ...current,
+              status,
+              ...updatedFields,
+            }
+          : current
       );
     } catch (error) {
       toast.error(
@@ -128,12 +237,78 @@ export default function AllBloodDonationRequestsPage() {
     }
   };
 
-  const counts = {
-    all: requests.length,
-    pending: requests.filter((request) => request.status === "pending").length,
-    inprogress: requests.filter((request) => request.status === "inprogress").length,
-    done: requests.filter((request) => request.status === "done").length,
-    canceled: requests.filter((request) => request.status === "canceled").length,
+  const deleteRequest = async () => {
+    if (!deleteTarget) return;
+
+    try {
+      setDeletingId(deleteTarget._id);
+
+      const tokenResult = await authClient.token();
+      const token = tokenResult.data?.token;
+
+      if (!token) {
+        throw new Error("Authentication required.");
+      }
+
+      const result = await apiRequest<{ success: boolean; message?: string }>(
+        `/api/donation-requests/manage/${deleteTarget._id}`,
+        {
+          method: "DELETE",
+          token,
+        }
+      );
+
+      toast.success(result.message || "Donation request deleted.");
+
+      setRequests((current) =>
+        current.filter((request) => request._id !== deleteTarget._id)
+      );
+
+      if (selectedRequest?._id === deleteTarget._id) {
+        setSelectedRequest(null);
+      }
+
+      setDeleteTarget(null);
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : "Unable to delete request."
+      );
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
+  const handleEdit = (id: string) => {
+    router.push(`/dashboard/edit-donation-request/${id}`);
+  };
+
+  const getContactEmail = (request: DonationRequest) => {
+    if (
+      role !== "volunteer" ||
+      request.status !== "inprogress" ||
+      !request.donorEmail
+    ) {
+      return "";
+    }
+
+    const subject = encodeURIComponent(
+      `LifeDrop Blood Donation - ${request.recipientName || "Donation Request"}`
+    );
+
+    const body = encodeURIComponent(
+      `Hello ${request.donorName || "Donor"},\n\n` +
+        `I am contacting you regarding your confirmed blood donation through LifeDrop.\n\n` +
+        `Recipient: ${request.recipientName || "Not provided"}\n` +
+        `Blood Group: ${request.recipientBloodGroup || "Not provided"}\n` +
+        `Hospital: ${request.hospitalName || "Not provided"}\n` +
+        `Location: ${request.recipientUpazila || ""}, ${request.recipientDistrict || ""}\n` +
+        `Donation Date: ${formatDate(request.donationDate)}\n` +
+        `Donation Time: ${formatTime(request.donationTime)}\n\n` +
+        `Please let us know your availability and coordinate the donation details.\n\n` +
+        `Thank you,\nLifeDrop Volunteer Team`
+    );
+
+    return `mailto:${request.donorEmail}?subject=${subject}&body=${body}`;
   };
 
   if (isPending || loading) {
@@ -149,7 +324,7 @@ export default function AllBloodDonationRequestsPage() {
     );
   }
 
-  if (role !== "admin" && role !== "volunteer") {
+  if (!session?.user || (role !== "admin" && role !== "volunteer")) {
     return (
       <div className="rounded-2xl border border-red-100 bg-red-50 p-8 text-center">
         <p className="font-semibold text-red-700">Access denied.</p>
@@ -171,8 +346,9 @@ export default function AllBloodDonationRequestsPage() {
           </h1>
 
           <p className="mt-3 max-w-xl text-sm leading-7 text-gray-300 sm:text-base">
-            Manage donation requests, monitor their progress, and help connect
-            blood donors with people in need.
+            {role === "admin"
+              ? "Manage donation requests, review details, and monitor every donation."
+              : "Review donation requests and help connect blood donors with people in need."}
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -256,12 +432,21 @@ export default function AllBloodDonationRequestsPage() {
               Manage Requests
             </h2>
             <p className="mt-1 text-sm text-gray-500">
-              Review and update blood donation request statuses.
+              Review donation requests and their current status.
             </p>
           </div>
 
-          <div className="rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-600 shadow-sm">
-            Showing {requests.length} requests
+          <div className="flex items-center gap-3">
+            <div className="rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-600 shadow-sm">
+              Showing {filteredRequests.length} of {requests.length} requests
+            </div>
+
+            <button
+              onClick={loadRequests}
+              className="rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-bold text-gray-600 transition hover:bg-gray-50"
+            >
+              Refresh
+            </button>
           </div>
         </div>
 
@@ -269,10 +454,7 @@ export default function AllBloodDonationRequestsPage() {
           {statusOptions.map((option) => (
             <button
               key={option.value}
-              onClick={() => {
-                setLoading(true);
-                setFilter(option.value);
-              }}
+              onClick={() => setFilter(option.value)}
               className={`shrink-0 rounded-xl px-4 py-3 text-sm font-semibold transition ${
                 filter === option.value
                   ? "bg-[#C8102E] text-white shadow-md shadow-red-200"
@@ -295,7 +477,7 @@ export default function AllBloodDonationRequestsPage() {
             </p>
           </div>
 
-          {requests.length === 0 ? (
+          {filteredRequests.length === 0 ? (
             <div className="px-5 py-20 text-center">
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-red-50 text-3xl text-[#C8102E]">
                 ♥
@@ -310,7 +492,7 @@ export default function AllBloodDonationRequestsPage() {
             </div>
           ) : (
             <div className="divide-y divide-gray-100">
-              {requests.map((request) => (
+              {filteredRequests.map((request) => (
                 <article
                   key={request._id}
                   className="p-5 transition hover:bg-gray-50/70 sm:p-6"
@@ -324,7 +506,8 @@ export default function AllBloodDonationRequestsPage() {
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-3">
                           <h3 className="text-base font-extrabold text-gray-900">
-                            {request.recipientName || request.requesterName || "Recipient information unavailable"}
+                            {request.recipientName ||
+                              "Recipient information unavailable"}
                           </h3>
 
                           <span
@@ -356,49 +539,95 @@ export default function AllBloodDonationRequestsPage() {
 
                           <div className="flex items-start gap-2">
                             <span className="text-[#C8102E]">▦</span>
-                            <span>{request.donationDate || "Date unavailable"}</span>
+                            <span>{formatDate(request.donationDate)}</span>
                           </div>
 
                           <div className="flex items-start gap-2">
                             <span className="text-[#C8102E]">◷</span>
-                            <span>{request.donationTime || "Time unavailable"}</span>
+                            <span>{formatTime(request.donationTime)}</span>
                           </div>
+                        </div>
+
+                        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-gray-500">
+                          <span>
+                            Requested by:{" "}
+                            <strong className="text-gray-700">
+                              {request.requesterName || "Not available"}
+                            </strong>
+                          </span>
+
+                          {request.donorName && (
+                            <span>
+                              Donor:{" "}
+                              <strong className="text-gray-700">
+                                {request.donorName}
+                              </strong>
+                            </span>
+                          )}
                         </div>
                       </div>
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2 xl:justify-end">
-                      {role === "admin" && request.status !== "done" && (
+                      <button
+                        onClick={() => setSelectedRequest(request)}
+                        className="rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-xs font-bold text-gray-700 transition hover:border-red-200 hover:bg-red-50 hover:text-[#C8102E]"
+                      >
+                        View
+                      </button>
+
+                      {role === "admin" && (
                         <>
-                          {request.status !== "inprogress" && (
+                          {["pending", "inprogress"].includes(request.status) && (
                             <button
-                              disabled={updatingId === request._id}
-                              onClick={() =>
-                                updateStatus(request._id, "inprogress")
-                              }
-                              className="rounded-xl bg-blue-50 px-4 py-2.5 text-xs font-bold text-blue-700 transition hover:bg-blue-100 disabled:opacity-50"
+                              onClick={() => handleEdit(request._id)}
+                              className="rounded-xl bg-blue-50 px-4 py-2.5 text-xs font-bold text-blue-700 transition hover:bg-blue-100"
                             >
-                              In Progress
+                              Edit
                             </button>
                           )}
 
                           <button
-                            disabled={updatingId === request._id}
-                            onClick={() => updateStatus(request._id, "done")}
-                            className="rounded-xl bg-green-50 px-4 py-2.5 text-xs font-bold text-green-700 transition hover:bg-green-100 disabled:opacity-50"
+                            onClick={() => setDeleteTarget(request)}
+                            className="rounded-xl bg-red-50 px-4 py-2.5 text-xs font-bold text-[#C8102E] transition hover:bg-red-100"
                           >
-                            Done
+                            Delete
                           </button>
 
-                          {request.status !== "canceled" && (
+                          {request.status === "inprogress" && (
+                            <>
+                              <button
+                                disabled={updatingId === request._id}
+                                onClick={() =>
+                                  updateStatus(request._id, "done")
+                                }
+                                className="rounded-xl bg-green-50 px-4 py-2.5 text-xs font-bold text-green-700 transition hover:bg-green-100 disabled:opacity-50"
+                              >
+                                Done
+                              </button>
+
+                              <button
+                                disabled={updatingId === request._id}
+                                onClick={() =>
+                                  updateStatus(request._id, "canceled")
+                                }
+                                className="rounded-xl bg-red-50 px-4 py-2.5 text-xs font-bold text-[#C8102E] transition hover:bg-red-100 disabled:opacity-50"
+                              >
+                                Cancel
+                              </button>
+                            </>
+                          )}
+
+                          {(request.status === "inprogress" ||
+                            request.status === "canceled") && (
                             <button
                               disabled={updatingId === request._id}
                               onClick={() =>
-                                updateStatus(request._id, "canceled")
+                                updateStatus(request._id, "pending")
                               }
-                              className="rounded-xl bg-red-50 px-4 py-2.5 text-xs font-bold text-[#C8102E] transition hover:bg-red-100 disabled:opacity-50"
+                              className="rounded-xl bg-amber-50 px-4 py-2.5 text-xs font-bold text-amber-700 transition hover:bg-amber-100 disabled:opacity-50"
                             >
-                              Cancel
+                              Reset
                             </button>
                           )}
                         </>
@@ -409,7 +638,9 @@ export default function AllBloodDonationRequestsPage() {
                           <>
                             <button
                               disabled={updatingId === request._id}
-                              onClick={() => updateStatus(request._id, "done")}
+                              onClick={() =>
+                                updateStatus(request._id, "done")
+                              }
                               className="rounded-xl bg-green-50 px-4 py-2.5 text-xs font-bold text-green-700 transition hover:bg-green-100 disabled:opacity-50"
                             >
                               Done
@@ -440,6 +671,159 @@ export default function AllBloodDonationRequestsPage() {
           )}
         </div>
       </section>
+
+      {selectedRequest && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+          onClick={() => setSelectedRequest(null)}
+        >
+          <div
+            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl sm:p-8"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4 border-b border-gray-100 pb-5">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-[#C8102E]">
+                  LifeDrop Request Details
+                </p>
+                <h2 className="mt-2 text-xl font-extrabold text-gray-900">
+                  {selectedRequest.recipientName || "Donation Request"}
+                </h2>
+                <span
+                  className={`mt-3 inline-flex rounded-full px-3 py-1 text-xs font-bold capitalize ring-1 ${getStatusStyle(selectedRequest.status)}`}
+                >
+                  {selectedRequest.status === "inprogress"
+                    ? "In Progress"
+                    : selectedRequest.status}
+                </span>
+              </div>
+
+              <button
+                onClick={() => setSelectedRequest(null)}
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gray-100 text-xl text-gray-600 hover:bg-gray-200"
+                aria-label="Close details"
+              >
+                ×
+              </button>
+            </div>
+
+            <div className="mt-6 grid gap-5 sm:grid-cols-2">
+              {[
+                ["Blood Group", selectedRequest.recipientBloodGroup],
+                ["Hospital", selectedRequest.hospitalName],
+                ["District", selectedRequest.recipientDistrict],
+                ["Upazila", selectedRequest.recipientUpazila],
+                ["Donation Date", formatDate(selectedRequest.donationDate)],
+                ["Donation Time", formatTime(selectedRequest.donationTime)],
+                ["Requester Name", selectedRequest.requesterName],
+                ...(role === "admin"
+                  ? [["Requester Email", selectedRequest.requesterEmail]]
+                  : []),
+                ["Donor Name", selectedRequest.donorName],
+                ...(role === "admin" || role === "volunteer"
+                  ? [["Donor Email", selectedRequest.donorEmail]]
+                  : []),
+              ].map(([label, value]) => (
+                <div key={label} className="rounded-xl bg-gray-50 p-4">
+                  <p className="text-xs font-semibold text-gray-500">
+                    {label}
+                  </p>
+                  <p className="mt-1 break-words text-sm font-bold text-gray-900">
+                    {value || "Not available"}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            {role === "volunteer" &&
+              selectedRequest.status === "inprogress" &&
+              selectedRequest.donorEmail && (
+                <div className="mt-5 rounded-xl border border-blue-100 bg-blue-50 p-5">
+                  <h3 className="font-bold text-blue-900">Contact Donor</h3>
+                  <p className="mt-1 text-sm leading-6 text-blue-800">
+                    Contact the donor to coordinate the donation and confirm
+                    availability.
+                  </p>
+
+                  <a
+                    href={getContactEmail(selectedRequest)}
+                    className="mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-[#C8102E] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#A30D25]"
+                  >
+                    <span>✉</span>
+                    Contact Donor
+                  </a>
+                </div>
+              )}
+
+            <div className="mt-5 rounded-xl bg-gray-50 p-4">
+              <p className="text-xs font-semibold text-gray-500">
+                Full Address
+              </p>
+              <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-gray-800">
+                {selectedRequest.fullAddress || "Not provided"}
+              </p>
+            </div>
+
+            <div className="mt-4 rounded-xl bg-gray-50 p-4">
+              <p className="text-xs font-semibold text-gray-500">
+                Additional Message
+              </p>
+              <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-gray-800">
+                {selectedRequest.requestMessage || "No additional message"}
+              </p>
+            </div>
+
+            <div className="mt-6 flex justify-end">
+              <button
+                onClick={() => setSelectedRequest(null)}
+                className="rounded-xl bg-[#C8102E] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#A30D25]"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {deleteTarget && (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 p-4">
+          <div className="w-full max-w-md rounded-3xl bg-white p-7 shadow-2xl">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-2xl text-[#C8102E]">
+              !
+            </div>
+
+            <h2 className="mt-5 text-center text-xl font-extrabold text-gray-900">
+              Delete Donation Request?
+            </h2>
+
+            <p className="mt-3 text-center text-sm leading-6 text-gray-500">
+              Are you sure you want to delete the request for{" "}
+              <strong className="text-gray-800">
+                {deleteTarget.recipientName || "this recipient"}
+              </strong>
+              ? This action cannot be undone.
+            </p>
+
+            <div className="mt-7 flex justify-center gap-3">
+              <button
+                disabled={deletingId !== null}
+                onClick={() => setDeleteTarget(null)}
+                className="rounded-xl border border-gray-200 px-5 py-3 text-sm font-bold text-gray-600 hover:bg-gray-50 disabled:opacity-50"
+              >
+                Keep Request
+              </button>
+
+              <button
+                disabled={deletingId !== null}
+                onClick={deleteRequest}
+                className="rounded-xl bg-[#C8102E] px-5 py-3 text-sm font-bold text-white hover:bg-[#A30D25] disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {deletingId ? "Deleting..." : "Delete Request"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

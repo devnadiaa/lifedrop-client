@@ -1,5 +1,6 @@
 type DonationRequest = {
   _id: string;
+  requesterId: string;
   recipientName: string;
   recipientBloodGroup: string;
   recipientDistrict: string;
@@ -30,6 +31,25 @@ export default function DonationRequestCard({
     month: "short",
     year: "numeric",
   });
+
+  const formatTime = (time: string) => {
+    if (!time) return "Time unavailable";
+
+    const value = time.trim();
+    const match = value.match(/^(\d{1,2}):(\d{2})(?::\d{2})?$/);
+
+    if (!match) return value;
+
+    const hours = Number(match[1]);
+    const minutes = match[2];
+
+    if (hours > 23 || hours < 0) return value;
+
+    const period = hours >= 12 ? "PM" : "AM";
+    const formattedHours = hours % 12 || 12;
+
+    return `${formattedHours}:${minutes} ${period}`;
+  };
 
   return (
     <article className="group flex h-full flex-col rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-red-100 hover:shadow-xl sm:p-6">
@@ -101,7 +121,7 @@ export default function DonationRequestCard({
             </p>
 
             <p className="mt-1 text-sm font-semibold text-gray-700">
-              {request.donationTime}
+              {formatTime(request.donationTime)}
             </p>
           </div>
         </div>

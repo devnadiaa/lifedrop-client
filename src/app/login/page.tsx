@@ -3,13 +3,10 @@
 import { useState, FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { authClient } from "@/lib/auth-client";
 
 export default function LoginPage() {
-  const router = useRouter();
-
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -18,14 +15,16 @@ export default function LoginPage() {
   const handleLogin = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
+    if (loading) return;
+
     if (!email.trim() || !password) {
       toast.error("Please enter your email and password.");
       return;
     }
 
-    try {
-      setLoading(true);
+    setLoading(true);
 
+    try {
       const { data, error } = await authClient.signIn.email({
         email: email.trim(),
         password,
@@ -33,17 +32,26 @@ export default function LoginPage() {
 
       if (error) {
         toast.error(error.message || "Login failed. Please try again.");
+        setLoading(false);
         return;
       }
 
-      if (data) {
-        toast.success("Login successful! Welcome to LifeDrop.");
-        router.push("/");
-        router.refresh();
+      if (!data) {
+        toast.error("Login failed. Please try again.");
+        setLoading(false);
+        return;
       }
-    } catch {
-      toast.error("Something went wrong. Please try again.");
-    } finally {
+
+      toast.success("Login successful! Welcome to LifeDrop.");
+
+      window.location.assign("/dashboard");
+    } catch (error) {
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again."
+      );
+
       setLoading(false);
     }
   };
@@ -139,7 +147,8 @@ export default function LoginPage() {
                 placeholder="Enter your email address"
                 autoComplete="email"
                 required
-                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3.5 text-sm outline-none transition focus:border-[#C8102E] focus:ring-2 focus:ring-red-100"
+                disabled={loading}
+                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3.5 text-sm outline-none transition focus:border-[#C8102E] focus:ring-2 focus:ring-red-100 disabled:bg-gray-50"
               />
             </div>
 
@@ -160,13 +169,15 @@ export default function LoginPage() {
                   placeholder="Enter your password"
                   autoComplete="current-password"
                   required
-                  className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3.5 pr-20 text-sm outline-none transition focus:border-[#C8102E] focus:ring-2 focus:ring-red-100"
+                  disabled={loading}
+                  className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3.5 pr-20 text-sm outline-none transition focus:border-[#C8102E] focus:ring-2 focus:ring-red-100 disabled:bg-gray-50"
                 />
 
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-[#C8102E] hover:underline"
+                  disabled={loading}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-[#C8102E] hover:underline disabled:opacity-50"
                 >
                   {showPassword ? "Hide" : "Show"}
                 </button>

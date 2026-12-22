@@ -23,6 +23,11 @@ const navigation = [
     icon: "♡",
   },
   {
+    label: "My Donation History",
+    href: "/dashboard/my-donation-history",
+    icon: "♥",
+  },
+  {
     label: "Create Donation Request",
     href: "/dashboard/create-donation-request",
     icon: "＋",

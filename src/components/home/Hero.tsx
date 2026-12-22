@@ -1,7 +1,13 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { authClient } from "@/lib/auth-client";
 
 export default function Hero() {
+  const { data: session, isPending } = authClient.useSession();
+  const isLoggedIn = Boolean(session?.user);
+
   return (
     <section className="bg-white px-4 py-5 sm:px-6 lg:px-8">
       <div className="mx-auto grid max-w-7xl overflow-hidden rounded-[28px] border border-gray-100 bg-[#FFF1F3] shadow-sm md:min-h-[390px] md:grid-cols-[0.9fr_1.1fr]">
@@ -33,10 +39,20 @@ export default function Hero() {
 
             <div className="mt-5 flex flex-wrap items-center gap-4">
               <Link
-                href="/register"
-                className="inline-flex items-center justify-center gap-3 rounded-full bg-[#C8102E] px-8 py-3 text-base font-bold text-white shadow-lg shadow-red-200 transition duration-300 hover:-translate-y-1 hover:bg-[#A50D25] hover:shadow-xl"
+                href={isPending ? "#" : isLoggedIn ? "/dashboard" : "/register"}
+                onClick={(event) => {
+                  if (isPending) event.preventDefault();
+                }}
+                aria-disabled={isPending}
+                className={`inline-flex items-center justify-center gap-3 rounded-full bg-[#C8102E] px-8 py-3 text-base font-bold text-white shadow-lg shadow-red-200 transition duration-300 hover:-translate-y-1 hover:bg-[#A50D25] hover:shadow-xl ${
+                  isPending ? "pointer-events-none opacity-70" : ""
+                }`}
               >
-                Join as a Donor
+                {isPending
+                  ? "Please wait..."
+                  : isLoggedIn
+                    ? "Go to Dashboard"
+                    : "Join as a Donor"}
                 <span className="text-xl">→</span>
               </Link>
 

@@ -34,6 +34,15 @@ export default function FeaturedSection() {
     useState<DonationRequest | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const currentUserId = session?.user?.id;
+  const donorName = session?.user?.name || "";
+  const donorEmail = session?.user?.email || "";
+
+  const isRequestOwner = Boolean(
+    currentUserId &&
+      selectedRequest?.requesterId === currentUserId
+  );
+
   const loadRequests = useCallback(async () => {
     try {
       setIsLoading(true);
@@ -60,12 +69,29 @@ export default function FeaturedSection() {
   }, [loadRequests]);
 
   const handleDonate = (request: DonationRequest) => {
+    if (
+      currentUserId &&
+      request.requesterId === currentUserId
+    ) {
+      toast.error("You cannot donate to your own request.");
+      return;
+    }
+
     setSelectedRequest(null);
     setDonateRequest(request);
   };
 
   const handleConfirmDonation = async () => {
     if (!donateRequest) {
+      return;
+    }
+
+    if (
+      currentUserId &&
+      donateRequest.requesterId === currentUserId
+    ) {
+      toast.error("You cannot donate to your own request.");
+      setDonateRequest(null);
       return;
     }
 
@@ -234,12 +260,15 @@ export default function FeaturedSection() {
           onClose={() => setSelectedRequest(null)}
           onDonate={handleDonate}
           isLoggedIn={Boolean(session?.user)}
+          isRequestOwner={isRequestOwner}
         />
       )}
 
       {donateRequest && (
         <DonateModal
           request={donateRequest}
+          donorName={donorName}
+          donorEmail={donorEmail}
           onClose={() => setDonateRequest(null)}
           onConfirm={handleConfirmDonation}
           isSubmitting={isSubmitting}

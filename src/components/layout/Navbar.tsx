@@ -43,13 +43,16 @@ export default function Navbar() {
   };
 
   const handleLogout = async () => {
-    await authClient.signOut();
+    try {
+      await authClient.signOut();
 
-    setUserMenuOpen(false);
-    setMenuOpen(false);
+      setUserMenuOpen(false);
+      setMenuOpen(false);
 
-    router.push("/login");
-    router.refresh();
+      window.location.replace("/login");
+    } catch {
+      console.error("Logout failed.");
+    }
   };
 
   const closeMenus = () => {

@@ -3,15 +3,12 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { toast } from "react-toastify";
-import { authClient } from "@/lib/auth-client";
+import { useRouter } from "next/navigation";
 import { apiRequest } from "@/lib/api";
 import DonationRequestCard, {
   type DonationRequest,
 } from "@/components/donations/DonationRequestCard";
 import DonationRequestFilters from "@/components/donations/DonationRequestFilters";
-import DonationRequestDetails from "@/components/donations/DonationRequestDetails";
-import DonateModal from "@/components/donations/DonateModal";
 
 type DonationRequestsResponse = {
   success: boolean;
@@ -19,14 +16,8 @@ type DonationRequestsResponse = {
   donationRequests: DonationRequest[];
 };
 
-type DonateResponse = {
-  success: boolean;
-  message: string;
-};
-
 export default function DonationRequestsPage() {
-  const { data: session, isPending: sessionPending } =
-    authClient.useSession();
+  const router = useRouter();
 
   const [requests, setRequests] = useState<DonationRequest[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -34,11 +25,6 @@ export default function DonationRequestsPage() {
   const [search, setSearch] = useState("");
   const [bloodGroup, setBloodGroup] = useState("");
   const [district, setDistrict] = useState("");
-  const [selectedRequest, setSelectedRequest] =
-    useState<DonationRequest | null>(null);
-  const [donateRequest, setDonateRequest] =
-    useState<DonationRequest | null>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const loadRequests = useCallback(async () => {
     try {
@@ -97,61 +83,16 @@ export default function DonationRequestsPage() {
     setDistrict("");
   };
 
-  const handleDonate = (request: DonationRequest) => {
-    setSelectedRequest(null);
-    setDonateRequest(request);
-  };
-
-  const handleConfirmDonation = async () => {
-    if (!donateRequest) {
-      return;
-    }
-
-    try {
-      setIsSubmitting(true);
-
-      const { data, error } = await authClient.token();
-
-      if (error || !data?.token) {
-        toast.error("Your session has expired. Please log in again.");
-        return;
-      }
-
-      const result = await apiRequest<DonateResponse>(
-        `/api/donation-requests/${donateRequest._id}/donate`,
-        {
-          method: "POST",
-          token: data.token,
-        }
-      );
-
-      toast.success(
-        result.message ||
-          "You have successfully accepted this donation request."
-      );
-
-      setDonateRequest(null);
-      await loadRequests();
-    } catch (error) {
-      const message =
-        error instanceof Error
-          ? error.message
-          : "Unable to accept this donation request.";
-
-      toast.error(message);
-    } finally {
-      setIsSubmitting(false);
-    }
+  const handleViewDetails = (request: DonationRequest) => {
+    router.push(`/donation-requests/${request._id}`);
   };
 
   const hasFilters = Boolean(search || bloodGroup || district);
 
   return (
     <main className="min-h-screen bg-[#F8F8FA] pb-20">
-      {/* Hero Section */}
       <section className="px-4 py-6 sm:px-6 lg:px-8">
         <div className="relative mx-auto grid max-w-7xl overflow-hidden rounded-[28px] bg-gradient-to-br from-[#A50D25] via-[#C8102E] to-[#E63946] shadow-sm md:min-h-[390px] md:grid-cols-[0.95fr_1.05fr]">
-          {/* Abstract Background Shapes */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
             <div className="absolute -right-12 top-8 h-64 w-64 rotate-45 border-[35px] border-white/[0.07]" />
 
@@ -164,7 +105,6 @@ export default function DonationRequestsPage() {
             <div className="absolute right-[20%] top-[25%] h-[55%] w-[20%] rotate-[-25deg] bg-[#FFE0E5]/[0.08] blur-2xl" />
           </div>
 
-          {/* Left Content */}
           <div className="relative z-10 flex flex-col justify-center px-6 py-9 sm:py-10 sm:pl-10 sm:pr-8 lg:py-10 lg:pl-16 lg:pr-6">
             <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-white backdrop-blur-sm">
               <span className="h-2 w-2 rounded-full bg-white" />
@@ -200,7 +140,6 @@ export default function DonationRequestsPage() {
               </Link>
             </div>
 
-            {/* Statistics */}
             <div className="mt-6 grid max-w-sm grid-cols-2 gap-3">
               <div className="rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur-sm">
                 <p className="text-3xl font-black text-white">
@@ -222,16 +161,13 @@ export default function DonationRequestsPage() {
             </div>
           </div>
 
-          {/* Right Image */}
           <div className="relative flex min-h-[260px] items-center justify-center sm:min-h-[320px] md:min-h-full">
-            {/* White Glow */}
             <div className="pointer-events-none absolute inset-[10%] rotate-[-12deg] bg-white/20 blur-[100px]" />
 
             <div className="pointer-events-none absolute right-[8%] top-[15%] h-[65%] w-[65%] rotate-[20deg] bg-white/15 blur-[90px]" />
 
             <div className="pointer-events-none absolute bottom-[12%] right-[15%] h-[55%] w-[70%] rotate-[-18deg] bg-[#FFE0E5]/20 blur-[80px]" />
 
-            {/* Geometric Decorations */}
             <div className="pointer-events-none absolute right-[12%] top-[12%] h-20 w-20 rotate-45 border-[10px] border-white/15" />
 
             <div className="pointer-events-none absolute bottom-[12%] left-[8%] h-16 w-16 rotate-[25deg] border-[8px] border-[#FFE0E5]/20" />
@@ -248,7 +184,6 @@ export default function DonationRequestsPage() {
         </div>
       </section>
 
-      {/* Donation Requests */}
       <section
         id="requests"
         className="mx-auto max-w-7xl scroll-mt-24 px-5 pt-14 sm:px-8 lg:pt-20"
@@ -383,7 +318,7 @@ export default function DonationRequestsPage() {
                 <DonationRequestCard
                   key={request._id}
                   request={request}
-                  onViewDetails={setSelectedRequest}
+                  onViewDetails={handleViewDetails}
                 />
               ))}
             </div>
@@ -391,7 +326,6 @@ export default function DonationRequestsPage() {
         </div>
       </section>
 
-      {/* Bottom CTA */}
       <section className="mx-auto mt-20 max-w-7xl px-5 sm:px-8">
         <div className="overflow-hidden rounded-3xl bg-[#FFF1F3] px-6 py-10 sm:px-10 sm:py-12">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
@@ -419,28 +353,6 @@ export default function DonationRequestsPage() {
           </div>
         </div>
       </section>
-
-      {/* Request Details Modal */}
-      {selectedRequest && (
-        <DonationRequestDetails
-          request={selectedRequest}
-          onClose={() => setSelectedRequest(null)}
-          onDonate={handleDonate}
-          isLoggedIn={Boolean(session?.user)}
-        />
-      )}
-
-      {/* Donate Confirmation Modal */}
-      {donateRequest && (
-        <DonateModal
-          request={donateRequest}
-          onClose={() => setDonateRequest(null)}
-          onConfirm={handleConfirmDonation}
-          isSubmitting={isSubmitting}
-        />
-      )}
-
-      {sessionPending && null}
     </main>
   );
 }
