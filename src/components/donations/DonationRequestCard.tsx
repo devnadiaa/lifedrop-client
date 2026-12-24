@@ -52,13 +52,13 @@ export default function DonationRequestCard({
   };
 
   return (
-    <article className="group flex h-full flex-col rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-red-100 hover:shadow-xl sm:p-6">
+    <article className="group flex h-full flex-col rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-red-100 hover:shadow-xl dark:border-gray-700 dark:bg-[#252525] dark:hover:border-red-900 sm:p-6">
       <div className="flex items-start justify-between gap-3">
-        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#FFF1F3] text-xl font-extrabold text-[#C8102E]">
+        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#FFF1F3] text-xl font-extrabold text-[#C8102E] dark:bg-[#351b20]">
           {request.recipientBloodGroup}
         </div>
 
-        <span className="rounded-full bg-green-50 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-green-700">
+        <span className="rounded-full bg-green-50 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-green-700 dark:bg-green-900/30 dark:text-green-300">
           {request.status}
         </span>
       </div>
@@ -68,18 +68,18 @@ export default function DonationRequestCard({
           Blood Donation Request
         </p>
 
-        <h3 className="mt-2 text-xl font-extrabold text-[#252525] transition group-hover:text-[#C8102E]">
+        <h3 className="mt-2 text-xl font-extrabold text-[#252525] transition group-hover:text-[#C8102E] dark:text-white">
           {request.recipientName}
         </h3>
 
-        <p className="mt-2 text-sm leading-6 text-gray-500">
+        <p className="mt-2 text-sm leading-6 text-gray-500 dark:text-gray-400">
           {request.hospitalName}
         </p>
       </div>
 
-      <div className="my-5 space-y-3 border-y border-gray-100 py-5">
+      <div className="my-5 space-y-3 border-y border-gray-100 py-5 dark:border-gray-700">
         <div className="flex items-start gap-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-50 text-[#C8102E]">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-50 text-[#C8102E] dark:bg-[#351b20]">
             📍
           </span>
 
@@ -88,14 +88,14 @@ export default function DonationRequestCard({
               Location
             </p>
 
-            <p className="mt-1 text-sm font-semibold text-gray-700">
+            <p className="mt-1 text-sm font-semibold text-gray-700 dark:text-gray-300">
               {request.recipientUpazila}, {request.recipientDistrict}
             </p>
           </div>
         </div>
 
         <div className="flex items-start gap-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-50 text-[#C8102E]">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-50 text-[#C8102E] dark:bg-[#351b20]">
             📅
           </span>
 
@@ -104,14 +104,14 @@ export default function DonationRequestCard({
               Donation Date
             </p>
 
-            <p className="mt-1 text-sm font-semibold text-gray-700">
+            <p className="mt-1 text-sm font-semibold text-gray-700 dark:text-gray-300">
               {formattedDate}
             </p>
           </div>
         </div>
 
         <div className="flex items-start gap-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-50 text-[#C8102E]">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-50 text-[#C8102E] dark:bg-[#351b20]">
             🕒
           </span>
 
@@ -120,7 +120,7 @@ export default function DonationRequestCard({
               Required Time
             </p>
 
-            <p className="mt-1 text-sm font-semibold text-gray-700">
+            <p className="mt-1 text-sm font-semibold text-gray-700 dark:text-gray-300">
               {formatTime(request.donationTime)}
             </p>
           </div>
@@ -128,7 +128,7 @@ export default function DonationRequestCard({
       </div>
 
       {request.requestMessage && (
-        <p className="mb-5 line-clamp-2 text-sm leading-6 text-gray-500">
+        <p className="mb-5 line-clamp-2 text-sm leading-6 text-gray-500 dark:text-gray-400">
           {request.requestMessage}
         </p>
       )}

@@ -32,15 +32,21 @@ export default function DonationRequestFilters({
 }: DonationRequestFiltersProps) {
   const hasFilters = Boolean(search || bloodGroup || district);
 
+  const inputClass =
+    "w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition focus:border-[#C8102E] focus:bg-white focus:ring-2 focus:ring-red-100 dark:border-gray-600 dark:bg-[#303030] dark:text-gray-200 dark:focus:bg-[#383838] dark:focus:ring-red-900";
+
+  const labelClass =
+    "mb-2 block text-sm font-semibold text-gray-700 dark:text-gray-300";
+
   return (
-    <section className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:p-6">
+    <section className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm dark:border-gray-700 dark:bg-[#252525] sm:p-6">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-extrabold text-[#252525]">
+          <h2 className="text-lg font-extrabold text-[#252525] dark:text-white">
             Find Blood Requests
           </h2>
 
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
             Search and filter requests to find someone you can help.
           </p>
         </div>
@@ -49,7 +55,7 @@ export default function DonationRequestFilters({
           <button
             type="button"
             onClick={onClear}
-            className="text-sm font-bold text-[#C8102E] transition hover:text-[#A50D25]"
+            className="text-sm font-bold text-[#C8102E] transition hover:text-[#A50D25] dark:text-red-400 dark:hover:text-red-300"
           >
             Clear Filters
           </button>
@@ -58,10 +64,7 @@ export default function DonationRequestFilters({
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <div className="md:col-span-1">
-          <label
-            htmlFor="request-search"
-            className="mb-2 block text-sm font-semibold text-gray-700"
-          >
+          <label htmlFor="request-search" className={labelClass}>
             Search
           </label>
 
@@ -76,16 +79,13 @@ export default function DonationRequestFilters({
               value={search}
               onChange={(event) => onSearchChange(event.target.value)}
               placeholder="Recipient or hospital name"
-              className="w-full rounded-xl border border-gray-200 bg-gray-50 py-3 pl-11 pr-4 text-sm outline-none transition focus:border-[#C8102E] focus:bg-white focus:ring-2 focus:ring-red-100"
+              className={`${inputClass} pl-11 pr-4`}
             />
           </div>
         </div>
 
         <div>
-          <label
-            htmlFor="blood-filter"
-            className="mb-2 block text-sm font-semibold text-gray-700"
-          >
+          <label htmlFor="blood-filter" className={labelClass}>
             Blood Group
           </label>
 
@@ -93,7 +93,7 @@ export default function DonationRequestFilters({
             id="blood-filter"
             value={bloodGroup}
             onChange={(event) => onBloodGroupChange(event.target.value)}
-            className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none transition focus:border-[#C8102E] focus:bg-white focus:ring-2 focus:ring-red-100"
+            className={inputClass}
           >
             <option value="">All Blood Groups</option>
 
@@ -106,10 +106,7 @@ export default function DonationRequestFilters({
         </div>
 
         <div>
-          <label
-            htmlFor="district-filter"
-            className="mb-2 block text-sm font-semibold text-gray-700"
-          >
+          <label htmlFor="district-filter" className={labelClass}>
             District
           </label>
 
@@ -117,7 +114,7 @@ export default function DonationRequestFilters({
             id="district-filter"
             value={district}
             onChange={(event) => onDistrictChange(event.target.value)}
-            className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none transition focus:border-[#C8102E] focus:bg-white focus:ring-2 focus:ring-red-100"
+            className={inputClass}
           >
             <option value="">All Districts</option>
 

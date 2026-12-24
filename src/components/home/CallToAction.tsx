@@ -9,7 +9,7 @@ export default function CallToAction() {
   const isLoggedIn = Boolean(session?.user);
 
   return (
-    <section className="bg-white px-6 py-16">
+    <section className="bg-white px-6 py-16 transition-colors duration-300 dark:bg-[#181818]">
       <div className="mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-[#C8102E] px-8 py-16 text-center shadow-xl shadow-red-100 md:px-16">
         <span className="text-4xl">♥</span>
 

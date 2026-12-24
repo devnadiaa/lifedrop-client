@@ -45,15 +45,15 @@ const statusOptions = [
 const getStatusStyle = (status: string) => {
   switch (status) {
     case "pending":
-      return "bg-amber-50 text-amber-700 ring-amber-200";
+      return "bg-amber-50 text-amber-700 ring-amber-200 dark:bg-amber-950 dark:text-amber-300 dark:ring-amber-800";
     case "inprogress":
-      return "bg-blue-50 text-blue-700 ring-blue-200";
+      return "bg-blue-50 text-blue-700 ring-blue-200 dark:bg-blue-950 dark:text-blue-300 dark:ring-blue-800";
     case "done":
-      return "bg-green-50 text-green-700 ring-green-200";
+      return "bg-green-50 text-green-700 ring-green-200 dark:bg-green-950 dark:text-green-300 dark:ring-green-800";
     case "canceled":
-      return "bg-gray-100 text-gray-600 ring-gray-200";
+      return "bg-gray-100 text-gray-600 ring-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:ring-gray-600";
     default:
-      return "bg-gray-100 text-gray-600 ring-gray-200";
+      return "bg-gray-100 text-gray-600 ring-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:ring-gray-600";
   }
 };
 
@@ -75,7 +75,6 @@ const formatTime = (time?: string) => {
   if (!time) return "Time unavailable";
 
   const value = time.trim();
-
   const match24 = value.match(/^([01]\d|2[0-3]):([0-5]\d)$/);
 
   if (match24) {
@@ -316,7 +315,7 @@ export default function AllBloodDonationRequestsPage() {
       <div className="flex min-h-[60vh] items-center justify-center">
         <div className="text-center">
           <div className="mx-auto h-12 w-12 animate-spin rounded-full border-4 border-red-100 border-t-[#C8102E]" />
-          <p className="mt-4 text-sm font-medium text-gray-500">
+          <p className="mt-4 text-sm font-medium text-gray-500 dark:text-gray-400">
             Loading donation requests...
           </p>
         </div>
@@ -326,15 +325,17 @@ export default function AllBloodDonationRequestsPage() {
 
   if (!session?.user || (role !== "admin" && role !== "volunteer")) {
     return (
-      <div className="rounded-2xl border border-red-100 bg-red-50 p-8 text-center">
-        <p className="font-semibold text-red-700">Access denied.</p>
+      <div className="rounded-2xl border border-red-100 bg-red-50 p-8 text-center dark:border-red-900 dark:bg-red-950">
+        <p className="font-semibold text-red-700 dark:text-red-300">
+          Access denied.
+        </p>
       </div>
     );
   }
 
   return (
-    <div className="mx-auto max-w-7xl space-y-8 pb-10">
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#181818] to-[#54121f] p-7 text-white shadow-xl sm:p-10">
+    <div className="mx-auto max-w-7xl space-y-8 pb-10 text-gray-900 dark:text-gray-100">
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#181818] to-[#54121f] p-7 text-white shadow-xl transition-colors duration-300 dark:from-[#080808] dark:to-[#252525] sm:p-10">
         <div className="relative z-10 max-w-2xl">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold text-red-100">
             <span>♥</span>
@@ -374,51 +375,51 @@ export default function AllBloodDonationRequestsPage() {
             label: "Total Requests",
             value: counts.all,
             icon: "▤",
-            color: "text-gray-800",
-            bg: "bg-gray-100",
+            color: "text-gray-800 dark:text-gray-200",
+            bg: "bg-gray-100 dark:bg-gray-700",
           },
           {
             label: "Pending",
             value: counts.pending,
             icon: "◷",
-            color: "text-amber-700",
-            bg: "bg-amber-50",
+            color: "text-amber-700 dark:text-amber-300",
+            bg: "bg-amber-50 dark:bg-amber-950",
           },
           {
             label: "In Progress",
             value: counts.inprogress,
             icon: "↗",
-            color: "text-blue-700",
-            bg: "bg-blue-50",
+            color: "text-blue-700 dark:text-blue-300",
+            bg: "bg-blue-50 dark:bg-blue-950",
           },
           {
             label: "Completed",
             value: counts.done,
             icon: "✓",
-            color: "text-green-700",
-            bg: "bg-green-50",
+            color: "text-green-700 dark:text-green-300",
+            bg: "bg-green-50 dark:bg-green-950",
           },
           {
             label: "Canceled",
             value: counts.canceled,
             icon: "×",
-            color: "text-gray-600",
-            bg: "bg-gray-100",
+            color: "text-gray-600 dark:text-gray-300",
+            bg: "bg-gray-100 dark:bg-gray-700",
           },
         ].map((item) => (
           <div
             key={item.label}
-            className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+            className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md dark:border-gray-700 dark:bg-[#252525]"
           >
             <div
               className={`flex h-11 w-11 items-center justify-center rounded-xl text-xl font-bold ${item.bg} ${item.color}`}
             >
               {item.icon}
             </div>
-            <p className="mt-4 text-2xl font-extrabold text-gray-900">
+            <p className="mt-4 text-2xl font-extrabold text-gray-900 dark:text-white">
               {item.value}
             </p>
-            <p className="mt-1 text-xs font-medium text-gray-500 sm:text-sm">
+            <p className="mt-1 text-xs font-medium text-gray-500 dark:text-gray-400 sm:text-sm">
               {item.label}
             </p>
           </div>
@@ -428,22 +429,22 @@ export default function AllBloodDonationRequestsPage() {
       <section className="space-y-5">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <h2 className="text-xl font-extrabold text-gray-900">
+            <h2 className="text-xl font-extrabold text-gray-900 dark:text-white">
               Manage Requests
             </h2>
-            <p className="mt-1 text-sm text-gray-500">
+            <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
               Review donation requests and their current status.
             </p>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-600 shadow-sm">
+            <div className="rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-600 shadow-sm dark:border-gray-700 dark:bg-[#252525] dark:text-gray-300">
               Showing {filteredRequests.length} of {requests.length} requests
             </div>
 
             <button
               onClick={loadRequests}
-              className="rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-bold text-gray-600 transition hover:bg-gray-50"
+              className="rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-bold text-gray-600 transition hover:bg-gray-50 dark:border-gray-700 dark:bg-[#252525] dark:text-gray-300 dark:hover:bg-[#333333]"
             >
               Refresh
             </button>
@@ -457,8 +458,8 @@ export default function AllBloodDonationRequestsPage() {
               onClick={() => setFilter(option.value)}
               className={`shrink-0 rounded-xl px-4 py-3 text-sm font-semibold transition ${
                 filter === option.value
-                  ? "bg-[#C8102E] text-white shadow-md shadow-red-200"
-                  : "border border-gray-200 bg-white text-gray-600 hover:border-red-200 hover:bg-red-50 hover:text-[#C8102E]"
+                  ? "bg-[#C8102E] text-white shadow-md shadow-red-200 dark:shadow-none"
+                  : "border border-gray-200 bg-white text-gray-600 hover:border-red-200 hover:bg-red-50 hover:text-[#C8102E] dark:border-gray-700 dark:bg-[#252525] dark:text-gray-300 dark:hover:border-red-900 dark:hover:bg-red-950/40 dark:hover:text-red-300"
               }`}
             >
               {option.label}
@@ -469,43 +470,45 @@ export default function AllBloodDonationRequestsPage() {
           ))}
         </div>
 
-        <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
-          <div className="border-b border-gray-100 px-5 py-4 sm:px-6">
-            <h3 className="font-bold text-gray-900">Donation Request List</h3>
-            <p className="mt-1 text-xs text-gray-500">
+        <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm dark:border-gray-700 dark:bg-[#252525]">
+          <div className="border-b border-gray-100 px-5 py-4 dark:border-gray-700 sm:px-6">
+            <h3 className="font-bold text-gray-900 dark:text-white">
+              Donation Request List
+            </h3>
+            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
               Request details and management actions
             </p>
           </div>
 
           {filteredRequests.length === 0 ? (
             <div className="px-5 py-20 text-center">
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-red-50 text-3xl text-[#C8102E]">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-red-50 text-3xl text-[#C8102E] dark:bg-red-950">
                 ♥
               </div>
-              <h3 className="mt-5 text-lg font-bold text-gray-900">
+              <h3 className="mt-5 text-lg font-bold text-gray-900 dark:text-white">
                 No donation requests found
               </h3>
-              <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-gray-500">
+              <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-gray-500 dark:text-gray-400">
                 There are no requests in this category right now. New donation
                 requests will appear here.
               </p>
             </div>
           ) : (
-            <div className="divide-y divide-gray-100">
+            <div className="divide-y divide-gray-100 dark:divide-gray-700">
               {filteredRequests.map((request) => (
                 <article
                   key={request._id}
-                  className="p-5 transition hover:bg-gray-50/70 sm:p-6"
+                  className="p-5 transition hover:bg-gray-50/70 dark:hover:bg-[#303030] sm:p-6"
                 >
                   <div className="flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
                     <div className="flex min-w-0 flex-1 gap-4">
-                      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-red-50 text-xl font-extrabold text-[#C8102E]">
+                      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-red-50 text-xl font-extrabold text-[#C8102E] dark:bg-red-950 dark:text-red-300">
                         {request.recipientBloodGroup || "♥"}
                       </div>
 
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-3">
-                          <h3 className="text-base font-extrabold text-gray-900">
+                          <h3 className="text-base font-extrabold text-gray-900 dark:text-white">
                             {request.recipientName ||
                               "Recipient information unavailable"}
                           </h3>
@@ -519,11 +522,11 @@ export default function AllBloodDonationRequestsPage() {
                           </span>
                         </div>
 
-                        <p className="mt-1 text-sm text-gray-500">
+                        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
                           {request.hospitalName || "Hospital not provided"}
                         </p>
 
-                        <div className="mt-4 grid gap-3 text-sm text-gray-600 sm:grid-cols-2 lg:grid-cols-3">
+                        <div className="mt-4 grid gap-3 text-sm text-gray-600 dark:text-gray-300 sm:grid-cols-2 lg:grid-cols-3">
                           <div className="flex items-start gap-2">
                             <span className="text-[#C8102E]">⌖</span>
                             <span>
@@ -548,10 +551,10 @@ export default function AllBloodDonationRequestsPage() {
                           </div>
                         </div>
 
-                        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-gray-500">
+                        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
                           <span>
                             Requested by:{" "}
-                            <strong className="text-gray-700">
+                            <strong className="text-gray-700 dark:text-gray-200">
                               {request.requesterName || "Not available"}
                             </strong>
                           </span>
@@ -559,7 +562,7 @@ export default function AllBloodDonationRequestsPage() {
                           {request.donorName && (
                             <span>
                               Donor:{" "}
-                              <strong className="text-gray-700">
+                              <strong className="text-gray-700 dark:text-gray-200">
                                 {request.donorName}
                               </strong>
                             </span>
@@ -571,7 +574,7 @@ export default function AllBloodDonationRequestsPage() {
                     <div className="flex flex-wrap items-center gap-2 xl:justify-end">
                       <button
                         onClick={() => setSelectedRequest(request)}
-                        className="rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-xs font-bold text-gray-700 transition hover:border-red-200 hover:bg-red-50 hover:text-[#C8102E]"
+                        className="rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-xs font-bold text-gray-700 transition hover:border-red-200 hover:bg-red-50 hover:text-[#C8102E] dark:border-gray-600 dark:bg-[#202020] dark:text-gray-200 dark:hover:border-red-900 dark:hover:bg-red-950/40 dark:hover:text-red-300"
                       >
                         View
                       </button>
@@ -581,7 +584,7 @@ export default function AllBloodDonationRequestsPage() {
                           {["pending", "inprogress"].includes(request.status) && (
                             <button
                               onClick={() => handleEdit(request._id)}
-                              className="rounded-xl bg-blue-50 px-4 py-2.5 text-xs font-bold text-blue-700 transition hover:bg-blue-100"
+                              className="rounded-xl bg-blue-50 px-4 py-2.5 text-xs font-bold text-blue-700 transition hover:bg-blue-100 dark:bg-blue-950 dark:text-blue-300 dark:hover:bg-blue-900"
                             >
                               Edit
                             </button>
@@ -589,7 +592,7 @@ export default function AllBloodDonationRequestsPage() {
 
                           <button
                             onClick={() => setDeleteTarget(request)}
-                            className="rounded-xl bg-red-50 px-4 py-2.5 text-xs font-bold text-[#C8102E] transition hover:bg-red-100"
+                            className="rounded-xl bg-red-50 px-4 py-2.5 text-xs font-bold text-[#C8102E] transition hover:bg-red-100 dark:bg-red-950 dark:text-red-300 dark:hover:bg-red-900"
                           >
                             Delete
                           </button>
@@ -601,7 +604,7 @@ export default function AllBloodDonationRequestsPage() {
                                 onClick={() =>
                                   updateStatus(request._id, "done")
                                 }
-                                className="rounded-xl bg-green-50 px-4 py-2.5 text-xs font-bold text-green-700 transition hover:bg-green-100 disabled:opacity-50"
+                                className="rounded-xl bg-green-50 px-4 py-2.5 text-xs font-bold text-green-700 transition hover:bg-green-100 disabled:opacity-50 dark:bg-green-950 dark:text-green-300 dark:hover:bg-green-900"
                               >
                                 Done
                               </button>
@@ -611,7 +614,7 @@ export default function AllBloodDonationRequestsPage() {
                                 onClick={() =>
                                   updateStatus(request._id, "canceled")
                                 }
-                                className="rounded-xl bg-red-50 px-4 py-2.5 text-xs font-bold text-[#C8102E] transition hover:bg-red-100 disabled:opacity-50"
+                                className="rounded-xl bg-red-50 px-4 py-2.5 text-xs font-bold text-[#C8102E] transition hover:bg-red-100 disabled:opacity-50 dark:bg-red-950 dark:text-red-300 dark:hover:bg-red-900"
                               >
                                 Cancel
                               </button>
@@ -625,7 +628,7 @@ export default function AllBloodDonationRequestsPage() {
                               onClick={() =>
                                 updateStatus(request._id, "pending")
                               }
-                              className="rounded-xl bg-amber-50 px-4 py-2.5 text-xs font-bold text-amber-700 transition hover:bg-amber-100 disabled:opacity-50"
+                              className="rounded-xl bg-amber-50 px-4 py-2.5 text-xs font-bold text-amber-700 transition hover:bg-amber-100 disabled:opacity-50 dark:bg-amber-950 dark:text-amber-300 dark:hover:bg-amber-900"
                             >
                               Reset
                             </button>
@@ -641,7 +644,7 @@ export default function AllBloodDonationRequestsPage() {
                               onClick={() =>
                                 updateStatus(request._id, "done")
                               }
-                              className="rounded-xl bg-green-50 px-4 py-2.5 text-xs font-bold text-green-700 transition hover:bg-green-100 disabled:opacity-50"
+                              className="rounded-xl bg-green-50 px-4 py-2.5 text-xs font-bold text-green-700 transition hover:bg-green-100 disabled:opacity-50 dark:bg-green-950 dark:text-green-300 dark:hover:bg-green-900"
                             >
                               Done
                             </button>
@@ -651,7 +654,7 @@ export default function AllBloodDonationRequestsPage() {
                               onClick={() =>
                                 updateStatus(request._id, "canceled")
                               }
-                              className="rounded-xl bg-red-50 px-4 py-2.5 text-xs font-bold text-[#C8102E] transition hover:bg-red-100 disabled:opacity-50"
+                              className="rounded-xl bg-red-50 px-4 py-2.5 text-xs font-bold text-[#C8102E] transition hover:bg-red-100 disabled:opacity-50 dark:bg-red-950 dark:text-red-300 dark:hover:bg-red-900"
                             >
                               Cancel
                             </button>
@@ -659,7 +662,7 @@ export default function AllBloodDonationRequestsPage() {
                         )}
 
                       {updatingId === request._id && (
-                        <span className="text-xs font-medium text-gray-400">
+                        <span className="text-xs font-medium text-gray-400 dark:text-gray-500">
                           Updating...
                         </span>
                       )}
@@ -678,15 +681,15 @@ export default function AllBloodDonationRequestsPage() {
           onClick={() => setSelectedRequest(null)}
         >
           <div
-            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl sm:p-8"
+            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-gray-100 bg-white p-6 shadow-2xl dark:border-gray-700 dark:bg-[#252525] sm:p-8"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-gray-100 pb-5">
+            <div className="flex items-start justify-between gap-4 border-b border-gray-100 pb-5 dark:border-gray-700">
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-[#C8102E]">
                   LifeDrop Request Details
                 </p>
-                <h2 className="mt-2 text-xl font-extrabold text-gray-900">
+                <h2 className="mt-2 text-xl font-extrabold text-gray-900 dark:text-white">
                   {selectedRequest.recipientName || "Donation Request"}
                 </h2>
                 <span
@@ -700,7 +703,7 @@ export default function AllBloodDonationRequestsPage() {
 
               <button
                 onClick={() => setSelectedRequest(null)}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gray-100 text-xl text-gray-600 hover:bg-gray-200"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gray-100 text-xl text-gray-600 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600"
                 aria-label="Close details"
               >
                 ×
@@ -724,11 +727,14 @@ export default function AllBloodDonationRequestsPage() {
                   ? [["Donor Email", selectedRequest.donorEmail]]
                   : []),
               ].map(([label, value]) => (
-                <div key={label} className="rounded-xl bg-gray-50 p-4">
-                  <p className="text-xs font-semibold text-gray-500">
+                <div
+                  key={label}
+                  className="rounded-xl bg-gray-50 p-4 dark:bg-[#1E1E1E]"
+                >
+                  <p className="text-xs font-semibold text-gray-500 dark:text-gray-400">
                     {label}
                   </p>
-                  <p className="mt-1 break-words text-sm font-bold text-gray-900">
+                  <p className="mt-1 break-words text-sm font-bold text-gray-900 dark:text-gray-100">
                     {value || "Not available"}
                   </p>
                 </div>
@@ -738,9 +744,11 @@ export default function AllBloodDonationRequestsPage() {
             {role === "volunteer" &&
               selectedRequest.status === "inprogress" &&
               selectedRequest.donorEmail && (
-                <div className="mt-5 rounded-xl border border-blue-100 bg-blue-50 p-5">
-                  <h3 className="font-bold text-blue-900">Contact Donor</h3>
-                  <p className="mt-1 text-sm leading-6 text-blue-800">
+                <div className="mt-5 rounded-xl border border-blue-100 bg-blue-50 p-5 dark:border-blue-900 dark:bg-blue-950/40">
+                  <h3 className="font-bold text-blue-900 dark:text-blue-200">
+                    Contact Donor
+                  </h3>
+                  <p className="mt-1 text-sm leading-6 text-blue-800 dark:text-blue-300">
                     Contact the donor to coordinate the donation and confirm
                     availability.
                   </p>
@@ -755,20 +763,20 @@ export default function AllBloodDonationRequestsPage() {
                 </div>
               )}
 
-            <div className="mt-5 rounded-xl bg-gray-50 p-4">
-              <p className="text-xs font-semibold text-gray-500">
+            <div className="mt-5 rounded-xl bg-gray-50 p-4 dark:bg-[#1E1E1E]">
+              <p className="text-xs font-semibold text-gray-500 dark:text-gray-400">
                 Full Address
               </p>
-              <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-gray-800">
+              <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-gray-800 dark:text-gray-200">
                 {selectedRequest.fullAddress || "Not provided"}
               </p>
             </div>
 
-            <div className="mt-4 rounded-xl bg-gray-50 p-4">
-              <p className="text-xs font-semibold text-gray-500">
+            <div className="mt-4 rounded-xl bg-gray-50 p-4 dark:bg-[#1E1E1E]">
+              <p className="text-xs font-semibold text-gray-500 dark:text-gray-400">
                 Additional Message
               </p>
-              <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-gray-800">
+              <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-gray-800 dark:text-gray-200">
                 {selectedRequest.requestMessage || "No additional message"}
               </p>
             </div>
@@ -787,18 +795,18 @@ export default function AllBloodDonationRequestsPage() {
 
       {deleteTarget && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 p-4">
-          <div className="w-full max-w-md rounded-3xl bg-white p-7 shadow-2xl">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-2xl text-[#C8102E]">
+          <div className="w-full max-w-md rounded-3xl border border-gray-100 bg-white p-7 shadow-2xl dark:border-gray-700 dark:bg-[#252525]">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-2xl text-[#C8102E] dark:bg-red-950 dark:text-red-300">
               !
             </div>
 
-            <h2 className="mt-5 text-center text-xl font-extrabold text-gray-900">
+            <h2 className="mt-5 text-center text-xl font-extrabold text-gray-900 dark:text-white">
               Delete Donation Request?
             </h2>
 
-            <p className="mt-3 text-center text-sm leading-6 text-gray-500">
+            <p className="mt-3 text-center text-sm leading-6 text-gray-500 dark:text-gray-400">
               Are you sure you want to delete the request for{" "}
-              <strong className="text-gray-800">
+              <strong className="text-gray-800 dark:text-gray-200">
                 {deleteTarget.recipientName || "this recipient"}
               </strong>
               ? This action cannot be undone.
@@ -808,7 +816,7 @@ export default function AllBloodDonationRequestsPage() {
               <button
                 disabled={deletingId !== null}
                 onClick={() => setDeleteTarget(null)}
-                className="rounded-xl border border-gray-200 px-5 py-3 text-sm font-bold text-gray-600 hover:bg-gray-50 disabled:opacity-50"
+                className="rounded-xl border border-gray-200 px-5 py-3 text-sm font-bold text-gray-600 hover:bg-gray-50 disabled:opacity-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700"
               >
                 Keep Request
               </button>

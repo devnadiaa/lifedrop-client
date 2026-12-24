@@ -48,34 +48,39 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="bg-[#FFF8F9] px-6 py-24">
+    <section
+      id="contact"
+      className="bg-[#FFF8F9] px-6 py-24 transition-colors duration-300 dark:bg-[#181818]"
+    >
       <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-2">
         <div>
           <span className="text-sm font-bold uppercase tracking-widest text-[#C8102E]">
             Get In Touch
           </span>
 
-          <h2 className="mt-4 text-4xl font-extrabold text-[#252525]">
+          <h2 className="mt-4 text-4xl font-extrabold text-[#252525] dark:text-white">
             Let's Connect &
             <span className="text-[#C8102E]"> Save Lives</span>
           </h2>
 
-          <p className="mt-6 max-w-lg leading-8 text-gray-500">
+          <p className="mt-6 max-w-lg leading-8 text-gray-500 dark:text-gray-400">
             Have questions about LifeDrop? Send us a message.
             We would love to hear from you.
           </p>
 
           <div className="mt-10 space-y-5">
-            <div className="rounded-2xl bg-white p-5 shadow-sm">
+            <div className="rounded-2xl bg-white p-5 shadow-sm dark:bg-[#252525]">
               <p className="font-bold text-[#C8102E]">📍 Our Location</p>
-              <p className="mt-2 text-gray-600">Dhaka, Bangladesh</p>
+              <p className="mt-2 text-gray-600 dark:text-gray-300">
+                Dhaka, Bangladesh
+              </p>
             </div>
 
-            <div className="rounded-2xl bg-white p-5 shadow-sm">
+            <div className="rounded-2xl bg-white p-5 shadow-sm dark:bg-[#252525]">
               <p className="font-bold text-[#C8102E]">📞 Contact Number</p>
               <a
                 href="tel:+8801700000000"
-                className="mt-2 inline-block text-gray-600 transition hover:text-[#C8102E]"
+                className="mt-2 inline-block text-gray-600 transition hover:text-[#C8102E] dark:text-gray-300"
               >
                 +880 1700-000000
               </a>
@@ -84,9 +89,9 @@ export default function ContactSection() {
               </p>
             </div>
 
-            <div className="rounded-2xl bg-white p-5 shadow-sm">
+            <div className="rounded-2xl bg-white p-5 shadow-sm dark:bg-[#252525]">
               <p className="font-bold text-[#C8102E]">❤️ Our Mission</p>
-              <p className="mt-2 text-gray-600">
+              <p className="mt-2 text-gray-600 dark:text-gray-300">
                 Connecting blood donors with people in need.
               </p>
             </div>
@@ -95,15 +100,15 @@ export default function ContactSection() {
 
         <form
           onSubmit={handleSubmit}
-          className="rounded-3xl bg-white p-8 shadow-lg shadow-red-100"
+          className="rounded-3xl bg-white p-8 shadow-lg shadow-red-100 dark:bg-[#252525] dark:shadow-none"
         >
-          <h3 className="text-2xl font-bold text-[#252525]">
+          <h3 className="text-2xl font-bold text-[#252525] dark:text-white">
             Send Us a Message
           </h3>
 
           <div className="mt-7 space-y-5">
             <div>
-              <label className="mb-2 block text-sm font-semibold text-gray-700">
+              <label className="mb-2 block text-sm font-semibold text-gray-700 dark:text-gray-300">
                 Your Name
               </label>
               <input
@@ -113,12 +118,12 @@ export default function ContactSection() {
                 placeholder="Enter your name"
                 maxLength={100}
                 required
-                className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100 dark:border-gray-600 dark:bg-[#181818] dark:text-white dark:placeholder:text-gray-500"
               />
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-semibold text-gray-700">
+              <label className="mb-2 block text-sm font-semibold text-gray-700 dark:text-gray-300">
                 Email Address
               </label>
               <input
@@ -128,12 +133,12 @@ export default function ContactSection() {
                 placeholder="Enter your email"
                 maxLength={150}
                 required
-                className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100 dark:border-gray-600 dark:bg-[#181818] dark:text-white dark:placeholder:text-gray-500"
               />
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-semibold text-gray-700">
+              <label className="mb-2 block text-sm font-semibold text-gray-700 dark:text-gray-300">
                 Message
               </label>
               <textarea
@@ -143,7 +148,7 @@ export default function ContactSection() {
                 placeholder="Write your message..."
                 maxLength={2000}
                 required
-                className="w-full resize-none rounded-xl border border-gray-200 px-4 py-3 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                className="w-full resize-none rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100 dark:border-gray-600 dark:bg-[#181818] dark:text-white dark:placeholder:text-gray-500"
               />
             </div>
 

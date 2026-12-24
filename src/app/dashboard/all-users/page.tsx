@@ -60,7 +60,6 @@ export default function AllUsersPage() {
 
   useEffect(() => {
     if (isPending || !session?.user) return;
-
     loadUsers();
   }, [isPending, session]);
 
@@ -138,8 +137,8 @@ export default function AllUsersPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl space-y-7 pb-8">
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#9F0D25] via-[#C8102E] to-[#E23B50] px-6 py-9 text-white shadow-xl shadow-red-900/10 sm:px-9 sm:py-11">
+    <div className="mx-auto max-w-7xl space-y-7 pb-8 text-gray-900 dark:text-gray-100">
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#9F0D25] via-[#C8102E] to-[#E23B50] px-6 py-9 text-white shadow-xl shadow-red-900/10 transition-colors duration-300 dark:from-[#181818] dark:via-[#202020] dark:to-[#252525] sm:px-9 sm:py-11">
         <div className="absolute -right-12 -top-20 h-64 w-64 rounded-full border-[35px] border-white/10" />
         <div className="absolute -bottom-24 right-40 h-52 w-52 rounded-full bg-white/5" />
 
@@ -170,76 +169,92 @@ export default function AllUsersPage() {
       </section>
 
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm dark:border-gray-700 dark:bg-[#252525]">
           <div className="flex items-center justify-between">
-            <p className="text-sm font-semibold text-gray-500">Total Users</p>
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-red-50 text-xl text-[#C8102E]">
+            <p className="text-sm font-semibold text-gray-500 dark:text-gray-400">
+              Total Users
+            </p>
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-red-50 text-xl text-[#C8102E] dark:bg-red-950">
               ♙
             </span>
           </div>
-          <p className="mt-4 text-3xl font-black text-gray-900">
+          <p className="mt-4 text-3xl font-black text-gray-900 dark:text-white">
             {users.length}
           </p>
-          <p className="mt-1 text-xs text-gray-400">Registered members</p>
+          <p className="mt-1 text-xs text-gray-400 dark:text-gray-500">
+            Registered members
+          </p>
         </div>
 
-        <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm dark:border-gray-700 dark:bg-[#252525]">
           <div className="flex items-center justify-between">
-            <p className="text-sm font-semibold text-gray-500">Active Users</p>
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-green-50 text-xl text-green-600">
+            <p className="text-sm font-semibold text-gray-500 dark:text-gray-400">
+              Active Users
+            </p>
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-green-50 text-xl text-green-600 dark:bg-green-950 dark:text-green-400">
               ✓
             </span>
           </div>
-          <p className="mt-4 text-3xl font-black text-gray-900">
+          <p className="mt-4 text-3xl font-black text-gray-900 dark:text-white">
             {activeUsers}
           </p>
-          <p className="mt-1 text-xs text-gray-400">Accounts currently active</p>
+          <p className="mt-1 text-xs text-gray-400 dark:text-gray-500">
+            Accounts currently active
+          </p>
         </div>
 
-        <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm dark:border-gray-700 dark:bg-[#252525]">
           <div className="flex items-center justify-between">
-            <p className="text-sm font-semibold text-gray-500">Donors</p>
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-xl text-blue-600">
+            <p className="text-sm font-semibold text-gray-500 dark:text-gray-400">
+              Donors
+            </p>
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-xl text-blue-600 dark:bg-blue-950 dark:text-blue-400">
               ♥
             </span>
           </div>
-          <p className="mt-4 text-3xl font-black text-gray-900">
+          <p className="mt-4 text-3xl font-black text-gray-900 dark:text-white">
             {donorUsers}
           </p>
-          <p className="mt-1 text-xs text-gray-400">Registered blood donors</p>
+          <p className="mt-1 text-xs text-gray-400 dark:text-gray-500">
+            Registered blood donors
+          </p>
         </div>
 
-        <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm dark:border-gray-700 dark:bg-[#252525]">
           <div className="flex items-center justify-between">
-            <p className="text-sm font-semibold text-gray-500">Volunteers</p>
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-purple-50 text-xl text-purple-600">
+            <p className="text-sm font-semibold text-gray-500 dark:text-gray-400">
+              Volunteers
+            </p>
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-purple-50 text-xl text-purple-600 dark:bg-purple-950 dark:text-purple-400">
               ✦
             </span>
           </div>
-          <p className="mt-4 text-3xl font-black text-gray-900">
+          <p className="mt-4 text-3xl font-black text-gray-900 dark:text-white">
             {volunteerUsers}
           </p>
-          <p className="mt-1 text-xs text-gray-400">Community volunteers</p>
+          <p className="mt-1 text-xs text-gray-400 dark:text-gray-500">
+            Community volunteers
+          </p>
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-sm">
-        <div className="border-b border-gray-100 px-5 py-5 sm:px-7">
+      <section className="overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-sm dark:border-gray-700 dark:bg-[#252525]">
+        <div className="border-b border-gray-100 px-5 py-5 dark:border-gray-700 sm:px-7">
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
             <div>
-              <h2 className="text-xl font-extrabold text-gray-900">
+              <h2 className="text-xl font-extrabold text-gray-900 dark:text-white">
                 Member Directory
               </h2>
-              <p className="mt-1 text-sm text-gray-500">
+              <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
                 Search members and manage their permissions.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-green-50 px-3 py-1.5 text-xs font-bold text-green-700">
+              <span className="rounded-full bg-green-50 px-3 py-1.5 text-xs font-bold text-green-700 dark:bg-green-950 dark:text-green-300">
                 {activeUsers} Active
               </span>
-              <span className="rounded-full bg-red-50 px-3 py-1.5 text-xs font-bold text-red-700">
+              <span className="rounded-full bg-red-50 px-3 py-1.5 text-xs font-bold text-red-700 dark:bg-red-950 dark:text-red-300">
                 {blockedUsers} Blocked
               </span>
             </div>
@@ -255,14 +270,14 @@ export default function AllUsersPage() {
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Search name, email, district..."
-                className="w-full rounded-xl border border-gray-200 bg-gray-50 py-3 pl-11 pr-4 text-sm text-gray-700 outline-none transition focus:border-[#C8102E] focus:bg-white focus:ring-2 focus:ring-red-100"
+                className="w-full rounded-xl border border-gray-200 bg-gray-50 py-3 pl-11 pr-4 text-sm text-gray-700 outline-none transition placeholder:text-gray-400 focus:border-[#C8102E] focus:bg-white focus:ring-2 focus:ring-red-100 dark:border-gray-600 dark:bg-[#1E1E1E] dark:text-gray-100 dark:focus:bg-[#202020]"
               />
             </div>
 
             <select
               value={filter}
               onChange={(event) => setFilter(event.target.value)}
-              className="rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700 outline-none transition focus:border-[#C8102E] focus:bg-white"
+              className="rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700 outline-none transition focus:border-[#C8102E] focus:bg-white dark:border-gray-600 dark:bg-[#1E1E1E] dark:text-gray-100 dark:focus:bg-[#202020]"
             >
               <option value="all">All Account Status</option>
               <option value="active">Active Users</option>
@@ -272,7 +287,7 @@ export default function AllUsersPage() {
             <select
               value={roleFilter}
               onChange={(event) => setRoleFilter(event.target.value)}
-              className="rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700 outline-none transition focus:border-[#C8102E] focus:bg-white"
+              className="rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700 outline-none transition focus:border-[#C8102E] focus:bg-white dark:border-gray-600 dark:bg-[#1E1E1E] dark:text-gray-100 dark:focus:bg-[#202020]"
             >
               <option value="all">All Roles</option>
               <option value="donor">Donors</option>
@@ -283,9 +298,9 @@ export default function AllUsersPage() {
         </div>
 
         <div className="flex items-center justify-between px-5 py-4 sm:px-7">
-          <p className="text-sm font-semibold text-gray-700">
+          <p className="text-sm font-semibold text-gray-700 dark:text-gray-200">
             Members{" "}
-            <span className="ml-1 rounded-lg bg-gray-100 px-2 py-1 text-xs text-gray-600">
+            <span className="ml-1 rounded-lg bg-gray-100 px-2 py-1 text-xs text-gray-600 dark:bg-gray-700 dark:text-gray-200">
               {filteredUsers.length}
             </span>
           </p>
@@ -306,7 +321,7 @@ export default function AllUsersPage() {
 
         <div className="overflow-x-auto">
           <table className="w-full min-w-[950px] text-left text-sm">
-            <thead className="bg-gray-50/80 text-xs uppercase tracking-wider text-gray-500">
+            <thead className="bg-gray-50/80 text-xs uppercase tracking-wider text-gray-500 dark:bg-[#202020] dark:text-gray-400">
               <tr>
                 <th className="px-6 py-4 font-bold">Member</th>
                 <th className="px-5 py-4 font-bold">Blood Group</th>
@@ -317,11 +332,11 @@ export default function AllUsersPage() {
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
               {filteredUsers.map((user) => (
                 <tr
                   key={user._id}
-                  className="transition hover:bg-red-50/30"
+                  className="transition hover:bg-red-50/30 dark:hover:bg-red-950/20"
                 >
                   <td className="px-6 py-5">
                     <div className="flex items-center gap-3">
@@ -332,23 +347,23 @@ export default function AllUsersPage() {
                           width={44}
                           height={44}
                           unoptimized
-                          className="h-11 w-11 rounded-full border border-gray-100 object-cover"
+                          className="h-11 w-11 rounded-full border border-gray-100 object-cover dark:border-gray-700"
                         />
                       ) : (
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-red-50 text-base font-black text-[#C8102E]">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-red-50 text-base font-black text-[#C8102E] dark:bg-red-950">
                           {user.name?.charAt(0)?.toUpperCase() || "U"}
                         </div>
                       )}
 
                       <div className="min-w-0">
-                        <p className="font-bold text-gray-900">
+                        <p className="font-bold text-gray-900 dark:text-white">
                           {user.name}
                         </p>
-                        <p className="mt-1 text-xs text-gray-500">
+                        <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
                           {user.email}
                         </p>
                         {user._id === currentUserId && (
-                          <span className="mt-1 inline-flex rounded-md bg-purple-50 px-2 py-0.5 text-[10px] font-bold text-purple-700">
+                          <span className="mt-1 inline-flex rounded-md bg-purple-50 px-2 py-0.5 text-[10px] font-bold text-purple-700 dark:bg-purple-950 dark:text-purple-300">
                             YOU
                           </span>
                         )}
@@ -358,7 +373,7 @@ export default function AllUsersPage() {
 
                   <td className="px-5 py-5">
                     {user.bloodGroup ? (
-                      <span className="inline-flex min-w-12 justify-center rounded-lg bg-red-50 px-3 py-2 font-extrabold text-[#C8102E]">
+                      <span className="inline-flex min-w-12 justify-center rounded-lg bg-red-50 px-3 py-2 font-extrabold text-[#C8102E] dark:bg-red-950 dark:text-red-300">
                         {user.bloodGroup}
                       </span>
                     ) : (
@@ -366,7 +381,7 @@ export default function AllUsersPage() {
                     )}
                   </td>
 
-                  <td className="px-5 py-5 font-medium text-gray-600">
+                  <td className="px-5 py-5 font-medium text-gray-600 dark:text-gray-300">
                     {user.district || "—"}
                   </td>
 
@@ -374,10 +389,10 @@ export default function AllUsersPage() {
                     <span
                       className={`inline-flex rounded-full px-3 py-1.5 text-xs font-bold capitalize ${
                         user.role === "admin"
-                          ? "bg-purple-50 text-purple-700"
+                          ? "bg-purple-50 text-purple-700 dark:bg-purple-950 dark:text-purple-300"
                           : user.role === "volunteer"
-                            ? "bg-blue-50 text-blue-700"
-                            : "bg-gray-100 text-gray-700"
+                            ? "bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300"
+                            : "bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-200"
                       }`}
                     >
                       {user.role}
@@ -388,8 +403,8 @@ export default function AllUsersPage() {
                     <span
                       className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold capitalize ${
                         user.status === "active"
-                          ? "bg-green-50 text-green-700"
-                          : "bg-red-50 text-red-700"
+                          ? "bg-green-50 text-green-700 dark:bg-green-950 dark:text-green-300"
+                          : "bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-300"
                       }`}
                     >
                       <span
@@ -405,7 +420,7 @@ export default function AllUsersPage() {
 
                   <td className="px-6 py-5">
                     {user._id === currentUserId ? (
-                      <span className="inline-flex rounded-lg bg-gray-100 px-3 py-2 text-xs font-bold text-gray-500">
+                      <span className="inline-flex rounded-lg bg-gray-100 px-3 py-2 text-xs font-bold text-gray-500 dark:bg-gray-700 dark:text-gray-300">
                         Current Admin
                       </span>
                     ) : (
@@ -416,7 +431,7 @@ export default function AllUsersPage() {
                           onChange={(event) =>
                             updateUser(user._id, "role", event.target.value)
                           }
-                          className="max-w-32 rounded-lg border border-gray-200 bg-white px-2 py-2 text-xs font-semibold text-gray-700 outline-none transition focus:border-[#C8102E] disabled:cursor-not-allowed disabled:opacity-50"
+                          className="max-w-32 rounded-lg border border-gray-200 bg-white px-2 py-2 text-xs font-semibold text-gray-700 outline-none transition focus:border-[#C8102E] disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-600 dark:bg-[#1E1E1E] dark:text-gray-100"
                         >
                           <option value="donor">Donor</option>
                           <option value="volunteer">Volunteer</option>
@@ -434,8 +449,8 @@ export default function AllUsersPage() {
                           }
                           className={`rounded-lg px-3 py-2 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-50 ${
                             user.status === "active"
-                              ? "bg-red-50 text-red-700 hover:bg-red-100"
-                              : "bg-green-50 text-green-700 hover:bg-green-100"
+                              ? "bg-red-50 text-red-700 hover:bg-red-100 dark:bg-red-950 dark:text-red-300 dark:hover:bg-red-900"
+                              : "bg-green-50 text-green-700 hover:bg-green-100 dark:bg-green-950 dark:text-green-300 dark:hover:bg-green-900"
                           }`}
                         >
                           {updatingUserId === user._id
@@ -453,13 +468,13 @@ export default function AllUsersPage() {
               {filteredUsers.length === 0 && (
                 <tr>
                   <td colSpan={6} className="px-6 py-16 text-center">
-                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gray-100 text-2xl text-gray-400">
+                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gray-100 text-2xl text-gray-400 dark:bg-gray-700">
                       ⌕
                     </div>
-                    <p className="mt-4 font-bold text-gray-700">
+                    <p className="mt-4 font-bold text-gray-700 dark:text-gray-200">
                       No users found
                     </p>
-                    <p className="mt-1 text-sm text-gray-400">
+                    <p className="mt-1 text-sm text-gray-400 dark:text-gray-500">
                       Try changing your search or filters.
                     </p>
                   </td>
@@ -469,8 +484,8 @@ export default function AllUsersPage() {
           </table>
         </div>
 
-        <div className="border-t border-gray-100 bg-gray-50/50 px-6 py-4">
-          <p className="text-xs text-gray-500">
+        <div className="border-t border-gray-100 bg-gray-50/50 px-6 py-4 dark:border-gray-700 dark:bg-[#202020]">
+          <p className="text-xs text-gray-500 dark:text-gray-400">
             Showing {filteredUsers.length} of {users.length} registered users
           </p>
         </div>

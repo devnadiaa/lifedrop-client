@@ -2,15 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
+import { useTheme } from "@/components/providers/ThemeProvider";
 
 export default function Navbar() {
-  const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
+  const { theme, toggleTheme } = useTheme();
 
-  const [darkMode, setDarkMode] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
 
@@ -18,29 +17,6 @@ export default function Navbar() {
   const isLoggedIn = Boolean(user);
   const userRole =
     (user as typeof user & { role?: string })?.role || "donor";
-
-  useEffect(() => {
-    const savedTheme = localStorage.getItem("lifedrop-theme");
-
-    if (savedTheme === "dark") {
-      setDarkMode(true);
-      document.documentElement.classList.add("dark");
-    }
-  }, []);
-
-  const toggleTheme = () => {
-    const newTheme = !darkMode;
-
-    setDarkMode(newTheme);
-
-    if (newTheme) {
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("lifedrop-theme", "dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("lifedrop-theme", "light");
-    }
-  };
 
   const handleLogout = async () => {
     try {
@@ -64,14 +40,16 @@ export default function Navbar() {
     ? [
         { name: "Donation Requests", href: "/donation-requests" },
         { name: "Funding", href: "/funding" },
+        { name: "Contact", href: "/#contact" },
       ]
     : [
         { name: "Donation Requests", href: "/donation-requests" },
         { name: "Find Donors", href: "/search-donors" },
+        { name: "Contact", href: "/#contact" },
       ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-gray-100 bg-white">
+    <header className="sticky top-0 z-50 border-b border-gray-100 bg-white dark:border-gray-800 dark:bg-[#181818]">
       <nav className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 lg:px-8">
         <Link href="/" className="shrink-0">
           <Image
@@ -87,7 +65,7 @@ export default function Navbar() {
         <div className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-9 md:flex">
           <Link
             href="/"
-            className="text-[15px] font-semibold text-[#252525] transition hover:text-[#C8102E]"
+            className="text-[15px] font-semibold text-[#252525] transition hover:text-[#C8102E] dark:text-gray-200"
           >
             Home
           </Link>
@@ -96,7 +74,7 @@ export default function Navbar() {
             <Link
               key={link.name}
               href={link.href}
-              className="whitespace-nowrap text-[15px] font-semibold text-[#252525] transition hover:text-[#C8102E]"
+              className="whitespace-nowrap text-[15px] font-semibold text-[#252525] transition hover:text-[#C8102E] dark:text-gray-200"
             >
               {link.name}
             </Link>
@@ -107,16 +85,16 @@ export default function Navbar() {
           <button
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 text-lg transition hover:bg-[#FFF1F3]"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 text-lg transition hover:bg-[#FFF1F3] dark:border-gray-700 dark:hover:bg-gray-800"
           >
-            {darkMode ? "☀️" : "🌙"}
+            {theme === "dark" ? "☀️" : "🌙"}
           </button>
 
           {!isPending && !isLoggedIn && (
             <div className="flex items-center gap-5">
               <Link
                 href="/login"
-                className="text-[15px] font-semibold text-[#252525] transition hover:text-[#C8102E]"
+                className="text-[15px] font-semibold text-[#252525] transition hover:text-[#C8102E] dark:text-gray-200"
               >
                 Login
               </Link>
@@ -135,7 +113,7 @@ export default function Navbar() {
               <Link
                 href="/dashboard/profile"
                 onClick={closeMenus}
-                className="flex items-center gap-3 rounded-xl px-2 py-1.5 transition hover:bg-[#FFF1F3]"
+                className="flex items-center gap-3 rounded-xl px-2 py-1.5 transition hover:bg-[#FFF1F3] dark:hover:bg-gray-800"
               >
                 {user.image ? (
                   <img
@@ -150,7 +128,7 @@ export default function Navbar() {
                 )}
 
                 <div className="min-w-0">
-                  <p className="max-w-[130px] truncate text-sm font-bold text-[#252525]">
+                  <p className="max-w-[130px] truncate text-sm font-bold text-[#252525] dark:text-gray-100">
                     {user.name || "LifeDrop User"}
                   </p>
 
@@ -169,16 +147,16 @@ export default function Navbar() {
                   className={`flex h-10 w-10 items-center justify-center rounded-xl border text-lg transition ${
                     userMenuOpen
                       ? "border-red-200 bg-[#FFF1F3] text-[#C8102E]"
-                      : "border-gray-200 text-gray-600 hover:border-red-200 hover:bg-[#FFF1F3] hover:text-[#C8102E]"
+                      : "border-gray-200 text-gray-600 hover:border-red-200 hover:bg-[#FFF1F3] hover:text-[#C8102E] dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
                   }`}
                 >
                   ⚙️
                 </button>
 
                 {userMenuOpen && (
-                  <div className="absolute right-0 top-full z-[60] mt-3 w-60 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-xl">
-                    <div className="border-b border-gray-100 bg-[#FFF1F3] px-5 py-4">
-                      <p className="truncate text-sm font-bold text-[#252525]">
+                  <div className="absolute right-0 top-full z-[60] mt-3 w-60 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-xl dark:border-gray-700 dark:bg-[#252525]">
+                    <div className="border-b border-gray-100 bg-[#FFF1F3] px-5 py-4 dark:border-gray-700 dark:bg-[#351d22]">
+                      <p className="truncate text-sm font-bold text-[#252525] dark:text-gray-100">
                         {user.name || "LifeDrop User"}
                       </p>
 
@@ -191,7 +169,7 @@ export default function Navbar() {
                       <Link
                         href="/dashboard"
                         onClick={closeMenus}
-                        className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-gray-700 transition hover:bg-[#FFF1F3] hover:text-[#C8102E]"
+                        className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-gray-700 transition hover:bg-[#FFF1F3] hover:text-[#C8102E] dark:text-gray-200 dark:hover:bg-gray-800"
                       >
                         <span>▦</span>
                         Dashboard
@@ -200,18 +178,18 @@ export default function Navbar() {
                       <Link
                         href="/dashboard/profile"
                         onClick={closeMenus}
-                        className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-gray-700 transition hover:bg-[#FFF1F3] hover:text-[#C8102E]"
+                        className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-gray-700 transition hover:bg-[#FFF1F3] hover:text-[#C8102E] dark:text-gray-200 dark:hover:bg-gray-800"
                       >
                         <span>♙</span>
                         My Profile
                       </Link>
 
-                      <div className="my-2 border-t border-gray-100" />
+                      <div className="my-2 border-t border-gray-100 dark:border-gray-700" />
 
                       <button
                         type="button"
                         onClick={handleLogout}
-                        className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-semibold text-red-600 transition hover:bg-red-50"
+                        className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-semibold text-red-600 transition hover:bg-red-50 dark:hover:bg-red-950"
                       >
                         <span>↪</span>
                         Logout
@@ -228,15 +206,15 @@ export default function Navbar() {
           <button
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 text-lg"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 text-lg dark:border-gray-700"
           >
-            {darkMode ? "☀️" : "🌙"}
+            {theme === "dark" ? "☀️" : "🌙"}
           </button>
 
           <button
             onClick={() => setMenuOpen((current) => !current)}
             aria-label="Toggle navigation"
-            className="text-2xl text-[#252525]"
+            className="text-2xl text-[#252525] dark:text-gray-200"
           >
             {menuOpen ? "✕" : "☰"}
           </button>
@@ -244,12 +222,12 @@ export default function Navbar() {
       </nav>
 
       {menuOpen && (
-        <div className="border-t border-gray-100 bg-white px-6 py-5 shadow-lg md:hidden">
+        <div className="border-t border-gray-100 bg-white px-6 py-5 shadow-lg dark:border-gray-800 dark:bg-[#181818] md:hidden">
           <div className="flex flex-col gap-4">
             <Link
               href="/"
               onClick={closeMenus}
-              className="text-sm font-semibold text-[#252525]"
+              className="text-sm font-semibold text-[#252525] dark:text-gray-200"
             >
               Home
             </Link>
@@ -259,7 +237,7 @@ export default function Navbar() {
                 key={link.name}
                 href={link.href}
                 onClick={closeMenus}
-                className="text-sm font-semibold text-[#252525]"
+                className="text-sm font-semibold text-[#252525] dark:text-gray-200"
               >
                 {link.name}
               </Link>
@@ -270,7 +248,7 @@ export default function Navbar() {
                 <Link
                   href="/login"
                   onClick={closeMenus}
-                  className="text-sm font-semibold text-[#252525]"
+                  className="text-sm font-semibold text-[#252525] dark:text-gray-200"
                 >
                   Login
                 </Link>
@@ -290,7 +268,7 @@ export default function Navbar() {
                 <Link
                   href="/dashboard/profile"
                   onClick={closeMenus}
-                  className="flex items-center gap-3 rounded-xl bg-[#FFF1F3] p-3"
+                  className="flex items-center gap-3 rounded-xl bg-[#FFF1F3] p-3 dark:bg-[#351d22]"
                 >
                   {user.image ? (
                     <img
@@ -305,9 +283,10 @@ export default function Navbar() {
                   )}
 
                   <div>
-                    <p className="text-sm font-bold text-[#252525]">
+                    <p className="text-sm font-bold text-[#252525] dark:text-gray-100">
                       {user.name || "LifeDrop User"}
                     </p>
+
                     <p className="mt-1 text-[10px] font-bold uppercase tracking-widest text-[#C8102E]">
                       {userRole}
                     </p>
@@ -317,7 +296,7 @@ export default function Navbar() {
                 <Link
                   href="/dashboard"
                   onClick={closeMenus}
-                  className="text-sm font-semibold text-[#252525]"
+                  className="text-sm font-semibold text-[#252525] dark:text-gray-200"
                 >
                   Dashboard
                 </Link>
@@ -325,7 +304,7 @@ export default function Navbar() {
                 <Link
                   href="/dashboard/profile"
                   onClick={closeMenus}
-                  className="text-sm font-semibold text-[#252525]"
+                  className="text-sm font-semibold text-[#252525] dark:text-gray-200"
                 >
                   My Profile
                 </Link>

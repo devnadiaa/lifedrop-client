@@ -21,10 +21,36 @@ type StatsResponse = {
   stats: DashboardStats;
 };
 
+type DonationStatus = {
+  status: string;
+  count: number;
+};
+
+type ChartsResponse = {
+  success: boolean;
+  charts: {
+    donationStatus: DonationStatus[];
+  };
+};
+
 const initialStats: DashboardStats = {
   totalDonors: 0,
   totalFunding: 0,
   totalRequests: 0,
+};
+
+const statusColors: Record<string, string> = {
+  pending: "#F59E0B",
+  inprogress: "#3B82F6",
+  done: "#16A34A",
+  canceled: "#EF4444",
+};
+
+const statusLabels: Record<string, string> = {
+  pending: "Pending",
+  inprogress: "In Progress",
+  done: "Completed",
+  canceled: "Canceled",
 };
 
 export default function VolunteerDashboardHome() {
@@ -32,12 +58,14 @@ export default function VolunteerDashboardHome() {
   const user = session?.user as UserWithRole | undefined;
 
   const [stats, setStats] = useState<DashboardStats>(initialStats);
+  const [donationStatus, setDonationStatus] = useState<DonationStatus[]>([]);
   const [loading, setLoading] = useState(true);
+  const [chartsLoading, setChartsLoading] = useState(true);
 
   useEffect(() => {
     if (isPending || !session?.user) return;
 
-    const loadStats = async () => {
+    const loadDashboard = async () => {
       try {
         const tokenResult = await authClient.token();
         const token = tokenResult.data?.token;
@@ -46,27 +74,32 @@ export default function VolunteerDashboardHome() {
           throw new Error("Authentication required.");
         }
 
-        const result = await apiRequest<StatsResponse>(
-          "/api/admin/volunteer-stats",
-          {
+        const [statsResult, chartsResult] = await Promise.all([
+          apiRequest<StatsResponse>("/api/admin/volunteer-stats", {
             token,
             cache: "no-store",
-          }
-        );
+          }),
+          apiRequest<ChartsResponse>("/api/admin/volunteer-charts", {
+            token,
+            cache: "no-store",
+          }),
+        ]);
 
-        setStats(result.stats);
+        setStats(statsResult.stats);
+        setDonationStatus(chartsResult.charts.donationStatus);
       } catch (error) {
         toast.error(
           error instanceof Error
             ? error.message
-            : "Could not load dashboard statistics."
+            : "Could not load dashboard information."
         );
       } finally {
         setLoading(false);
+        setChartsLoading(false);
       }
     };
 
-    loadStats();
+    loadDashboard();
   }, [isPending, session]);
 
   const statCards = [
@@ -92,6 +125,31 @@ export default function VolunteerDashboardHome() {
       iconStyle: "bg-blue-50 text-blue-700",
     },
   ];
+
+  const totalStatusRequests = donationStatus.reduce(
+    (total, item) => total + item.count,
+    0
+  );
+
+  const donutBackground = (() => {
+    if (totalStatusRequests === 0) {
+      return "#E5E7EB";
+    }
+
+    let currentPercentage = 0;
+
+    const segments = donationStatus
+      .filter((item) => item.count > 0)
+      .map((item) => {
+        const percentage = (item.count / totalStatusRequests) * 100;
+        const start = currentPercentage;
+        currentPercentage += percentage;
+
+        return `${statusColors[item.status] || "#9CA3AF"} ${start}% ${currentPercentage}%`;
+      });
+
+    return `conic-gradient(${segments.join(", ")})`;
+  })();
 
   return (
     <div className="mx-auto max-w-7xl space-y-8">
@@ -166,6 +224,86 @@ export default function VolunteerDashboardHome() {
               </p>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section>
+        <div className="mb-5">
+          <h2 className="text-xl font-extrabold text-gray-900">
+            Donation Analytics
+          </h2>
+
+          <p className="mt-1 text-sm text-gray-500">
+            Overview of donation request statuses across LifeDrop.
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+          <h3 className="text-lg font-extrabold text-gray-900">
+            Donation Status
+          </h3>
+
+          <p className="mt-1 text-sm text-gray-500">
+            Track pending, ongoing, completed, and canceled requests.
+          </p>
+
+          {chartsLoading ? (
+            <div className="flex h-72 items-center justify-center text-sm text-gray-400">
+              Loading chart...
+            </div>
+          ) : (
+            <div className="flex flex-col items-center gap-8 py-8 sm:flex-row sm:justify-around">
+              <div
+                className="relative flex h-52 w-52 shrink-0 items-center justify-center rounded-full"
+                style={{
+                  background: donutBackground,
+                }}
+              >
+                <div className="flex h-32 w-32 flex-col items-center justify-center rounded-full bg-white">
+                  <span className="text-3xl font-extrabold text-gray-900">
+                    {totalStatusRequests}
+                  </span>
+
+                  <span className="mt-1 text-xs text-gray-500">
+                    Total Requests
+                  </span>
+                </div>
+              </div>
+
+              <div className="w-full space-y-4 sm:w-auto">
+                {donationStatus.map((item) => (
+                  <div
+                    key={item.status}
+                    className="flex items-center justify-between gap-6"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span
+                        className="h-3 w-3 rounded-full"
+                        style={{
+                          backgroundColor:
+                            statusColors[item.status] || "#9CA3AF",
+                        }}
+                      />
+
+                      <span className="text-sm font-medium text-gray-600">
+                        {statusLabels[item.status] || item.status}
+                      </span>
+                    </div>
+
+                    <span className="text-sm font-bold text-gray-900">
+                      {item.count}
+                    </span>
+                  </div>
+                ))}
+
+                {totalStatusRequests === 0 && (
+                  <p className="text-sm text-gray-400">
+                    No donation requests available yet.
+                  </p>
+                )}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
