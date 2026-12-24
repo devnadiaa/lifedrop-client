@@ -62,7 +62,7 @@ export default function Navbar() {
           />
         </Link>
 
-        <div className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-9 md:flex">
+        <div className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-9 lg:flex">
           <Link
             href="/"
             className="text-[15px] font-semibold text-[#252525] transition hover:text-[#C8102E] dark:text-gray-200"
@@ -81,7 +81,7 @@ export default function Navbar() {
           ))}
         </div>
 
-        <div className="hidden items-center gap-4 md:flex">
+        <div className="hidden items-center gap-4 lg:flex">
           <button
             onClick={toggleTheme}
             aria-label="Toggle theme"
@@ -202,7 +202,7 @@ export default function Navbar() {
           )}
         </div>
 
-        <div className="flex items-center gap-3 md:hidden">
+        <div className="flex items-center gap-3 lg:hidden">
           <button
             onClick={toggleTheme}
             aria-label="Toggle theme"
@@ -222,7 +222,7 @@ export default function Navbar() {
       </nav>
 
       {menuOpen && (
-        <div className="border-t border-gray-100 bg-white px-6 py-5 shadow-lg dark:border-gray-800 dark:bg-[#181818] md:hidden">
+        <div className="border-t border-gray-100 bg-white px-6 py-5 shadow-lg dark:border-gray-800 dark:bg-[#181818] lg:hidden">
           <div className="flex flex-col gap-4">
             <Link
               href="/"
