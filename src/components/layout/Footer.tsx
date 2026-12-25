@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { authClient } from "@/lib/auth-client";
 
 const quickLinks = [
   { label: "Home", href: "/" },
@@ -66,8 +67,10 @@ const socialLinks = [
 ];
 
 export default function Footer() {
+  const { data: session, isPending } = authClient.useSession();
+
   return (
-    <footer className="relative overflow-hidden border-t border-gray-800 bg-[#111827] text-white transition-colors duration-300">
+    <footer className="relative overflow-hidden border-t border-gray-800 bg-[#111827] text-white transition-colors duration-300 dark:bg-black">
       <div className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-red-950/20 blur-3xl" />
 
       <div className="pointer-events-none absolute -bottom-40 -left-32 h-80 w-80 rounded-full bg-red-950/20 blur-3xl" />
@@ -195,15 +198,23 @@ export default function Footer() {
               </div>
             </div>
 
-            <Link
-              href="/register"
-              className="mt-7 inline-flex items-center gap-3 rounded-xl bg-gradient-to-r from-[#A50D25] to-[#E63946] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-red-950/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-            >
-              Join Our Community
-              <span className="text-lg transition-transform group-hover:translate-x-1">
-                →
-              </span>
-            </Link>
+            {!isPending &&
+              (session ? (
+                <div className="mt-7 inline-flex items-center gap-2 rounded-xl border border-red-900/40 bg-red-950/30 px-4 py-3 text-sm font-semibold text-red-300">
+                  <span className="text-[#E63946]">♥</span>
+                  You're part of our LifeDrop community!
+                </div>
+              ) : (
+                <Link
+                  href="/register"
+                  className="mt-7 inline-flex items-center gap-3 rounded-xl bg-gradient-to-r from-[#A50D25] to-[#E63946] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-red-950/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                >
+                  Join Our Community
+                  <span className="text-lg transition-transform group-hover:translate-x-1">
+                    →
+                  </span>
+                </Link>
+              ))}
           </div>
         </div>
 
