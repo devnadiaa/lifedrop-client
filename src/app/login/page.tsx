@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useState, FormEvent, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { toast } from "react-toastify";
@@ -19,6 +19,11 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    setEmail("");
+    setPassword("");
+  }, []);
 
   const handleLogin = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -49,6 +54,9 @@ export default function LoginPage() {
         setLoading(false);
         return;
       }
+
+      setEmail("");
+      setPassword("");
 
       toast.success("Login successful! Welcome to LifeDrop.");
 
@@ -184,7 +192,11 @@ export default function LoginPage() {
             </p>
           </div>
 
-          <form onSubmit={handleLogin} className="space-y-5">
+          <form
+            onSubmit={handleLogin}
+            className="space-y-5"
+            autoComplete="off"
+          >
             <div>
               <label
                 htmlFor="email"
@@ -198,10 +210,13 @@ export default function LoginPage() {
               <input
                 id="email"
                 type="email"
+                name="login-email-field"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 placeholder="Enter your email address"
-                autoComplete="email"
+                autoComplete="off"
+                autoCapitalize="none"
+                spellCheck={false}
                 required
                 disabled={loading}
                 className={`w-full rounded-xl border px-4 py-3.5 text-sm outline-none transition focus:border-[#C8102E] focus:ring-2 focus:ring-red-100 disabled:cursor-not-allowed ${
@@ -226,10 +241,11 @@ export default function LoginPage() {
                 <input
                   id="password"
                   type={showPassword ? "text" : "password"}
+                  name="login-password-field"
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                   placeholder="Enter your password"
-                  autoComplete="current-password"
+                  autoComplete="new-password"
                   required
                   disabled={loading}
                   className={`w-full rounded-xl border px-4 py-3.5 pr-20 text-sm outline-none transition focus:border-[#C8102E] focus:ring-2 focus:ring-red-100 disabled:cursor-not-allowed ${
