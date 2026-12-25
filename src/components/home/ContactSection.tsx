@@ -88,7 +88,7 @@ export default function ContactSection() {
                 href="tel:+8801700000000"
                 className="mt-2 inline-block text-gray-600 transition hover:text-[#C8102E] dark:text-gray-300 dark:hover:text-red-400"
               >
-                +880 1700-000000
+                +880 1800-000000
               </a>
               <p className="mt-1 text-xs text-gray-400 dark:text-gray-500">
                 Demo contact number

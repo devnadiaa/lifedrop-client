@@ -1,20 +1,22 @@
 "use client";
 
-import { useEffect, useState, FormEvent, ChangeEvent } from "react";
+import {
+  useEffect,
+  useState,
+  type FormEvent,
+  type ChangeEvent,
+} from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { authClient } from "@/lib/auth-client";
+import { useTheme } from "@/components/providers/ThemeProvider";
 
 type LocationItem = {
-  id: string;
+  id: string | number;
   name: string;
-  district_id?: string;
-};
-
-type GeoResponse = {
-  data?: LocationItem[];
+  district_id?: string | number;
 };
 
 const bloodGroups = [
@@ -28,8 +30,27 @@ const bloodGroups = [
   "O-",
 ];
 
+const extractLocationData = (payload: unknown): LocationItem[] => {
+  if (!Array.isArray(payload)) return [];
+
+  const table = payload.find(
+    (item) =>
+      item &&
+      typeof item === "object" &&
+      Array.isArray((item as { data?: unknown }).data)
+  ) as { data: LocationItem[] } | undefined;
+
+  return table?.data || [];
+};
+
 export default function RegisterPage() {
   const router = useRouter();
+  const { theme, mounted } = useTheme();
+
+  const isDark = mounted && theme === "dark";
+  const logoSrc = isDark
+    ? "/lifedrop-logo2.png"
+    : "/lifedrop-logo.png";
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -42,7 +63,7 @@ export default function RegisterPage() {
   const [confirmPassword, setConfirmPassword] = useState("");
 
   const [districts, setDistricts] = useState<LocationItem[]>([]);
-  const [upazilas, setUpazilas] = useState<LocationItem[]>([]);
+  const [allUpazilas, setAllUpazilas] = useState<LocationItem[]>([]);
 
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -50,59 +71,65 @@ export default function RegisterPage() {
   const [uploading, setUploading] = useState(false);
   const [locationLoading, setLocationLoading] = useState(true);
 
-  useEffect(() => {
-    const loadDistricts = async () => {
-      try {
-        const response = await fetch(
-          "https://raw.githubusercontent.com/nuhil/bangladesh-geocode/master/districts/districts.json"
-        );
+  const upazilas = allUpazilas.filter(
+    (item) => String(item.district_id) === district
+  );
 
-        if (!response.ok) {
-          throw new Error("Failed to load districts");
+  const inputClass = `w-full rounded-xl border px-4 py-3 text-sm outline-none transition focus:border-[#C8102E] focus:ring-2 focus:ring-red-100 ${
+    isDark
+      ? "border-white/10 bg-[#292A2D] text-gray-100 placeholder:text-gray-500"
+      : "border-gray-200 bg-white text-[#252525] placeholder:text-gray-400"
+  }`;
+
+  const labelClass = `mb-2 block text-sm font-semibold ${
+    isDark ? "text-gray-200" : "text-gray-700"
+  }`;
+
+  const mutedTextClass = isDark ? "text-gray-400" : "text-gray-500";
+
+  useEffect(() => {
+    const loadLocations = async () => {
+      try {
+        setLocationLoading(true);
+
+        const [districtResponse, upazilaResponse] = await Promise.all([
+          fetch(
+            "https://raw.githubusercontent.com/nuhil/bangladesh-geocode/master/districts/districts.json"
+          ),
+          fetch(
+            "https://raw.githubusercontent.com/nuhil/bangladesh-geocode/master/upazilas/upazilas.json"
+          ),
+        ]);
+
+        if (!districtResponse.ok || !upazilaResponse.ok) {
+          throw new Error("Failed to load location data");
         }
 
-        const result: GeoResponse[] = await response.json();
-        setDistricts(result[2]?.data || []);
+        const [districtResult, upazilaResult] = await Promise.all([
+          districtResponse.json(),
+          upazilaResponse.json(),
+        ]);
+
+        const districtData = extractLocationData(districtResult);
+        const upazilaData = extractLocationData(upazilaResult);
+
+        if (districtData.length === 0 || upazilaData.length === 0) {
+          throw new Error("Location data is unavailable");
+        }
+
+        setDistricts(districtData);
+        setAllUpazilas(upazilaData);
       } catch {
-        toast.error("Could not load districts. Please refresh the page.");
+        toast.error(
+          "Could not load district and upazila names. Please refresh the page."
+        );
       } finally {
         setLocationLoading(false);
       }
     };
 
-    loadDistricts();
+    loadLocations();
   }, []);
-
-  useEffect(() => {
-    const loadUpazilas = async () => {
-      if (!district) {
-        setUpazilas([]);
-        return;
-      }
-
-      try {
-        const response = await fetch(
-          "https://raw.githubusercontent.com/nuhil/bangladesh-geocode/master/upazilas/upazilas.json"
-        );
-
-        if (!response.ok) {
-          throw new Error("Failed to load upazilas");
-        }
-
-        const result: GeoResponse[] = await response.json();
-
-        const selectedUpazilas = (result[2]?.data || []).filter(
-          (item) => item.district_id === district
-        );
-
-        setUpazilas(selectedUpazilas);
-      } catch {
-        toast.error("Could not load upazilas. Please try again.");
-      }
-    };
-
-    loadUpazilas();
-  }, [district]);
 
   const handleAvatarChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -111,11 +138,13 @@ export default function RegisterPage() {
 
     if (!file.type.startsWith("image/")) {
       toast.error("Please select a valid image.");
+      event.target.value = "";
       return;
     }
 
     if (file.size > 5 * 1024 * 1024) {
       toast.error("Image size must be less than 5 MB.");
+      event.target.value = "";
       return;
     }
 
@@ -183,6 +212,19 @@ export default function RegisterPage() {
       return;
     }
 
+    const selectedDistrict = districts.find(
+      (item) => String(item.id) === district
+    );
+
+    const selectedUpazila = upazilas.find(
+      (item) => String(item.id) === upazila
+    );
+
+    if (!selectedDistrict || !selectedUpazila) {
+      toast.error("Please select a valid district and upazila.");
+      return;
+    }
+
     try {
       setLoading(true);
       setUploading(true);
@@ -191,14 +233,6 @@ export default function RegisterPage() {
 
       setUploading(false);
 
-      const selectedDistrict = districts.find(
-        (item) => item.id === district
-      );
-
-      const selectedUpazila = upazilas.find(
-        (item) => item.id === upazila
-      );
-
       const { data, error } = await authClient.signUp.email({
         name: name.trim(),
         email: email.trim(),
@@ -206,8 +240,8 @@ export default function RegisterPage() {
         image: avatarUrl,
         ...({
           bloodGroup,
-          district: selectedDistrict?.name || "",
-          upazila: selectedUpazila?.name || "",
+          district: selectedDistrict.name,
+          upazila: selectedUpazila.name,
         }),
       });
 
@@ -234,14 +268,35 @@ export default function RegisterPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#FFF1F3] px-4 py-12 sm:px-6">
-      <div className="mx-auto grid max-w-6xl overflow-hidden rounded-3xl bg-white shadow-xl lg:grid-cols-2">
-        <div className="relative hidden min-h-[850px] flex-col justify-between overflow-hidden bg-[#FFF1F3] p-10 text-[#252525] lg:flex">
+    <main
+      className={`min-h-screen px-4 py-12 transition-colors sm:px-6 ${
+        isDark ? "bg-[#151515]" : "bg-[#FFF1F3]"
+      }`}
+    >
+      <div
+        className={`mx-auto grid max-w-6xl overflow-hidden rounded-3xl shadow-xl transition-colors lg:grid-cols-2 ${
+          isDark ? "bg-[#1D1D1D]" : "bg-white"
+        }`}
+      >
+        <div
+          className={`relative hidden min-h-[850px] flex-col justify-between overflow-hidden p-10 lg:flex ${
+            isDark
+              ? "bg-gradient-to-br from-[#29191D] via-[#1D1D1D] to-[#35151D] text-gray-100"
+              : "bg-[#FFF1F3] text-[#252525]"
+          }`}
+        >
           <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full border-[45px] border-[#C8102E]/5" />
+
           <div className="absolute -bottom-32 -left-20 h-96 w-96 rounded-full border-[55px] border-[#C8102E]/5" />
 
           <div className="relative z-10">
-            <span className="inline-flex rounded-full border border-red-100 bg-white px-4 py-2 text-sm font-bold tracking-wide text-[#C8102E] shadow-sm">
+            <span
+              className={`inline-flex rounded-full border px-4 py-2 text-sm font-bold tracking-wide shadow-sm ${
+                isDark
+                  ? "border-white/10 bg-[#292A2D] text-red-400"
+                  : "border-red-100 bg-white text-[#C8102E]"
+              }`}
+            >
               JOIN THE LIFEDROP COMMUNITY
             </span>
 
@@ -249,13 +304,20 @@ export default function RegisterPage() {
               Become a Donor.
               <br />
               Be Someone&apos;s
-              <span className="text-[#C8102E]"> Reason to Smile.</span>
+              <span className="text-[#C8102E]">
+                {" "}
+                Reason to Smile.
+              </span>
             </h2>
 
-            <p className="mt-4 max-w-sm text-base leading-8 text-gray-600">
-              Join LifeDrop and make a difference in someone&apos;s life. Create
-              your donor account and help connect patients with the blood
-              they urgently need.
+            <p
+              className={`mt-4 max-w-sm text-base leading-8 ${
+                isDark ? "text-gray-300" : "text-gray-600"
+              }`}
+            >
+              Join LifeDrop and make a difference in someone&apos;s life.
+              Create your donor account and help connect patients with the
+              blood they urgently need.
             </p>
 
             <div className="mt-7 space-y-5">
@@ -264,10 +326,8 @@ export default function RegisterPage() {
                   01
                 </span>
                 <div>
-                  <h3 className="font-bold text-[#252525]">
-                    Personal Information
-                  </h3>
-                  <p className="mt-1 text-sm leading-6 text-gray-500">
+                  <h3 className="font-bold">Personal Information</h3>
+                  <p className={`mt-1 text-sm leading-6 ${mutedTextClass}`}>
                     Enter your full name and email address.
                   </p>
                 </div>
@@ -278,10 +338,8 @@ export default function RegisterPage() {
                   02
                 </span>
                 <div>
-                  <h3 className="font-bold text-[#252525]">
-                    Profile &amp; Location
-                  </h3>
-                  <p className="mt-1 text-sm leading-6 text-gray-500">
+                  <h3 className="font-bold">Profile &amp; Location</h3>
+                  <p className={`mt-1 text-sm leading-6 ${mutedTextClass}`}>
                     Upload your photo and select your blood group, district
                     and upazila.
                   </p>
@@ -293,10 +351,8 @@ export default function RegisterPage() {
                   03
                 </span>
                 <div>
-                  <h3 className="font-bold text-[#252525]">
-                    Secure Your Account
-                  </h3>
-                  <p className="mt-1 text-sm leading-6 text-gray-500">
+                  <h3 className="font-bold">Secure Your Account</h3>
+                  <p className={`mt-1 text-sm leading-6 ${mutedTextClass}`}>
                     Create and confirm your account password.
                   </p>
                 </div>
@@ -307,10 +363,8 @@ export default function RegisterPage() {
                   04
                 </span>
                 <div>
-                  <h3 className="font-bold text-[#252525]">
-                    You&apos;re Ready!
-                  </h3>
-                  <p className="mt-1 text-sm leading-6 text-gray-500">
+                  <h3 className="font-bold">You&apos;re Ready!</h3>
+                  <p className={`mt-1 text-sm leading-6 ${mutedTextClass}`}>
                     Create your account and become a LifeDrop donor.
                   </p>
                 </div>
@@ -329,12 +383,19 @@ export default function RegisterPage() {
             </div>
           </div>
 
-          <div className="relative z-10 rounded-2xl border border-red-100 bg-white p-5 shadow-sm">
+          <div
+            className={`relative z-10 rounded-2xl border p-5 shadow-sm ${
+              isDark
+                ? "border-white/10 bg-[#202124]"
+                : "border-red-100 bg-white"
+            }`}
+          >
             <p className="text-base font-bold text-[#C8102E]">
-              &quot;Your one decision to donate blood can give someone a lifetime
-              of memories.&quot;
+              &quot;Your one decision to donate blood can give someone a
+              lifetime of memories.&quot;
             </p>
-            <p className="mt-2 text-sm text-gray-500">
+
+            <p className={`mt-2 text-sm ${mutedTextClass}`}>
               Together, we can save more lives.
             </p>
           </div>
@@ -342,24 +403,34 @@ export default function RegisterPage() {
 
         <div className="flex flex-col justify-center px-7 py-12 sm:px-12 lg:px-12">
           <Link href="/" className="mb-8 inline-flex w-fit items-center">
-            <Image
-              src="/lifedrop-logo.png"
-              alt="LifeDrop Logo"
-              width={170}
-              height={60}
-              priority
-              className="h-auto w-40 object-contain"
-            />
+            <div className="relative h-[60px] w-[170px] shrink-0">
+              <Image
+                src={logoSrc}
+                alt="LifeDrop Logo"
+                fill
+                priority
+                sizes="170px"
+                className={`object-contain ${
+                  isDark ? "scale-100" : "scale-[2] translate-y-1"
+                }`}
+              />
+            </div>
           </Link>
 
           <div className="mb-7">
             <p className="mb-3 text-sm font-bold uppercase tracking-widest text-[#C8102E]">
               Create Your Account
             </p>
-            <h1 className="text-3xl font-extrabold tracking-tight text-[#252525] sm:text-4xl">
+
+            <h1
+              className={`text-3xl font-extrabold tracking-tight sm:text-4xl ${
+                isDark ? "text-gray-100" : "text-[#252525]"
+              }`}
+            >
               Become a LifeDrop Donor
             </h1>
-            <p className="mt-3 leading-7 text-gray-500">
+
+            <p className={`mt-3 leading-7 ${mutedTextClass}`}>
               Complete the form below to join our community and help save
               lives.
             </p>
@@ -367,10 +438,7 @@ export default function RegisterPage() {
 
           <form onSubmit={handleRegister} className="space-y-4">
             <div>
-              <label
-                htmlFor="name"
-                className="mb-2 block text-sm font-semibold text-gray-700"
-              >
+              <label htmlFor="name" className={labelClass}>
                 Full Name
               </label>
               <input
@@ -381,15 +449,12 @@ export default function RegisterPage() {
                 placeholder="Enter your full name"
                 autoComplete="name"
                 required
-                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#C8102E] focus:ring-2 focus:ring-red-100"
+                className={inputClass}
               />
             </div>
 
             <div>
-              <label
-                htmlFor="email"
-                className="mb-2 block text-sm font-semibold text-gray-700"
-              >
+              <label htmlFor="email" className={labelClass}>
                 Email Address
               </label>
               <input
@@ -400,18 +465,22 @@ export default function RegisterPage() {
                 placeholder="Enter your email address"
                 autoComplete="email"
                 required
-                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#C8102E] focus:ring-2 focus:ring-red-100"
+                className={inputClass}
               />
             </div>
 
             <div>
-              <label
-                htmlFor="avatar"
-                className="mb-2 block text-sm font-semibold text-gray-700"
-              >
+              <label htmlFor="avatar" className={labelClass}>
                 Profile Photo
               </label>
-              <div className="flex items-center gap-4 rounded-xl border border-gray-200 p-3">
+
+              <div
+                className={`flex items-center gap-4 rounded-xl border p-3 ${
+                  isDark
+                    ? "border-white/10 bg-[#292A2D]"
+                    : "border-gray-200 bg-white"
+                }`}
+              >
                 {avatarPreview ? (
                   <Image
                     src={avatarPreview}
@@ -434,9 +503,12 @@ export default function RegisterPage() {
                     accept="image/*"
                     onChange={handleAvatarChange}
                     required
-                    className="w-full text-xs text-gray-500 file:mr-3 file:rounded-lg file:border-0 file:bg-[#FFF1F3] file:px-3 file:py-2 file:font-semibold file:text-[#C8102E]"
+                    className={`w-full text-xs file:mr-3 file:rounded-lg file:border-0 file:bg-[#FFF1F3] file:px-3 file:py-2 file:font-semibold file:text-[#C8102E] ${
+                      isDark ? "text-gray-300" : "text-gray-500"
+                    }`}
                   />
-                  <p className="mt-1 text-xs text-gray-400">
+
+                  <p className={`mt-1 text-xs ${mutedTextClass}`}>
                     Image file, maximum 5 MB
                   </p>
                 </div>
@@ -444,10 +516,7 @@ export default function RegisterPage() {
             </div>
 
             <div>
-              <label
-                htmlFor="bloodGroup"
-                className="mb-2 block text-sm font-semibold text-gray-700"
-              >
+              <label htmlFor="bloodGroup" className={labelClass}>
                 Blood Group
               </label>
               <select
@@ -455,7 +524,7 @@ export default function RegisterPage() {
                 value={bloodGroup}
                 onChange={(event) => setBloodGroup(event.target.value)}
                 required
-                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#C8102E] focus:ring-2 focus:ring-red-100"
+                className={inputClass}
               >
                 <option value="">Select your blood group</option>
                 {bloodGroups.map((group) => (
@@ -468,10 +537,7 @@ export default function RegisterPage() {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label
-                  htmlFor="district"
-                  className="mb-2 block text-sm font-semibold text-gray-700"
-                >
+                <label htmlFor="district" className={labelClass}>
                   District
                 </label>
                 <select
@@ -483,13 +549,15 @@ export default function RegisterPage() {
                   }}
                   required
                   disabled={locationLoading}
-                  className="w-full rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm outline-none transition focus:border-[#C8102E] focus:ring-2 focus:ring-red-100 disabled:bg-gray-100"
+                  className={`${inputClass} disabled:cursor-not-allowed disabled:opacity-60`}
                 >
                   <option value="">
-                    {locationLoading ? "Loading..." : "Select district"}
+                    {locationLoading
+                      ? "Loading districts..."
+                      : "Select district"}
                   </option>
                   {districts.map((item) => (
-                    <option key={item.id} value={item.id}>
+                    <option key={item.id} value={String(item.id)}>
                       {item.name}
                     </option>
                   ))}
@@ -497,10 +565,7 @@ export default function RegisterPage() {
               </div>
 
               <div>
-                <label
-                  htmlFor="upazila"
-                  className="mb-2 block text-sm font-semibold text-gray-700"
-                >
+                <label htmlFor="upazila" className={labelClass}>
                   Upazila
                 </label>
                 <select
@@ -509,11 +574,17 @@ export default function RegisterPage() {
                   onChange={(event) => setUpazila(event.target.value)}
                   required
                   disabled={!district || upazilas.length === 0}
-                  className="w-full rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm outline-none transition focus:border-[#C8102E] focus:ring-2 focus:ring-red-100 disabled:bg-gray-100"
+                  className={`${inputClass} disabled:cursor-not-allowed disabled:opacity-60`}
                 >
-                  <option value="">Select upazila</option>
+                  <option value="">
+                    {!district
+                      ? "Select district first"
+                      : upazilas.length === 0
+                        ? "No upazila available"
+                        : "Select upazila"}
+                  </option>
                   {upazilas.map((item) => (
-                    <option key={item.id} value={item.id}>
+                    <option key={item.id} value={String(item.id)}>
                       {item.name}
                     </option>
                   ))}
@@ -522,10 +593,7 @@ export default function RegisterPage() {
             </div>
 
             <div>
-              <label
-                htmlFor="password"
-                className="mb-2 block text-sm font-semibold text-gray-700"
-              >
+              <label htmlFor="password" className={labelClass}>
                 Password
               </label>
               <div className="relative">
@@ -537,7 +605,7 @@ export default function RegisterPage() {
                   placeholder="Create a password"
                   autoComplete="new-password"
                   required
-                  className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 pr-20 text-sm outline-none transition focus:border-[#C8102E] focus:ring-2 focus:ring-red-100"
+                  className={`${inputClass} pr-20`}
                 />
                 <button
                   type="button"
@@ -550,10 +618,7 @@ export default function RegisterPage() {
             </div>
 
             <div>
-              <label
-                htmlFor="confirmPassword"
-                className="mb-2 block text-sm font-semibold text-gray-700"
-              >
+              <label htmlFor="confirmPassword" className={labelClass}>
                 Confirm Password
               </label>
               <div className="relative">
@@ -567,7 +632,7 @@ export default function RegisterPage() {
                   placeholder="Confirm your password"
                   autoComplete="new-password"
                   required
-                  className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 pr-20 text-sm outline-none transition focus:border-[#C8102E] focus:ring-2 focus:ring-red-100"
+                  className={`${inputClass} pr-20`}
                 />
                 <button
                   type="button"
@@ -583,7 +648,7 @@ export default function RegisterPage() {
 
             <button
               type="submit"
-              disabled={loading || uploading}
+              disabled={loading || uploading || locationLoading}
               className="w-full rounded-xl bg-[#C8102E] px-5 py-4 text-sm font-bold text-white shadow-lg shadow-red-100 transition hover:-translate-y-0.5 hover:bg-[#A50D25] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {uploading
@@ -594,7 +659,7 @@ export default function RegisterPage() {
             </button>
           </form>
 
-          <p className="mt-7 text-center text-sm text-gray-500">
+          <p className={`mt-7 text-center text-sm ${mutedTextClass}`}>
             Already have an account?{" "}
             <Link
               href="/login"
