@@ -6,6 +6,7 @@ import Link from "next/link";
 import { toast } from "react-toastify";
 import { authClient } from "@/lib/auth-client";
 import { apiRequest } from "@/lib/api";
+import { useTheme } from "@/components/providers/ThemeProvider";
 import type { DonationRequest } from "@/components/donations/DonationRequestCard";
 import DonateModal from "@/components/donations/DonateModal";
 
@@ -23,6 +24,9 @@ type DonateResponse = {
 function DonationRequestDetailsContent() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
+  const { theme, mounted } = useTheme();
+
+  const isDark = mounted && theme === "dark";
 
   const { data: session, isPending: sessionPending } =
     authClient.useSession();
@@ -183,10 +187,18 @@ function DonationRequestDetailsContent() {
 
   if (sessionPending || isLoading) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#F8F8FA] px-4">
+      <main
+        className={`flex min-h-screen items-center justify-center px-4 ${
+          isDark ? "bg-[#111111]" : "bg-[#F8F8FA]"
+        }`}
+      >
         <div className="text-center">
           <div className="mx-auto h-12 w-12 animate-spin rounded-full border-4 border-[#C8102E]/20 border-t-[#C8102E]" />
-          <p className="mt-4 text-sm font-semibold text-gray-500">
+          <p
+            className={`mt-4 text-sm font-semibold ${
+              isDark ? "text-gray-400" : "text-gray-500"
+            }`}
+          >
             Loading donation request...
           </p>
         </div>
@@ -200,17 +212,35 @@ function DonationRequestDetailsContent() {
 
   if (error || !request) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#F8F8FA] px-4">
-        <div className="w-full max-w-lg rounded-3xl border border-gray-100 bg-white p-8 text-center shadow-sm">
+      <main
+        className={`flex min-h-screen items-center justify-center px-4 ${
+          isDark ? "bg-[#111111]" : "bg-[#F8F8FA]"
+        }`}
+      >
+        <div
+          className={`w-full max-w-lg rounded-3xl border p-8 text-center shadow-sm ${
+            isDark
+              ? "border-white/10 bg-[#202124]"
+              : "border-gray-100 bg-white"
+          }`}
+        >
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-red-50 text-3xl">
             ⚠️
           </div>
 
-          <h1 className="mt-5 text-2xl font-black text-[#252525]">
+          <h1
+            className={`mt-5 text-2xl font-black ${
+              isDark ? "text-gray-100" : "text-[#252525]"
+            }`}
+          >
             Unable to Load Request
           </h1>
 
-          <p className="mt-3 text-sm leading-6 text-gray-500">
+          <p
+            className={`mt-3 text-sm leading-6 ${
+              isDark ? "text-gray-400" : "text-gray-500"
+            }`}
+          >
             {error || "This donation request could not be found."}
           </p>
 
@@ -226,7 +256,11 @@ function DonationRequestDetailsContent() {
   }
 
   return (
-    <main className="min-h-screen bg-[#F8F8FA] px-4 py-10 sm:px-6 lg:px-8">
+    <main
+      className={`min-h-screen px-4 py-10 sm:px-6 lg:px-8 ${
+        isDark ? "bg-[#111111]" : "bg-[#F8F8FA]"
+      }`}
+    >
       <div className="mx-auto max-w-4xl">
         <Link
           href="/donation-requests"
@@ -235,7 +269,11 @@ function DonationRequestDetailsContent() {
           ← Back to Donation Requests
         </Link>
 
-        <div className="mt-6 overflow-hidden rounded-3xl bg-white shadow-sm">
+        <div
+          className={`mt-6 overflow-hidden rounded-3xl shadow-sm ${
+            isDark ? "bg-[#202124]" : "bg-white"
+          }`}
+        >
           <div className="relative overflow-hidden bg-gradient-to-r from-[#A50D25] via-[#C8102E] to-[#E63946] px-6 py-9 text-white sm:px-10">
             <div className="pointer-events-none absolute -right-16 -top-24 h-80 w-80 rounded-full border border-white/10" />
             <div className="pointer-events-none absolute -right-8 -top-16 h-64 w-64 rounded-full border border-white/10" />
@@ -319,89 +357,89 @@ function DonationRequestDetailsContent() {
           </div>
 
           <div className="p-6 sm:p-10">
-            <h2 className="text-xl font-extrabold text-[#252525]">
+            <h2
+              className={`text-xl font-extrabold ${
+                isDark ? "text-gray-100" : "text-[#252525]"
+              }`}
+            >
               Request Information
             </h2>
 
             <div className="mt-6 grid gap-5 sm:grid-cols-2">
-              <div className="rounded-2xl bg-gray-50 p-5">
-                <p className="text-xs font-bold uppercase tracking-wide text-gray-400">
-                  Recipient Name
-                </p>
-                <p className="mt-2 text-base font-bold text-[#252525]">
-                  {request.recipientName}
-                </p>
-              </div>
-
-              <div className="rounded-2xl bg-gray-50 p-5">
-                <p className="text-xs font-bold uppercase tracking-wide text-gray-400">
-                  Blood Group
-                </p>
-                <p className="mt-2 text-base font-bold text-[#C8102E]">
-                  {request.recipientBloodGroup}
-                </p>
-              </div>
-
-              <div className="rounded-2xl bg-gray-50 p-5">
-                <p className="text-xs font-bold uppercase tracking-wide text-gray-400">
-                  District
-                </p>
-                <p className="mt-2 text-base font-bold text-[#252525]">
-                  {request.recipientDistrict}
-                </p>
-              </div>
-
-              <div className="rounded-2xl bg-gray-50 p-5">
-                <p className="text-xs font-bold uppercase tracking-wide text-gray-400">
-                  Upazila
-                </p>
-                <p className="mt-2 text-base font-bold text-[#252525]">
-                  {request.recipientUpazila}
-                </p>
-              </div>
-
-              <div className="rounded-2xl bg-gray-50 p-5 sm:col-span-2">
-                <p className="text-xs font-bold uppercase tracking-wide text-gray-400">
-                  Hospital Name
-                </p>
-                <p className="mt-2 text-base font-bold text-[#252525]">
-                  {request.hospitalName}
-                </p>
-              </div>
-
-              <div className="rounded-2xl bg-gray-50 p-5 sm:col-span-2">
-                <p className="text-xs font-bold uppercase tracking-wide text-gray-400">
-                  Full Address
-                </p>
-                <p className="mt-2 text-base font-bold text-[#252525]">
-                  {request.fullAddress}
-                </p>
-              </div>
-
-              <div className="rounded-2xl bg-gray-50 p-5">
-                <p className="text-xs font-bold uppercase tracking-wide text-gray-400">
-                  Donation Date
-                </p>
-                <p className="mt-2 text-base font-bold text-[#252525]">
-                  {formattedDate}
-                </p>
-              </div>
-
-              <div className="rounded-2xl bg-gray-50 p-5">
-                <p className="text-xs font-bold uppercase tracking-wide text-gray-400">
-                  Required Time
-                </p>
-                <p className="mt-2 text-base font-bold text-[#252525]">
-                  {formattedTime}
-                </p>
-              </div>
+              {[
+                {
+                  label: "Recipient Name",
+                  value: request.recipientName,
+                },
+                {
+                  label: "Blood Group",
+                  value: request.recipientBloodGroup,
+                  blood: true,
+                },
+                {
+                  label: "District",
+                  value: request.recipientDistrict,
+                },
+                {
+                  label: "Upazila",
+                  value: request.recipientUpazila,
+                },
+                {
+                  label: "Hospital Name",
+                  value: request.hospitalName,
+                  wide: true,
+                },
+                {
+                  label: "Full Address",
+                  value: request.fullAddress,
+                  wide: true,
+                },
+                {
+                  label: "Donation Date",
+                  value: formattedDate,
+                },
+                {
+                  label: "Required Time",
+                  value: formattedTime,
+                },
+              ].map((item) => (
+                <div
+                  key={item.label}
+                  className={`rounded-2xl p-5 ${
+                    isDark ? "bg-[#292A2D]" : "bg-gray-50"
+                  } ${item.wide ? "sm:col-span-2" : ""}`}
+                >
+                  <p className="text-xs font-bold uppercase tracking-wide text-gray-400">
+                    {item.label}
+                  </p>
+                  <p
+                    className={`mt-2 text-base font-bold ${
+                      item.blood
+                        ? "text-[#C8102E]"
+                        : isDark
+                          ? "text-gray-100"
+                          : "text-[#252525]"
+                    }`}
+                  >
+                    {item.value}
+                  </p>
+                </div>
+              ))}
 
               {request.requestMessage && (
-                <div className="rounded-2xl bg-gray-50 p-5 sm:col-span-2">
+                <div
+                  className={`rounded-2xl p-5 sm:col-span-2 ${
+                    isDark ? "bg-[#292A2D]" : "bg-gray-50"
+                  }`}
+                >
                   <p className="text-xs font-bold uppercase tracking-wide text-gray-400">
                     Additional Message
                   </p>
-                  <p className="mt-2 whitespace-pre-wrap text-sm leading-7 text-gray-700">
+                  <p
+                    className={`mt-2 whitespace-pre-wrap text-sm leading-7 ${
+                      isDark ? "text-gray-300" : "text-gray-700"
+                    }`}
+                  >
                     {request.requestMessage}
                   </p>
                 </div>
@@ -409,18 +447,32 @@ function DonationRequestDetailsContent() {
             </div>
 
             {request.status === "pending" && isDonor && (
-              <div className="mt-8 rounded-2xl border border-[#FCE0E5] bg-[#FFF1F3] p-6">
+              <div
+                className={`mt-8 rounded-2xl border p-6 ${
+                  isDark
+                    ? "border-red-900/40 bg-[#29191D]"
+                    : "border-[#FCE0E5] bg-[#FFF1F3]"
+                }`}
+              >
                 {isRequestOwner ? (
-                  <p className="text-sm font-semibold leading-6 text-[#A50D25]">
+                  <p className="text-sm font-semibold leading-6 text-[#E63946]">
                     You cannot donate to your own donation request.
                   </p>
                 ) : (
                   <>
-                    <h3 className="text-lg font-extrabold text-[#252525]">
+                    <h3
+                      className={`text-lg font-extrabold ${
+                        isDark ? "text-gray-100" : "text-[#252525]"
+                      }`}
+                    >
                       Ready to Save a Life?
                     </h3>
 
-                    <p className="mt-2 text-sm leading-6 text-gray-600">
+                    <p
+                      className={`mt-2 text-sm leading-6 ${
+                        isDark ? "text-gray-300" : "text-gray-600"
+                      }`}
+                    >
                       Confirm your availability and accept this blood donation
                       request.
                     </p>
@@ -438,8 +490,16 @@ function DonationRequestDetailsContent() {
             )}
 
             {request.status !== "pending" && (
-              <div className="mt-8 rounded-2xl bg-gray-50 p-5">
-                <p className="text-sm font-semibold text-gray-600">
+              <div
+                className={`mt-8 rounded-2xl p-5 ${
+                  isDark ? "bg-[#292A2D]" : "bg-gray-50"
+                }`}
+              >
+                <p
+                  className={`text-sm font-semibold ${
+                    isDark ? "text-gray-300" : "text-gray-600"
+                  }`}
+                >
                   This donation request is no longer available for donation.
                 </p>
               </div>
@@ -466,7 +526,7 @@ export default function DonationRequestDetailsPage() {
   return (
     <Suspense
       fallback={
-        <main className="flex min-h-screen items-center justify-center bg-[#F8F8FA]">
+        <main className="flex min-h-screen items-center justify-center bg-[#F8F8FA] dark:bg-[#111111]">
           <div className="h-12 w-12 animate-spin rounded-full border-4 border-[#C8102E]/20 border-t-[#C8102E]" />
         </main>
       }
