@@ -52,45 +52,45 @@ export default function DonationRequestDetails({
         role="dialog"
         aria-modal="true"
         aria-labelledby="request-details-title"
-        className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-[28px] border border-white/60 bg-white shadow-[0_25px_80px_rgba(0,0,0,0.25)] dark:border-gray-700 dark:bg-[#252525]"
+        className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-[28px] border border-gray-200 bg-white shadow-[0_25px_80px_rgba(0,0,0,0.25)] dark:border-[#3A3A3A] dark:bg-[#252525]"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="relative overflow-hidden bg-gradient-to-br from-[#FFF1F3] via-[#FFE5E9] to-white px-6 py-8 dark:from-[#351b20] dark:via-[#302024] dark:to-[#252525] sm:px-9 sm:py-9">
-          <div className="pointer-events-none absolute -right-12 -top-16 h-56 w-56 rotate-45 border-[28px] border-[#C8102E]/[0.05]" />
+        <div className="relative overflow-hidden bg-gradient-to-br from-[#8F0B20] via-[#C8102E] to-[#E63946] px-6 py-8 dark:from-[#181818] dark:via-[#291116] dark:to-[#49101D] sm:px-9 sm:py-9">
+          <div className="pointer-events-none absolute -right-12 -top-16 h-56 w-56 rotate-45 border-[28px] border-white/[0.08]" />
 
-          <div className="pointer-events-none absolute bottom-[-70px] right-[30%] h-44 w-44 rotate-12 border-[20px] border-[#E63946]/[0.05]" />
+          <div className="pointer-events-none absolute bottom-[-70px] right-[30%] h-44 w-44 rotate-12 border-[20px] border-white/[0.08]" />
 
           <button
             type="button"
             onClick={onClose}
             aria-label="Close details"
-            className="absolute right-5 top-5 z-20 flex h-10 w-10 items-center justify-center rounded-xl border border-white bg-white/90 text-2xl text-gray-500 shadow-sm transition hover:rotate-90 hover:bg-[#C8102E] hover:text-white dark:border-gray-600 dark:bg-[#303030] dark:text-gray-300"
+            className="absolute right-5 top-5 z-20 flex h-10 w-10 items-center justify-center rounded-xl border border-white/30 bg-white/15 text-2xl text-white shadow-sm transition hover:rotate-90 hover:bg-white hover:text-[#C8102E]"
           >
             ×
           </button>
 
           <div className="relative z-10">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#C8102E]/10 bg-white/80 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#C8102E] shadow-sm dark:border-red-900 dark:bg-[#252525] dark:text-red-400">
-              <span className="h-2 w-2 rounded-full bg-[#E63946]" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-white shadow-sm">
+              <span className="h-2 w-2 rounded-full bg-white" />
               Donation Request Details
             </span>
 
             <div className="mt-7 flex items-center gap-4 sm:gap-5">
-              <div className="flex h-[76px] w-[76px] shrink-0 items-center justify-center rounded-[22px] bg-gradient-to-br from-[#E63946] to-[#A50D25] text-2xl font-black text-white shadow-lg shadow-red-200 sm:h-[88px] sm:w-[88px] sm:text-3xl">
+              <div className="flex h-[76px] w-[76px] shrink-0 items-center justify-center rounded-[22px] bg-white text-2xl font-black text-[#C8102E] shadow-lg sm:h-[88px] sm:w-[88px] sm:text-3xl">
                 {request.recipientBloodGroup}
               </div>
 
               <div className="min-w-0">
                 <h2
                   id="request-details-title"
-                  className="text-2xl font-black tracking-tight text-[#252525] dark:text-white sm:text-3xl"
+                  className="text-2xl font-black tracking-tight text-white sm:text-3xl"
                 >
                   {request.recipientName}
                 </h2>
 
-                <p className="mt-2 flex items-center gap-2 text-sm font-semibold text-gray-500 dark:text-gray-400">
+                <p className="mt-2 flex items-center gap-2 text-sm font-semibold text-white/85">
                   <svg
-                    className="h-4 w-4 shrink-0 text-[#C8102E]"
+                    className="h-4 w-4 shrink-0"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -107,10 +107,10 @@ export default function DonationRequestDetails({
           </div>
         </div>
 
-        <div className="space-y-7 p-5 sm:p-9">
+        <div className="space-y-7 bg-white p-5 dark:bg-[#252525] sm:p-9">
           <section>
             <div className="mb-4 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF1F3] text-[#C8102E] dark:bg-[#351b20]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF1F3] text-[#C8102E] dark:bg-[#351b20] dark:text-red-400">
                 <svg
                   className="h-5 w-5"
                   viewBox="0 0 24 24"
@@ -127,17 +127,17 @@ export default function DonationRequestDetails({
                 <h3 className="text-base font-extrabold text-[#252525] dark:text-white sm:text-lg">
                   Donation Information
                 </h3>
-                <p className="text-xs text-gray-400 dark:text-gray-500">
+                <p className="text-xs text-gray-500 dark:text-gray-400">
                   When the blood donation is needed
                 </p>
               </div>
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2">
-              <div className="rounded-2xl border border-gray-100 bg-[#F8F8FA] p-5 transition hover:border-[#F5C5CE] hover:bg-[#FFF8F9] dark:border-gray-700 dark:bg-[#303030] dark:hover:border-red-900 dark:hover:bg-[#351b20]">
-                <div className="flex items-center gap-2 text-gray-400">
+              <div className="rounded-2xl border border-gray-100 bg-[#F8F8FA] p-5 transition hover:border-[#F5C5CE] hover:bg-[#FFF8F9] dark:border-[#3A3A3A] dark:bg-[#303030] dark:hover:border-red-900 dark:hover:bg-[#351b20]">
+                <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400">
                   <svg
-                    className="h-4 w-4 text-[#C8102E]"
+                    className="h-4 w-4 text-[#C8102E] dark:text-red-400"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -156,10 +156,10 @@ export default function DonationRequestDetails({
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-gray-100 bg-[#F8F8FA] p-5 transition hover:border-[#F5C5CE] hover:bg-[#FFF8F9] dark:border-gray-700 dark:bg-[#303030] dark:hover:border-red-900 dark:hover:bg-[#351b20]">
-                <div className="flex items-center gap-2 text-gray-400">
+              <div className="rounded-2xl border border-gray-100 bg-[#F8F8FA] p-5 transition hover:border-[#F5C5CE] hover:bg-[#FFF8F9] dark:border-[#3A3A3A] dark:bg-[#303030] dark:hover:border-red-900 dark:hover:bg-[#351b20]">
+                <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400">
                   <svg
-                    className="h-4 w-4 text-[#C8102E]"
+                    className="h-4 w-4 text-[#C8102E] dark:text-red-400"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -182,7 +182,7 @@ export default function DonationRequestDetails({
 
           <section>
             <div className="mb-4 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF1F3] text-[#C8102E] dark:bg-[#351b20]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF1F3] text-[#C8102E] dark:bg-[#351b20] dark:text-red-400">
                 <svg
                   className="h-5 w-5"
                   viewBox="0 0 24 24"
@@ -199,15 +199,15 @@ export default function DonationRequestDetails({
                 <h3 className="text-base font-extrabold text-[#252525] dark:text-white sm:text-lg">
                   Hospital & Location
                 </h3>
-                <p className="text-xs text-gray-400 dark:text-gray-500">
+                <p className="text-xs text-gray-500 dark:text-gray-400">
                   Where the donation is needed
                 </p>
               </div>
             </div>
 
-            <div className="space-y-4 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm dark:border-gray-700 dark:bg-[#303030]">
+            <div className="space-y-4 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm dark:border-[#3A3A3A] dark:bg-[#303030]">
               <div>
-                <p className="text-[11px] font-extrabold uppercase tracking-wider text-gray-400">
+                <p className="text-[11px] font-extrabold uppercase tracking-wider text-gray-500 dark:text-gray-400">
                   Hospital Name
                 </p>
 
@@ -217,13 +217,13 @@ export default function DonationRequestDetails({
               </div>
 
               <div className="border-t border-dashed border-gray-200 pt-4 dark:border-gray-600">
-                <p className="text-[11px] font-extrabold uppercase tracking-wider text-gray-400">
+                <p className="text-[11px] font-extrabold uppercase tracking-wider text-gray-500 dark:text-gray-400">
                   Full Address
                 </p>
 
                 <p className="mt-2 flex items-start gap-2 text-sm leading-6 text-gray-600 dark:text-gray-300">
                   <svg
-                    className="mt-1 h-4 w-4 shrink-0 text-[#C8102E]"
+                    className="mt-1 h-4 w-4 shrink-0 text-[#C8102E] dark:text-red-400"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -241,7 +241,7 @@ export default function DonationRequestDetails({
           {request.requestMessage && (
             <section>
               <div className="mb-4 flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF1F3] text-[#C8102E] dark:bg-[#351b20]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF1F3] text-[#C8102E] dark:bg-[#351b20] dark:text-red-400">
                   <svg
                     className="h-5 w-5"
                     viewBox="0 0 24 24"
@@ -257,7 +257,7 @@ export default function DonationRequestDetails({
                   <h3 className="text-base font-extrabold text-[#252525] dark:text-white sm:text-lg">
                     Additional Message
                   </h3>
-                  <p className="text-xs text-gray-400 dark:text-gray-500">
+                  <p className="text-xs text-gray-500 dark:text-gray-400">
                     A message from the requester
                   </p>
                 </div>
@@ -271,7 +271,7 @@ export default function DonationRequestDetails({
             </section>
           )}
 
-          <div className="flex flex-col-reverse gap-3 border-t border-gray-100 pt-6 dark:border-gray-700 sm:flex-row">
+          <div className="flex flex-col-reverse gap-3 border-t border-gray-100 pt-6 dark:border-[#3A3A3A] sm:flex-row">
             <button
               type="button"
               onClick={onClose}
@@ -284,7 +284,7 @@ export default function DonationRequestDetails({
               <button
                 type="button"
                 onClick={() => onDonate(request)}
-                className="flex-1 rounded-xl bg-gradient-to-r from-[#C8102E] to-[#E63946] px-5 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-red-200 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-red-200"
+                className="flex-1 rounded-xl bg-gradient-to-r from-[#C8102E] to-[#E63946] px-5 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-red-200 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-red-200 dark:shadow-none"
               >
                 Donate Blood →
               </button>
@@ -299,7 +299,7 @@ export default function DonationRequestDetails({
             {!isLoggedIn && (
               <a
                 href="/login"
-                className="flex flex-1 items-center justify-center rounded-xl bg-gradient-to-r from-[#C8102E] to-[#E63946] px-5 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-red-200 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-red-200"
+                className="flex flex-1 items-center justify-center rounded-xl bg-gradient-to-r from-[#C8102E] to-[#E63946] px-5 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-red-200 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-red-200 dark:shadow-none"
               >
                 Login to Donate →
               </a>

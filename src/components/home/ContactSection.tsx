@@ -54,43 +54,51 @@ export default function ContactSection() {
     >
       <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-2">
         <div>
-          <span className="text-sm font-bold uppercase tracking-widest text-[#C8102E]">
+          <span className="text-sm font-bold uppercase tracking-widest text-[#C8102E] dark:text-red-400">
             Get In Touch
           </span>
 
           <h2 className="mt-4 text-4xl font-extrabold text-[#252525] dark:text-white">
             Let's Connect &
-            <span className="text-[#C8102E]"> Save Lives</span>
+            <span className="text-[#C8102E] dark:text-red-400">
+              {" "}Save Lives
+            </span>
           </h2>
 
-          <p className="mt-6 max-w-lg leading-8 text-gray-500 dark:text-gray-400">
+          <p className="mt-6 max-w-lg leading-8 text-gray-600 dark:text-gray-400">
             Have questions about LifeDrop? Send us a message.
             We would love to hear from you.
           </p>
 
           <div className="mt-10 space-y-5">
-            <div className="rounded-2xl bg-white p-5 shadow-sm dark:bg-[#252525]">
-              <p className="font-bold text-[#C8102E]">📍 Our Location</p>
+            <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition-colors dark:border-[#3A3A3A] dark:bg-[#252525]">
+              <p className="font-bold text-[#C8102E] dark:text-red-400">
+                📍 Our Location
+              </p>
               <p className="mt-2 text-gray-600 dark:text-gray-300">
                 Dhaka, Bangladesh
               </p>
             </div>
 
-            <div className="rounded-2xl bg-white p-5 shadow-sm dark:bg-[#252525]">
-              <p className="font-bold text-[#C8102E]">📞 Contact Number</p>
+            <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition-colors dark:border-[#3A3A3A] dark:bg-[#252525]">
+              <p className="font-bold text-[#C8102E] dark:text-red-400">
+                📞 Contact Number
+              </p>
               <a
                 href="tel:+8801700000000"
-                className="mt-2 inline-block text-gray-600 transition hover:text-[#C8102E] dark:text-gray-300"
+                className="mt-2 inline-block text-gray-600 transition hover:text-[#C8102E] dark:text-gray-300 dark:hover:text-red-400"
               >
                 +880 1700-000000
               </a>
-              <p className="mt-1 text-xs text-gray-400">
+              <p className="mt-1 text-xs text-gray-400 dark:text-gray-500">
                 Demo contact number
               </p>
             </div>
 
-            <div className="rounded-2xl bg-white p-5 shadow-sm dark:bg-[#252525]">
-              <p className="font-bold text-[#C8102E]">❤️ Our Mission</p>
+            <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition-colors dark:border-[#3A3A3A] dark:bg-[#252525]">
+              <p className="font-bold text-[#C8102E] dark:text-red-400">
+                ❤️ Our Mission
+              </p>
               <p className="mt-2 text-gray-600 dark:text-gray-300">
                 Connecting blood donors with people in need.
               </p>
@@ -100,7 +108,7 @@ export default function ContactSection() {
 
         <form
           onSubmit={handleSubmit}
-          className="rounded-3xl bg-white p-8 shadow-lg shadow-red-100 dark:bg-[#252525] dark:shadow-none"
+          className="rounded-3xl border border-gray-100 bg-white p-8 shadow-lg shadow-red-100 transition-colors dark:border-[#3A3A3A] dark:bg-[#252525] dark:shadow-none"
         >
           <h3 className="text-2xl font-bold text-[#252525] dark:text-white">
             Send Us a Message
@@ -118,7 +126,7 @@ export default function ContactSection() {
                 placeholder="Enter your name"
                 maxLength={100}
                 required
-                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100 dark:border-gray-600 dark:bg-[#181818] dark:text-white dark:placeholder:text-gray-500"
+                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100 dark:border-[#484848] dark:bg-[#181818] dark:text-white dark:placeholder:text-gray-500 dark:focus:border-red-500 dark:focus:ring-red-900/30"
               />
             </div>
 
@@ -133,7 +141,7 @@ export default function ContactSection() {
                 placeholder="Enter your email"
                 maxLength={150}
                 required
-                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100 dark:border-gray-600 dark:bg-[#181818] dark:text-white dark:placeholder:text-gray-500"
+                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100 dark:border-[#484848] dark:bg-[#181818] dark:text-white dark:placeholder:text-gray-500 dark:focus:border-red-500 dark:focus:ring-red-900/30"
               />
             </div>
 
@@ -148,7 +156,7 @@ export default function ContactSection() {
                 placeholder="Write your message..."
                 maxLength={2000}
                 required
-                className="w-full resize-none rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100 dark:border-gray-600 dark:bg-[#181818] dark:text-white dark:placeholder:text-gray-500"
+                className="w-full resize-none rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100 dark:border-[#484848] dark:bg-[#181818] dark:text-white dark:placeholder:text-gray-500 dark:focus:border-red-500 dark:focus:ring-red-900/30"
               />
             </div>
 

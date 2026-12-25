@@ -135,22 +135,25 @@ export default function BecomeVolunteerPage() {
       label: "Pending Review",
       description:
         "Your application has been submitted. Please wait while the admin reviews it.",
+      icon: "◷",
       className:
-        "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-300",
+        "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-800/50 dark:bg-[#302719] dark:text-amber-300",
     },
     approved: {
       label: "Application Approved",
       description:
         "Congratulations! Your volunteer application has been approved.",
+      icon: "✓",
       className:
-        "border-green-200 bg-green-50 text-green-700 dark:border-green-900 dark:bg-green-950/40 dark:text-green-300",
+        "border-green-200 bg-green-50 text-green-800 dark:border-green-800/50 dark:bg-[#1D3025] dark:text-green-300",
     },
     rejected: {
       label: "Application Rejected",
       description:
         "Your previous application was not approved. You can submit a new application.",
+      icon: "✕",
       className:
-        "border-red-200 bg-red-50 text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300",
+        "border-red-200 bg-red-50 text-red-800 dark:border-red-800/50 dark:bg-[#351F24] dark:text-red-300",
     },
   };
 
@@ -158,167 +161,269 @@ export default function BecomeVolunteerPage() {
     ? statusDetails[application.status]
     : null;
 
+  const features = [
+    {
+      icon: "♥",
+      title: "Support Donors",
+      description:
+        "Help connect blood donors with people who need blood.",
+    },
+    {
+      icon: "✓",
+      title: "Manage Requests",
+      description:
+        "Support the community by helping manage donation requests.",
+    },
+    {
+      icon: "✦",
+      title: "Make an Impact",
+      description:
+        "Become part of a community dedicated to saving lives.",
+    },
+  ];
+
   if (loading) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center bg-slate-50 transition-colors duration-300 dark:bg-[#181818]">
+      <div className="flex min-h-[60vh] items-center justify-center bg-background">
         <span className="animate-spin text-4xl text-[#C8102E]">◌</span>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 px-4 py-8 transition-colors duration-300 dark:bg-[#181818] sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-4xl">
-        <div className="overflow-hidden rounded-3xl bg-white shadow-sm transition-colors duration-300 dark:bg-[#252525]">
-          <div className="bg-gradient-to-r from-[#C8102E] to-[#9F0D25] px-6 py-10 text-white sm:px-10">
-            <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15">
-              <span className="text-3xl">♥</span>
-            </div>
+    <main className="min-h-screen bg-background px-4 py-7 text-foreground transition-colors duration-300 sm:px-6 sm:py-9 lg:px-8">
+      <div className="mx-auto max-w-5xl">
+        <div className="overflow-hidden rounded-3xl border border-border bg-surface shadow-[0_12px_40px_rgba(0,0,0,0.06)] dark:shadow-none">
 
-            <h1 className="text-2xl font-extrabold sm:text-3xl">
-              Become a Volunteer
-            </h1>
+          {/* Hero Banner */}
+          <section className="relative isolate overflow-hidden bg-gradient-to-r from-[#650D20] via-[#A50D25] to-[#E63946] px-6 py-8 text-white dark:from-[#181818] dark:via-[#241B1E] dark:to-[#65182B] sm:px-10 sm:py-9">
+            <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full border-[35px] border-white/[0.07]" />
+            <div className="pointer-events-none absolute -bottom-32 right-32 h-64 w-64 rounded-full border-[35px] border-white/[0.06]" />
 
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-red-50 sm:text-base">
-              Be a part of the LifeDrop community. Help people in need,
-              support blood donation activities, and make a difference in
-              someone's life.
-            </p>
-          </div>
-
-          <div className="space-y-8 p-6 sm:p-10">
-            <div className="grid gap-4 sm:grid-cols-3">
-              <div className="rounded-2xl border border-pink-100 bg-pink-50 p-5 transition-colors duration-300 dark:border-red-900/50 dark:bg-[#301e23]">
-                <span className="mb-3 block text-2xl text-[#C8102E]">♥</span>
-                <h3 className="font-bold text-gray-900 dark:text-white">
-                  Support Donors
-                </h3>
-                <p className="mt-2 text-sm leading-6 text-gray-600 dark:text-gray-300">
-                  Help connect blood donors with people who need blood.
-                </p>
+            <div className="relative z-10 max-w-3xl">
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold tracking-[0.14em] text-white backdrop-blur-sm">
+                <span className="text-base">♥</span>
+                LIFEDROP COMMUNITY
               </div>
 
-              <div className="rounded-2xl border border-pink-100 bg-pink-50 p-5 transition-colors duration-300 dark:border-red-900/50 dark:bg-[#301e23]">
-                <span className="mb-3 block text-2xl text-[#C8102E]">✓</span>
-                <h3 className="font-bold text-gray-900 dark:text-white">
-                  Manage Requests
-                </h3>
-                <p className="mt-2 text-sm leading-6 text-gray-600 dark:text-gray-300">
-                  Support the community by helping manage donation requests.
-                </p>
-              </div>
+              <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-white sm:text-sm">
+                Make Every Contribution Count
+              </p>
 
-              <div className="rounded-2xl border border-pink-100 bg-pink-50 p-5 transition-colors duration-300 dark:border-red-900/50 dark:bg-[#301e23]">
-                <span className="mb-3 block text-2xl text-[#C8102E]">ⓘ</span>
-                <h3 className="font-bold text-gray-900 dark:text-white">
-                  Make an Impact
-                </h3>
-                <p className="mt-2 text-sm leading-6 text-gray-600 dark:text-gray-300">
-                  Become part of a community dedicated to saving lives.
-                </p>
+              <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-[42px]">
+                Become a Volunteer
+              </h1>
+
+              <p className="mt-4 max-w-2xl text-sm leading-7 text-white sm:text-base">
+                Be a part of the LifeDrop community. Help people in need,
+                support blood donation activities, and make a difference in
+                someone&apos;s life.
+              </p>
+
+              <div className="mt-6 flex flex-wrap gap-3">
+                <span className="rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white backdrop-blur-sm">
+                  ♥ Help Save Lives
+                </span>
+
+                <span className="rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white backdrop-blur-sm">
+                  ✦ Join Our Community
+                </span>
               </div>
             </div>
 
+            <div className="pointer-events-none absolute bottom-8 right-12 hidden h-28 w-28 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-6xl text-white/20 backdrop-blur-sm lg:flex">
+              ♥
+            </div>
+          </section>
+
+          <div className="space-y-8 bg-surface p-5 sm:p-8 lg:p-10">
+
+            {/* Features */}
+            <section>
+              <div className="mb-5">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">
+                  Why Volunteer?
+                </p>
+
+                <h2 className="mt-2 text-xl font-extrabold text-text-primary sm:text-2xl">
+                  Be Someone&apos;s Reason to Smile
+                </h2>
+
+                <p className="mt-2 text-sm leading-6 text-text-secondary">
+                  Your time and support can make a meaningful difference.
+                </p>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-3">
+                {features.map((feature) => (
+                  <article
+                    key={feature.title}
+                    className="group rounded-2xl border border-border bg-surface-secondary p-5 transition-all duration-300 hover:-translate-y-1 hover:border-red-300 hover:shadow-lg hover:shadow-red-100/30 dark:hover:border-red-900/70 dark:hover:shadow-none"
+                  >
+                    <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary-light text-2xl font-bold text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
+                      {feature.icon}
+                    </div>
+
+                    <h3 className="text-base font-extrabold text-text-primary">
+                      {feature.title}
+                    </h3>
+
+                    <p className="mt-2 text-sm leading-6 text-text-secondary">
+                      {feature.description}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            {/* Application Status */}
             {application && currentStatus && (
-              <div
-                className={`rounded-2xl border p-6 ${currentStatus.className}`}
+              <section
+                className={`rounded-2xl border p-5 sm:p-6 ${currentStatus.className}`}
               >
-                <div className="flex items-start gap-3">
-                  <span className="mt-1 shrink-0 text-2xl">
-                    {application.status === "pending"
-                      ? "◷"
-                      : application.status === "approved"
-                        ? "✓"
-                        : "✕"}
-                  </span>
+                <div className="flex items-start gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-black/5 text-2xl font-bold dark:bg-white/10">
+                    {currentStatus.icon}
+                  </div>
 
-                  <div>
-                    <h2 className="text-lg font-extrabold">
-                      {currentStatus.label}
-                    </h2>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <h2 className="text-lg font-extrabold sm:text-xl">
+                        {currentStatus.label}
+                      </h2>
 
-                    <p className="mt-2 text-sm leading-6">
+                      <span className="rounded-full border border-current/20 px-3 py-1 text-xs font-bold">
+                        {application.status.toUpperCase()}
+                      </span>
+                    </div>
+
+                    <p className="mt-2 text-sm leading-7 opacity-90">
                       {currentStatus.description}
                     </p>
 
-                    <p className="mt-3 text-xs font-medium">
-                      Submitted:{" "}
-                      {new Date(application.createdAt).toLocaleDateString(
-                        "en-GB"
-                      )}
-                    </p>
-
-                    {application.reviewedAt && (
-                      <p className="mt-1 text-xs font-medium">
-                        Reviewed:{" "}
-                        {new Date(application.reviewedAt).toLocaleDateString(
+                    <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 border-t border-current/15 pt-4 text-xs font-semibold">
+                      <p>
+                        Submitted:{" "}
+                        {new Date(application.createdAt).toLocaleDateString(
                           "en-GB"
                         )}
                       </p>
-                    )}
+
+                      {application.reviewedAt && (
+                        <p>
+                          Reviewed:{" "}
+                          {new Date(application.reviewedAt).toLocaleDateString(
+                            "en-GB"
+                          )}
+                        </p>
+                      )}
+                    </div>
                   </div>
                 </div>
-              </div>
+              </section>
             )}
 
+            {/* Approved Application */}
             {application?.status === "approved" ? (
-              <div className="rounded-2xl border border-green-200 bg-green-50 p-6 transition-colors duration-300 dark:border-green-900 dark:bg-green-950/30">
-                <h2 className="text-lg font-bold text-green-800 dark:text-green-300">
-                  Welcome to the Volunteer Community!
-                </h2>
-                <p className="mt-2 text-sm leading-6 text-green-700 dark:text-green-400">
-                  Your role has been approved. Please refresh your session or
-                  sign in again if your dashboard still shows the Donor role.
-                </p>
-              </div>
+              <section className="rounded-2xl border border-green-200 bg-green-50 p-6 dark:border-green-900/60 dark:bg-[#1D3025] sm:p-7">
+                <div className="flex items-start gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-green-100 text-2xl font-bold text-green-700 dark:bg-[#254833] dark:text-green-300">
+                    ✓
+                  </div>
+
+                  <div>
+                    <h2 className="text-lg font-extrabold text-green-900 dark:text-green-300 sm:text-xl">
+                      Welcome to the Volunteer Community!
+                    </h2>
+
+                    <p className="mt-2 text-sm leading-7 text-green-800 dark:text-green-400">
+                      Your role has been approved. Please refresh your session
+                      or sign in again if your dashboard still shows the Donor
+                      role.
+                    </p>
+                  </div>
+                </div>
+              </section>
             ) : application?.status === "pending" ? (
-              <div className="rounded-2xl border border-gray-200 bg-gray-50 p-6 transition-colors duration-300 dark:border-gray-700 dark:bg-[#202020]">
-                <p className="text-sm leading-6 text-gray-600 dark:text-gray-300">
-                  Your application is waiting for admin review. You cannot
-                  submit another application while this one is pending.
-                </p>
-              </div>
+              <section className="rounded-2xl border border-border bg-surface-secondary p-5 sm:p-6">
+                <div className="flex items-start gap-3">
+                  <span className="text-xl text-amber-500">◷</span>
+
+                  <div>
+                    <h2 className="font-bold text-text-primary">
+                      Application Under Review
+                    </h2>
+
+                    <p className="mt-2 text-sm leading-7 text-text-secondary">
+                      Your application is waiting for admin review. You cannot
+                      submit another application while this one is pending.
+                    </p>
+                  </div>
+                </div>
+              </section>
             ) : (
-              <div>
-                <div className="mb-5">
-                  <h2 className="text-xl font-extrabold text-gray-900 dark:text-white">
+              /* Application Form */
+              <section>
+                <div className="mb-6">
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">
+                    Join LifeDrop
+                  </p>
+
+                  <h2 className="mt-2 text-xl font-extrabold text-text-primary sm:text-2xl">
                     {application?.status === "rejected"
                       ? "Submit a New Application"
                       : "Apply to Become a Volunteer"}
                   </h2>
 
-                  <p className="mt-2 text-sm leading-6 text-gray-600 dark:text-gray-300">
-                    Tell us why you want to become a LifeDrop volunteer.
-                    Your application will be reviewed by an administrator.
+                  <p className="mt-2 max-w-2xl text-sm leading-7 text-text-secondary">
+                    Tell us why you want to become a LifeDrop volunteer. Your
+                    application will be reviewed by an administrator.
                   </p>
                 </div>
 
                 <form onSubmit={handleSubmit}>
-                  <label
-                    htmlFor="message"
-                    className="mb-2 block text-sm font-bold text-gray-800 dark:text-gray-200"
-                  >
-                    Why do you want to become a volunteer? (Optional)
-                  </label>
+                  <div className="rounded-2xl border border-border bg-surface-secondary p-4 sm:p-6">
+                    <label
+                      htmlFor="message"
+                      className="mb-3 block text-sm font-bold text-text-primary"
+                    >
+                      Why do you want to become a volunteer?
+                      <span className="ml-2 font-medium text-text-muted">
+                        (Optional)
+                      </span>
+                    </label>
 
-                  <textarea
-                    id="message"
-                    rows={5}
-                    maxLength={500}
-                    value={message}
-                    onChange={(event) => setMessage(event.target.value)}
-                    placeholder="Write a short message about your interest in volunteering..."
-                    className="w-full resize-none rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-[#C8102E] focus:bg-white focus:ring-2 focus:ring-red-100 dark:border-gray-700 dark:bg-[#1d1d1d] dark:text-white dark:placeholder:text-gray-500 dark:focus:bg-[#202020] dark:focus:ring-red-900"
-                  />
+                    <textarea
+                      id="message"
+                      rows={5}
+                      maxLength={500}
+                      value={message}
+                      onChange={(event) => setMessage(event.target.value)}
+                      placeholder="Write a short message about your interest in volunteering..."
+                      className="w-full resize-none rounded-xl border border-input-border bg-input-background px-4 py-4 text-sm leading-7 text-text-primary outline-none transition-all placeholder:text-text-muted focus:border-primary focus:ring-4 focus:ring-red-100 dark:focus:ring-red-950/40"
+                    />
 
-                  <p className="mt-2 text-right text-xs text-gray-400 dark:text-gray-500">
-                    {message.length}/500 characters
-                  </p>
+                    <div className="mt-3 flex items-center justify-between gap-3">
+                      <p className="text-xs text-text-muted">
+                        Maximum 500 characters
+                      </p>
+
+                      <p
+                        className={`text-xs font-semibold ${
+                          message.length >= 500
+                            ? "text-red-600 dark:text-red-400"
+                            : "text-text-muted"
+                        }`}
+                      >
+                        {message.length}/500
+                      </p>
+                    </div>
+                  </div>
 
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#C8102E] px-6 py-3 text-sm font-bold text-white shadow-md shadow-red-100 transition hover:bg-[#A80D26] disabled:cursor-not-allowed disabled:opacity-60 dark:shadow-none sm:w-auto"
+                    className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-7 py-3 text-sm font-bold text-white shadow-lg shadow-red-200/40 transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 dark:shadow-none sm:w-auto"
                   >
                     {submitting ? (
                       <>
@@ -327,17 +432,17 @@ export default function BecomeVolunteerPage() {
                       </>
                     ) : (
                       <>
-                        <span>➤</span>
+                        <span className="text-base">➤</span>
                         Submit Application
                       </>
                     )}
                   </button>
                 </form>
-              </div>
+              </section>
             )}
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

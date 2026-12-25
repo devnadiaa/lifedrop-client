@@ -52,9 +52,9 @@ export default function DonationRequestCard({
   };
 
   return (
-    <article className="group flex h-full flex-col rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-red-100 hover:shadow-xl dark:border-gray-700 dark:bg-[#252525] dark:hover:border-red-900 sm:p-6">
+    <article className="group flex h-full flex-col rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-red-100 hover:shadow-xl dark:border-[#3A3A3A] dark:bg-[#252525] dark:hover:border-red-900 dark:hover:shadow-black/20 sm:p-6">
       <div className="flex items-start justify-between gap-3">
-        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#FFF1F3] text-xl font-extrabold text-[#C8102E] dark:bg-[#351b20]">
+        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#FFF1F3] text-xl font-extrabold text-[#C8102E] dark:bg-[#351b20] dark:text-red-400">
           {request.recipientBloodGroup}
         </div>
 
@@ -64,11 +64,11 @@ export default function DonationRequestCard({
       </div>
 
       <div className="mt-5">
-        <p className="text-xs font-bold uppercase tracking-widest text-[#C8102E]">
+        <p className="text-xs font-bold uppercase tracking-widest text-[#C8102E] dark:text-red-400">
           Blood Donation Request
         </p>
 
-        <h3 className="mt-2 text-xl font-extrabold text-[#252525] transition group-hover:text-[#C8102E] dark:text-white">
+        <h3 className="mt-2 text-xl font-extrabold text-[#252525] transition group-hover:text-[#C8102E] dark:text-white dark:group-hover:text-red-400">
           {request.recipientName}
         </h3>
 
@@ -77,14 +77,14 @@ export default function DonationRequestCard({
         </p>
       </div>
 
-      <div className="my-5 space-y-3 border-y border-gray-100 py-5 dark:border-gray-700">
+      <div className="my-5 space-y-3 border-y border-gray-100 py-5 dark:border-[#3A3A3A]">
         <div className="flex items-start gap-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-50 text-[#C8102E] dark:bg-[#351b20]">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-50 text-[#C8102E] dark:bg-[#351b20] dark:text-red-400">
             📍
           </span>
 
           <div>
-            <p className="text-xs font-semibold text-gray-400">
+            <p className="text-xs font-semibold text-gray-400 dark:text-gray-500">
               Location
             </p>
 
@@ -95,12 +95,12 @@ export default function DonationRequestCard({
         </div>
 
         <div className="flex items-start gap-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-50 text-[#C8102E] dark:bg-[#351b20]">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-50 text-[#C8102E] dark:bg-[#351b20] dark:text-red-400">
             📅
           </span>
 
           <div>
-            <p className="text-xs font-semibold text-gray-400">
+            <p className="text-xs font-semibold text-gray-400 dark:text-gray-500">
               Donation Date
             </p>
 
@@ -111,12 +111,12 @@ export default function DonationRequestCard({
         </div>
 
         <div className="flex items-start gap-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-50 text-[#C8102E] dark:bg-[#351b20]">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-50 text-[#C8102E] dark:bg-[#351b20] dark:text-red-400">
             🕒
           </span>
 
           <div>
-            <p className="text-xs font-semibold text-gray-400">
+            <p className="text-xs font-semibold text-gray-400 dark:text-gray-500">
               Required Time
             </p>
 
@@ -136,7 +136,7 @@ export default function DonationRequestCard({
       <button
         type="button"
         onClick={() => onViewDetails(request)}
-        className="mt-auto flex w-full items-center justify-center gap-2 rounded-xl bg-[#C8102E] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-[#A50D25] focus:outline-none focus:ring-4 focus:ring-red-100"
+        className="mt-auto flex w-full items-center justify-center gap-2 rounded-xl bg-[#C8102E] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-[#A50D25] focus:outline-none focus:ring-4 focus:ring-red-100 dark:focus:ring-red-900"
       >
         View Details
         <span aria-hidden="true">→</span>

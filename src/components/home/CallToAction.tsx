@@ -10,8 +10,8 @@ export default function CallToAction() {
 
   return (
     <section className="bg-white px-6 py-16 transition-colors duration-300 dark:bg-[#181818]">
-      <div className="mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-[#C8102E] px-8 py-16 text-center shadow-xl shadow-red-100 md:px-16">
-        <span className="text-4xl">♥</span>
+      <div className="mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-gradient-to-r from-[#A50D25] via-[#C8102E] to-[#E63946] px-8 py-16 text-center shadow-xl shadow-red-100 transition-colors duration-300 dark:bg-gradient-to-r dark:from-[#181818] dark:via-[#291116] dark:to-[#49101D] dark:shadow-black/30 md:px-16">
+        <span className="text-4xl text-white">♥</span>
 
         <h2 className="mt-5 text-3xl font-extrabold text-white md:text-5xl">
           Someone Needs Your Help Today
@@ -23,7 +23,13 @@ export default function CallToAction() {
         </p>
 
         <Link
-          href={isPending ? "#" : isLoggedIn ? "/dashboard" : "/register"}
+          href={
+            isPending
+              ? "#"
+              : isLoggedIn
+                ? "/donation-requests"
+                : "/register"
+          }
           onClick={(event) => {
             if (isPending) event.preventDefault();
           }}
@@ -35,7 +41,7 @@ export default function CallToAction() {
           {isPending
             ? "Please wait..."
             : isLoggedIn
-              ? "Go to Dashboard →"
+              ? "View Donation Requests →"
               : "Join LifeDrop Today →"}
         </Link>
       </div>

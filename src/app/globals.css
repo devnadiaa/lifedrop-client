@@ -3,20 +3,94 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #252525;
   color-scheme: light;
+
+  --background: #ffffff;
+  --foreground: #181818;
+
+  --surface: #ffffff;
+  --surface-secondary: #f9fafb;
+  --surface-tertiary: #f3f4f6;
+
+  --primary: #c8102e;
+  --primary-hover: #a50d25;
+  --primary-light: #fff1f3;
+
+  --text-primary: #181818;
+  --text-secondary: #525252;
+  --text-muted: #737373;
+
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+
+  --input-background: #ffffff;
+  --input-border: #d1d5db;
+
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --info: #2563eb;
+
+  --shadow-color: 0 4px 20px rgba(0, 0, 0, 0.06);
+  --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
 }
 
 .dark {
-  --background: #181818;
-  --foreground: #f3f4f6;
   color-scheme: dark;
+
+  --background: #111111;
+  --foreground: #f3f4f6;
+
+  --surface: #1c1c1c;
+  --surface-secondary: #252525;
+  --surface-tertiary: #303030;
+
+  --primary: #ef3340;
+  --primary-hover: #ff4b55;
+  --primary-light: #3b171d;
+
+  --text-primary: #f9fafb;
+  --text-secondary: #d1d5db;
+  --text-muted: #9ca3af;
+
+  --border: #383838;
+  --border-strong: #4b4b4b;
+
+  --input-background: #252525;
+  --input-border: #454545;
+
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --info: #60a5fa;
+
+  --shadow-color: 0 4px 24px rgba(0, 0, 0, 0.25);
+  --card-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-surface-tertiary: var(--surface-tertiary);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-light: var(--primary-light);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
 }
 
 * {
@@ -37,4 +111,48 @@ body {
   transition:
     background-color 0.25s ease,
     color 0.25s ease;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) var(--background);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
 }

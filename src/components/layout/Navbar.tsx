@@ -2,21 +2,34 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { authClient } from "@/lib/auth-client";
 import { useTheme } from "@/components/providers/ThemeProvider";
 
 export default function Navbar() {
   const { data: session, isPending } = authClient.useSession();
-  const { theme, toggleTheme } = useTheme();
+  const { theme, toggleTheme, mounted } = useTheme();
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
+
+  const isThemeReady = hydrated && mounted;
 
   const user = session?.user;
   const isLoggedIn = Boolean(user);
+
   const userRole =
     (user as typeof user & { role?: string })?.role || "donor";
+
+  const logoSrc =
+    isThemeReady && theme === "dark"
+      ? "/lifedrop-logo2.png"
+      : "/lifedrop-logo.png";
 
   const handleLogout = async () => {
     try {
@@ -48,17 +61,24 @@ export default function Navbar() {
         { name: "Contact", href: "/#contact" },
       ];
 
+  const themeIcon = !isThemeReady
+    ? " "
+    : theme === "dark"
+      ? "☀️"
+      : "🌙";
+
   return (
     <header className="sticky top-0 z-50 border-b border-gray-100 bg-white dark:border-gray-800 dark:bg-[#181818]">
       <nav className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 lg:px-8">
-        <Link href="/" className="shrink-0">
+        <Link href="/" className="flex shrink-0 items-center">
           <Image
-            src="/lifedrop-logo.png"
+            key={logoSrc}
+            src={logoSrc}
             alt="LifeDrop"
             width={190}
             height={65}
             priority
-            className="h-auto w-[165px]"
+            className="h-auto w-[165px] object-contain"
           />
         </Link>
 
@@ -84,10 +104,11 @@ export default function Navbar() {
         <div className="hidden items-center gap-4 lg:flex">
           <button
             onClick={toggleTheme}
+            disabled={!isThemeReady}
             aria-label="Toggle theme"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 text-lg transition hover:bg-[#FFF1F3] dark:border-gray-700 dark:hover:bg-gray-800"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 text-lg transition hover:bg-[#FFF1F3] disabled:cursor-wait dark:border-gray-700 dark:hover:bg-gray-800"
           >
-            {theme === "dark" ? "☀️" : "🌙"}
+            {themeIcon}
           </button>
 
           {!isPending && !isLoggedIn && (
@@ -205,10 +226,11 @@ export default function Navbar() {
         <div className="flex items-center gap-3 lg:hidden">
           <button
             onClick={toggleTheme}
+            disabled={!isThemeReady}
             aria-label="Toggle theme"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 text-lg dark:border-gray-700"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 text-lg disabled:cursor-wait dark:border-gray-700"
           >
-            {theme === "dark" ? "☀️" : "🌙"}
+            {themeIcon}
           </button>
 
           <button

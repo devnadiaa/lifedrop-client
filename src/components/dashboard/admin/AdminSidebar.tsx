@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
+import { useTheme } from "@/components/providers/ThemeProvider";
 
 type UserWithRole = {
   name?: string;
@@ -12,16 +13,8 @@ type UserWithRole = {
 };
 
 const navigation = [
-  {
-    label: "Overview",
-    href: "/dashboard",
-    icon: "⌂",
-  },
-  {
-    label: "All Users",
-    href: "/dashboard/all-users",
-    icon: "♙",
-  },
+  { label: "Overview", href: "/dashboard", icon: "⌂" },
+  { label: "All Users", href: "/dashboard/all-users", icon: "♙" },
   {
     label: "Donation Requests",
     href: "/dashboard/all-blood-donation-request",
@@ -37,19 +30,21 @@ const navigation = [
     href: "/dashboard/contact-messages",
     icon: "✉",
   },
-  {
-    label: "My Profile",
-    href: "/dashboard/profile",
-    icon: "◉",
-  },
+  { label: "My Profile", href: "/dashboard/profile", icon: "◉" },
 ];
 
 export default function AdminSidebar() {
   const pathname = usePathname();
   const router = useRouter();
   const { data: session } = authClient.useSession();
+  const { theme, mounted } = useTheme();
 
   const user = session?.user as UserWithRole | undefined;
+
+  const logoSrc =
+    mounted && theme === "dark"
+      ? "/lifedrop-logo2.png"
+      : "/lifedrop-logo.png";
 
   const handleLogout = async () => {
     await authClient.signOut();
@@ -58,22 +53,27 @@ export default function AdminSidebar() {
   };
 
   return (
-    <aside className="flex min-h-screen w-full shrink-0 flex-col border-r border-gray-100 bg-white text-gray-800 lg:sticky lg:top-0 lg:h-screen lg:w-[280px]">
-      <div className="border-b border-gray-100 px-5 py-3">
+    <aside className="flex min-h-screen w-full shrink-0 flex-col border-r border-gray-200 bg-white text-gray-800 transition-colors duration-300 dark:border-white/10 dark:bg-[#181818] dark:text-gray-100 lg:sticky lg:top-0 lg:h-screen lg:w-[280px]">
+      <div className="border-b border-gray-100 px-5 py-3 dark:border-white/10">
         <Link href="/" className="flex h-12 items-center">
           <Image
-            src="/lifedrop-logo.png"
+            key={logoSrc}
+            src={logoSrc}
             alt="LifeDrop"
-            width={180}
-            height={55}
+            width={340}
+            height={104}
             priority
-           className="h-[104px] w-auto max-w-[460px] object-contain object-left"
+            className={`object-contain object-left ${
+              mounted && theme === "dark"
+                ? "h-[48px] w-auto max-w-[165px]"
+                : "h-[104px] w-[340px] max-w-none"
+            }`}
           />
         </Link>
       </div>
 
-      <div className="border-b border-gray-100 px-5 py-4">
-        <div className="flex items-center gap-3 rounded-xl bg-[#FFF5F6] p-3">
+      <div className="border-b border-gray-100 px-5 py-4 dark:border-white/10">
+        <div className="flex items-center gap-3 rounded-xl bg-[#FFF5F6] p-3 dark:bg-[#2A1B1F]">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#C8102E] text-lg font-bold text-white">
             {user?.image ? (
               <img
@@ -87,10 +87,10 @@ export default function AdminSidebar() {
           </div>
 
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-bold text-gray-900">
+            <p className="truncate text-sm font-bold text-gray-900 dark:text-gray-100">
               {user?.name || "Administrator"}
             </p>
-            <p className="truncate text-xs text-gray-500">
+            <p className="truncate text-xs text-gray-500 dark:text-gray-400">
               {user?.email || "Welcome to LifeDrop"}
             </p>
           </div>
@@ -100,14 +100,14 @@ export default function AdminSidebar() {
           <span className="text-xs font-semibold uppercase tracking-wider text-gray-400">
             Account Role
           </span>
-          <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-bold text-[#C8102E]">
+          <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-bold text-[#C8102E] dark:bg-red-500/10 dark:text-red-400">
             Administrator
           </span>
         </div>
       </div>
 
       <nav className="flex-1 overflow-y-auto px-4 py-5">
-        <p className="mb-3 px-3 text-[11px] font-bold uppercase tracking-[0.15em] text-gray-400">
+        <p className="mb-3 px-3 text-[11px] font-bold uppercase tracking-[0.15em] text-gray-400 dark:text-gray-500">
           Main Menu
         </p>
 
@@ -124,15 +124,15 @@ export default function AdminSidebar() {
                 href={item.href}
                 className={`group flex min-h-[48px] items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all duration-200 ${
                   active
-                    ? "bg-[#C8102E] text-white shadow-md shadow-red-100"
-                    : "text-gray-600 hover:bg-[#FFF1F3] hover:text-[#C8102E]"
+                    ? "bg-[#C8102E] text-white shadow-md shadow-red-900/20"
+                    : "text-gray-600 hover:bg-[#FFF1F3] hover:text-[#C8102E] dark:text-gray-300 dark:hover:bg-red-500/10 dark:hover:text-red-400"
                 }`}
               >
                 <span
                   className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-lg transition ${
                     active
                       ? "bg-white/15 text-white"
-                      : "bg-gray-50 text-gray-500 group-hover:bg-white group-hover:text-[#C8102E]"
+                      : "bg-gray-100 text-gray-500 group-hover:bg-white group-hover:text-[#C8102E] dark:bg-white/5 dark:text-gray-400 dark:group-hover:bg-white/10 dark:group-hover:text-red-400"
                   }`}
                 >
                   {item.icon}
@@ -149,10 +149,10 @@ export default function AdminSidebar() {
         </div>
       </nav>
 
-      <div className="border-t border-gray-100 p-4">
+      <div className="border-t border-gray-100 p-4 dark:border-white/10">
         <Link
           href="/"
-          className="mb-2 flex min-h-11 items-center gap-3 rounded-xl px-3.5 text-sm font-semibold text-gray-600 transition hover:bg-gray-50 hover:text-[#C8102E]"
+          className="mb-2 flex min-h-11 items-center gap-3 rounded-xl px-3.5 text-sm font-semibold text-gray-600 transition hover:bg-gray-100 hover:text-[#C8102E] dark:text-gray-300 dark:hover:bg-white/5 dark:hover:text-red-400"
         >
           <span className="text-lg">⌂</span>
           Back to Home
@@ -161,7 +161,7 @@ export default function AdminSidebar() {
         <button
           type="button"
           onClick={handleLogout}
-          className="flex min-h-11 w-full items-center gap-3 rounded-xl bg-[#FFF1F3] px-3.5 text-sm font-semibold text-[#C8102E] transition hover:bg-red-100"
+          className="flex min-h-11 w-full items-center gap-3 rounded-xl bg-[#FFF1F3] px-3.5 text-sm font-semibold text-[#C8102E] transition hover:bg-red-100 dark:bg-red-500/10 dark:text-red-400 dark:hover:bg-red-500/20"
         >
           <span className="text-lg">↪</span>
           Logout

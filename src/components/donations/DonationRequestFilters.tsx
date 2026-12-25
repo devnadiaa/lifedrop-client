@@ -33,13 +33,13 @@ export default function DonationRequestFilters({
   const hasFilters = Boolean(search || bloodGroup || district);
 
   const inputClass =
-    "w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition focus:border-[#C8102E] focus:bg-white focus:ring-2 focus:ring-red-100 dark:border-gray-600 dark:bg-[#303030] dark:text-gray-200 dark:focus:bg-[#383838] dark:focus:ring-red-900";
+    "w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-[#C8102E] focus:bg-white focus:ring-2 focus:ring-red-100 dark:border-gray-600 dark:bg-[#303030] dark:text-gray-200 dark:placeholder:text-gray-500 dark:focus:border-red-500 dark:focus:bg-[#383838] dark:focus:ring-red-900";
 
   const labelClass =
     "mb-2 block text-sm font-semibold text-gray-700 dark:text-gray-300";
 
   return (
-    <section className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm dark:border-gray-700 dark:bg-[#252525] sm:p-6">
+    <section className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition-colors duration-300 dark:border-gray-700 dark:bg-[#252525] sm:p-6">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-lg font-extrabold text-[#252525] dark:text-white">
@@ -55,7 +55,7 @@ export default function DonationRequestFilters({
           <button
             type="button"
             onClick={onClear}
-            className="text-sm font-bold text-[#C8102E] transition hover:text-[#A50D25] dark:text-red-400 dark:hover:text-red-300"
+            className="text-sm font-bold text-[#C8102E] transition hover:text-[#A50D25] focus:outline-none focus:ring-2 focus:ring-red-200 dark:text-red-400 dark:hover:text-red-300 dark:focus:ring-red-900"
           >
             Clear Filters
           </button>

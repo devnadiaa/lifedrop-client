@@ -104,14 +104,16 @@ export default function AdminDashboardHome() {
       value: stats?.totalDonors,
       icon: "♥",
       description: "Registered blood donors",
-      color: "bg-red-50 text-[#C8102E] dark:bg-red-950 dark:text-red-400",
+      color:
+        "bg-red-50 text-[#C8102E] dark:bg-red-500/10 dark:text-red-400",
     },
     {
       title: "Total Funding",
       value: stats?.totalFunding,
       icon: "$",
       description: "Total collected funds",
-      color: "bg-green-50 text-green-700 dark:bg-green-950 dark:text-green-400",
+      color:
+        "bg-green-50 text-green-700 dark:bg-green-500/10 dark:text-green-400",
       currency: true,
     },
     {
@@ -119,7 +121,8 @@ export default function AdminDashboardHome() {
       value: stats?.totalRequests,
       icon: "▤",
       description: "Total blood donation requests",
-      color: "bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-400",
+      color:
+        "bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400",
     },
   ];
 
@@ -144,7 +147,7 @@ export default function AdminDashboardHome() {
 
   const donutBackground = (() => {
     if (totalStatusRequests === 0) {
-      return "#E5E7EB";
+      return "#6B7280";
     }
 
     let currentPercentage = 0;
@@ -162,50 +165,67 @@ export default function AdminDashboardHome() {
     return `conic-gradient(${segments.join(", ")})`;
   })();
 
-  return (
-    <div className="mx-auto max-w-7xl space-y-8 text-[#252525] dark:text-gray-100">
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#181818] to-[#3A1119] p-7 text-white shadow-lg sm:p-10">
-        <div className="relative z-10 max-w-2xl">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-red-300">
-            Admin Dashboard
-          </p>
+  const surfaceClass =
+    "rounded-2xl border border-gray-200/80 bg-white shadow-sm transition-colors dark:border-white/10 dark:bg-[#222222]";
 
-          <h1 className="text-2xl font-extrabold sm:text-3xl">
-            Welcome back, {user?.name || "Administrator"}!
+  const headingClass =
+    "font-extrabold tracking-tight text-gray-900 dark:text-white";
+
+  const descriptionClass = "text-gray-500 dark:text-gray-400";
+
+  return (
+    <div className="mx-auto max-w-7xl space-y-8 text-gray-900 dark:text-gray-100">
+      <section className="relative isolate overflow-hidden rounded-3xl border border-red-100 bg-gradient-to-br from-[#FFF5F5] via-white to-[#FFE5E8] p-7 shadow-sm dark:border-red-500/20 dark:bg-gradient-to-br dark:from-[#29191D] dark:via-[#1D1D1D] dark:to-[#35151D] sm:p-10 lg:p-12">
+        <div className="pointer-events-none absolute -right-16 -top-20 h-72 w-72 rounded-full border-[45px] border-red-200/40 dark:border-red-400/10" />
+        <div className="pointer-events-none absolute -bottom-36 right-28 h-80 w-80 rounded-full bg-red-200/30 blur-3xl dark:bg-red-600/10" />
+        <div className="pointer-events-none absolute right-12 top-12 h-3 w-3 rounded-full bg-red-400/70" />
+        <div className="pointer-events-none absolute right-36 top-32 h-2 w-2 rounded-full bg-red-300 dark:bg-red-400/60" />
+
+        <div className="relative z-10 max-w-3xl">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-red-200 bg-white/80 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[#C8102E] shadow-sm dark:border-red-400/20 dark:bg-white/5 dark:text-red-300">
+            <span className="h-2 w-2 rounded-full bg-[#C8102E] dark:bg-red-400" />
+            Admin Control Center
+          </div>
+
+          <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-gray-950 dark:text-white sm:text-4xl lg:text-5xl">
+            Welcome back,{" "}
+            <span className="text-[#C8102E] dark:text-red-400">
+              {user?.name || "Administrator"}
+            </span>
+            !
           </h1>
 
-          <p className="mt-3 text-sm leading-6 text-gray-300 sm:text-base">
+          <p className="mt-5 max-w-2xl text-sm leading-7 text-gray-600 dark:text-gray-300 sm:text-base">
             Manage your LifeDrop community, monitor donation activities, and
             help keep the blood donation network running smoothly.
           </p>
 
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap gap-3">
             <Link
               href="/dashboard/all-users"
-              className="inline-flex items-center rounded-xl bg-[#C8102E] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#A30D25]"
+              className="inline-flex items-center justify-center rounded-xl bg-[#C8102E] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-red-900/10 transition hover:-translate-y-0.5 hover:bg-[#A30D25] hover:shadow-red-900/20"
             >
-              Manage Users
+              Manage Users <span className="ml-2">→</span>
             </Link>
 
             <Link
               href="/dashboard/all-blood-donation-request"
-              className="inline-flex items-center rounded-xl border border-white/20 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10"
+              className="inline-flex items-center justify-center rounded-xl border border-red-200 bg-white/80 px-6 py-3.5 text-sm font-bold text-gray-800 transition hover:-translate-y-0.5 hover:border-red-300 hover:bg-red-50 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
             >
-              View Donation Requests
+              View Donation Requests <span className="ml-2">→</span>
             </Link>
           </div>
         </div>
 
-        <div className="pointer-events-none absolute -right-10 -top-10 h-64 w-64 rounded-full border-[35px] border-white/5" />
-        <div className="pointer-events-none absolute -bottom-24 right-24 h-64 w-64 rounded-full border-[35px] border-red-400/10" />
+        <div className="pointer-events-none absolute bottom-8 right-10 hidden h-32 w-32 items-center justify-center rounded-full border border-red-200/60 bg-white/30 text-5xl text-red-300/70 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.03] dark:text-red-400/30 lg:flex">
+          ♥
+        </div>
       </section>
 
       <section>
         <div className="mb-5">
-          <h2 className="text-xl font-extrabold text-gray-900 dark:text-white">
-            Platform Overview
-          </h2>
-          <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+          <h2 className={`text-xl ${headingClass}`}>Platform Overview</h2>
+          <p className={`mt-1 text-sm ${descriptionClass}`}>
             A quick overview of your LifeDrop platform.
           </p>
         </div>
@@ -214,15 +234,15 @@ export default function AdminDashboardHome() {
           {cards.map((card) => (
             <div
               key={card.title}
-              className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:border-gray-700 dark:bg-[#252525]"
+              className={`${surfaceClass} p-6 hover:-translate-y-1 hover:shadow-md`}
             >
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-4">
                 <div>
                   <p className="text-sm font-semibold text-gray-500 dark:text-gray-400">
                     {card.title}
                   </p>
 
-                  <h3 className="mt-3 text-3xl font-extrabold text-gray-900 dark:text-white">
+                  <h3 className="mt-3 text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white">
                     {loading
                       ? "..."
                       : card.value === undefined
@@ -234,7 +254,7 @@ export default function AdminDashboardHome() {
                 </div>
 
                 <div
-                  className={`flex h-14 w-14 items-center justify-center rounded-2xl text-2xl font-bold ${card.color}`}
+                  className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-2xl font-bold ${card.color}`}
                 >
                   {card.icon}
                 </div>
@@ -250,21 +270,19 @@ export default function AdminDashboardHome() {
 
       <section>
         <div className="mb-5">
-          <h2 className="text-xl font-extrabold text-gray-900 dark:text-white">
-            Donation Analytics
-          </h2>
-          <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+          <h2 className={`text-xl ${headingClass}`}>Donation Analytics</h2>
+          <p className={`mt-1 text-sm ${descriptionClass}`}>
             Visual insights into donation activities across LifeDrop.
           </p>
         </div>
 
         <div className="grid gap-6 xl:grid-cols-2">
-          <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-[#252525]">
+          <div className={`${surfaceClass} p-6`}>
             <h3 className="text-lg font-extrabold text-gray-900 dark:text-white">
               Donation Status
             </h3>
 
-            <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+            <p className={`mt-1 text-sm ${descriptionClass}`}>
               Overview of all donation request statuses.
             </p>
 
@@ -280,7 +298,7 @@ export default function AdminDashboardHome() {
                     background: donutBackground,
                   }}
                 >
-                  <div className="flex h-32 w-32 flex-col items-center justify-center rounded-full bg-white dark:bg-[#252525]">
+                  <div className="flex h-32 w-32 flex-col items-center justify-center rounded-full bg-white dark:bg-[#222222]">
                     <span className="text-3xl font-extrabold text-gray-900 dark:text-white">
                       {totalStatusRequests}
                     </span>
@@ -326,12 +344,12 @@ export default function AdminDashboardHome() {
             )}
           </div>
 
-          <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-[#252525]">
+          <div className={`${surfaceClass} p-6`}>
             <h3 className="text-lg font-extrabold text-gray-900 dark:text-white">
               Monthly Donation Requests
             </h3>
 
-            <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+            <p className={`mt-1 text-sm ${descriptionClass}`}>
               Donation requests created during the last six months.
             </p>
 
@@ -340,7 +358,7 @@ export default function AdminDashboardHome() {
                 Loading chart...
               </div>
             ) : (
-              <div className="mt-8 flex h-64 items-end justify-between gap-3 border-b border-gray-100 px-1 dark:border-gray-700">
+              <div className="mt-8 flex h-64 items-end justify-between gap-3 border-b border-gray-100 px-1 dark:border-white/10">
                 {monthlyRequests.map((item) => (
                   <div
                     key={item.month}
@@ -378,7 +396,7 @@ export default function AdminDashboardHome() {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-[#252525]">
+      <section className={`${surfaceClass} p-6`}>
         <h2 className="text-lg font-extrabold text-gray-900 dark:text-white">
           Administration Shortcuts
         </h2>
@@ -386,30 +404,30 @@ export default function AdminDashboardHome() {
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           <Link
             href="/dashboard/all-users"
-            className="rounded-xl border border-gray-100 p-5 transition hover:border-red-200 hover:bg-red-50/50 dark:border-gray-700 dark:hover:bg-red-950/20"
+            className="rounded-xl border border-gray-200 bg-gray-50/70 p-5 transition hover:border-red-200 hover:bg-red-50/70 dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-red-400/30 dark:hover:bg-red-500/5"
           >
             <h3 className="font-bold text-gray-900 dark:text-white">
               User Management
             </h3>
-            <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+            <p className="mt-2 text-sm leading-6 text-gray-500 dark:text-gray-400">
               Manage users, update roles, and control account status.
             </p>
-            <span className="mt-4 inline-block text-sm font-bold text-[#C8102E]">
+            <span className="mt-4 inline-block text-sm font-bold text-[#C8102E] dark:text-red-400">
               Manage Users →
             </span>
           </Link>
 
           <Link
             href="/dashboard/all-blood-donation-request"
-            className="rounded-xl border border-gray-100 p-5 transition hover:border-red-200 hover:bg-red-50/50 dark:border-gray-700 dark:hover:bg-red-950/20"
+            className="rounded-xl border border-gray-200 bg-gray-50/70 p-5 transition hover:border-red-200 hover:bg-red-50/70 dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-red-400/30 dark:hover:bg-red-500/5"
           >
             <h3 className="font-bold text-gray-900 dark:text-white">
               Donation Management
             </h3>
-            <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+            <p className="mt-2 text-sm leading-6 text-gray-500 dark:text-gray-400">
               Review and manage blood donation requests across the platform.
             </p>
-            <span className="mt-4 inline-block text-sm font-bold text-[#C8102E]">
+            <span className="mt-4 inline-block text-sm font-bold text-[#C8102E] dark:text-red-400">
               View Requests →
             </span>
           </Link>

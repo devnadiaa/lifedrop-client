@@ -335,38 +335,58 @@ export default function AllBloodDonationRequestsPage() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-8 pb-10 text-gray-900 dark:text-gray-100">
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#181818] to-[#54121f] p-7 text-white shadow-xl transition-colors duration-300 dark:from-[#080808] dark:to-[#252525] sm:p-10">
+      <section className="relative isolate overflow-hidden rounded-3xl bg-gradient-to-r from-[#181818] via-[#45101D] to-[#A50D25] p-7 text-white shadow-xl transition-colors duration-300 dark:from-[#080808] dark:via-[#1D1115] dark:to-[#551326] sm:p-10">
+        <div className="pointer-events-none absolute -right-16 -top-20 h-72 w-72 rounded-full border-[35px] border-white/[0.06]" />
+        <div className="pointer-events-none absolute -bottom-32 right-24 h-72 w-72 rounded-full border-[35px] border-white/[0.06]" />
+
+        <div className="pointer-events-none absolute right-10 top-1/2 hidden h-40 w-40 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] shadow-2xl backdrop-blur-sm lg:flex">
+          <div className="flex h-28 w-28 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-6xl text-white/90 shadow-inner">
+            ♥
+          </div>
+        </div>
+
         <div className="relative z-10 max-w-2xl">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold text-red-100">
-            <span>♥</span>
-            LifeDrop Management
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold tracking-wide text-white shadow-sm backdrop-blur-md">
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white/15 text-sm text-red-200">
+              ♥
+            </span>
+            LIFEDROP MANAGEMENT
           </div>
 
-          <h1 className="text-2xl font-extrabold tracking-tight sm:text-4xl">
+          <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-red-200 sm:text-sm">
+            Community & Donation Coordination
+          </p>
+
+          <h1 className="text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">
             Blood Donation Requests
           </h1>
 
-          <p className="mt-3 max-w-xl text-sm leading-7 text-gray-300 sm:text-base">
+          <p className="mt-3 max-w-xl text-sm leading-7 text-white/75 sm:text-base">
             {role === "admin"
               ? "Manage donation requests, review details, and monitor every donation."
               : "Review donation requests and help connect blood donors with people in need."}
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
-            <div className="rounded-xl bg-white/10 px-4 py-3 backdrop-blur">
-              <p className="text-xs text-gray-300">Total Requests</p>
-              <p className="mt-1 text-2xl font-extrabold">{counts.all}</p>
+            <div className="rounded-xl border border-white/15 bg-white/10 px-4 py-3 shadow-sm backdrop-blur-md">
+              <p className="text-xs font-medium text-white/65">
+                Total Requests
+              </p>
+              <p className="mt-1 text-2xl font-extrabold tracking-tight text-white">
+                {counts.all}
+              </p>
             </div>
 
-            <div className="rounded-xl bg-white/10 px-4 py-3 backdrop-blur">
-              <p className="text-xs text-gray-300">Pending Requests</p>
-              <p className="mt-1 text-2xl font-extrabold">{counts.pending}</p>
+            <div className="rounded-xl border border-white/15 bg-white/10 px-4 py-3 shadow-sm backdrop-blur-md">
+              <p className="text-xs font-medium text-white/65">
+                Pending Requests
+              </p>
+              <p className="mt-1 text-2xl font-extrabold tracking-tight text-white">
+                {counts.pending}
+              </p>
             </div>
           </div>
         </div>
-
-        <div className="absolute -right-16 -top-20 h-72 w-72 rounded-full border-[35px] border-white/5" />
-        <div className="absolute -bottom-32 right-24 h-72 w-72 rounded-full border-[35px] border-white/5" />
       </section>
 
       <section className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-5">

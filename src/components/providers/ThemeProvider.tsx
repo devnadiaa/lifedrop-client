@@ -5,7 +5,7 @@ import {
   useContext,
   useEffect,
   useState,
-  ReactNode,
+  type ReactNode,
 } from "react";
 
 type Theme = "light" | "dark";
@@ -13,12 +13,14 @@ type Theme = "light" | "dark";
 type ThemeContextType = {
   theme: Theme;
   toggleTheme: () => void;
+  mounted: boolean;
 };
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>("light");
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     const savedTheme = localStorage.getItem("lifedrop-theme");
@@ -32,11 +34,16 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       "dark",
       initialTheme === "dark"
     );
+
+    setMounted(true);
   }, []);
 
   const toggleTheme = () => {
+    if (!mounted) return;
+
     setTheme((currentTheme) => {
-      const newTheme = currentTheme === "light" ? "dark" : "light";
+      const newTheme: Theme =
+        currentTheme === "light" ? "dark" : "light";
 
       document.documentElement.classList.toggle(
         "dark",
@@ -50,7 +57,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+    <ThemeContext.Provider
+      value={{ theme, toggleTheme, mounted }}
+    >
       {children}
     </ThemeContext.Provider>
   );
