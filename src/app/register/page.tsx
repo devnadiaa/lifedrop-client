@@ -251,9 +251,23 @@ export default function RegisterPage() {
       }
 
       if (data) {
-        toast.success("Account created successfully! Welcome to LifeDrop.");
-        router.push("/login");
-        router.refresh();
+        const { error: signOutError } = await authClient.signOut();
+
+        if (signOutError) {
+          toast.error(
+            "Account created, but automatic logout failed. Please try logging out."
+          );
+          return;
+        }
+
+        setPassword("");
+        setConfirmPassword("");
+
+        toast.success(
+          "Account created successfully! Please login to continue."
+        );
+
+        window.location.replace("/login");
       }
     } catch (error) {
       toast.error(
