@@ -267,7 +267,9 @@ export default function RegisterPage() {
           "Account created successfully! Please login to continue."
         );
 
-        window.location.replace("/login");
+        setTimeout(() => {
+          window.location.replace("/login");
+        }, 1000);
       }
     } catch (error) {
       toast.error(
