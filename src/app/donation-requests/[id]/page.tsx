@@ -274,7 +274,13 @@ function DonationRequestDetailsContent() {
             isDark ? "bg-[#202124]" : "bg-white"
           }`}
         >
-          <div className="relative overflow-hidden bg-gradient-to-r from-[#A50D25] via-[#C8102E] to-[#E63946] px-6 py-9 text-white sm:px-10">
+          <div
+            className={`relative overflow-hidden px-6 py-9 text-white sm:px-10 ${
+              isDark
+                ? "bg-gradient-to-r from-[#29191D] via-[#1D1D1D] to-[#35151D]"
+                : "bg-gradient-to-r from-[#A50D25] via-[#C8102E] to-[#E63946]"
+            }`}
+          >
             <div className="pointer-events-none absolute -right-16 -top-24 h-80 w-80 rounded-full border border-white/10" />
             <div className="pointer-events-none absolute -right-8 -top-16 h-64 w-64 rounded-full border border-white/10" />
             <div className="pointer-events-none absolute bottom-[-110px] right-[35%] h-64 w-64 rounded-full bg-white/5 blur-2xl" />
