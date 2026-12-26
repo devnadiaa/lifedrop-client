@@ -26,6 +26,11 @@ const navigation = [
     icon: "♥",
   },
   {
+    label: "Funding History",
+    href: "/dashboard/funding-history",
+    icon: "$",
+  },
+  {
     label: "Contact Messages",
     href: "/dashboard/contact-messages",
     icon: "✉",
