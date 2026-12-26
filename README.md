@@ -1,55 +1,53 @@
-# 🩸 LifeDrop — Give Blood, Save Lives
+# 🩸 LifeDrop — Backend API
 
 <p align="center">
-  <img src="public/lifedrop-logo.png" alt="LifeDrop Logo" width="220" />
-</p>
-
-<h3 align="center">
-  A Modern Blood Donation Platform Connecting Donors with People in Need.
-</h3>
-
-<p align="center">
-  Making blood donation easier, faster, and more accessible through technology.
+  <strong>Powering LifeDrop with Secure APIs, Authentication, and Database Management.</strong>
 </p>
 
 <p align="center">
-  <a href="https://lifedrop-client-teal.vercel.app/">🌐 Live Website</a> •
+  A RESTful backend service built to support a modern blood donation platform.
+</p>
+
+<p align="center">
+  <a href="https://lifedrop-client-teal.vercel.app/">🌐 Live Application</a> •
+  <a href="https://lifedrop-server-sepia.vercel.app/">Backend API</a> •
   <a href="https://github.com/devnadiaa/lifedrop-client">Frontend Repository</a> •
   <a href="https://github.com/devnadiaa/lifedrop-server">Backend Repository</a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Next.js-16.5.2-black?style=for-the-badge&logo=next.js" alt="Next.js" />
-  <img src="https://img.shields.io/badge/React-19.3.1-61DAFB?style=for-the-badge&logo=react" alt="React" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-4.3.3-38B2AC?style=for-the-badge&logo=tailwind-css" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Node.js-Runtime-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/Express.js-5.3.0-black?style=for-the-badge&logo=express" alt="Express.js" />
+  <img src="https://img.shields.io/badge/MongoDB-Database-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB" />
   <img src="https://img.shields.io/badge/Better_Auth-Authentication-orange?style=for-the-badge" alt="Better Auth" />
   <img src="https://img.shields.io/badge/Deployment-Vercel-black?style=for-the-badge&logo=vercel" alt="Vercel" />
 </p>
 
 ---
 
-## 📌 About LifeDrop
+## 📌 About LifeDrop Server
 
-**LifeDrop** is a modern blood donation application designed to connect blood donors with people who urgently need blood.
+**LifeDrop Server** is the backend API of the LifeDrop Blood Donation Application.
 
-The platform provides a centralized environment where users can search for potential donors, create blood donation requests, manage donation activities, contribute funds, and get helpful information through an AI-powered chatbot.
+It provides the server-side functionality required to manage users, authentication, blood donation requests, donor information, funding, volunteer applications, contact messages, and AI-powered chatbot interactions.
 
-LifeDrop also introduces dedicated dashboards for Admins, Donors, and Volunteers to make blood donation management more organized, transparent, and efficient.
+Built with Node.js, Express.js, and MongoDB, the backend provides structured REST API endpoints and protected resources for the frontend application.
 
 ### 🎯 Project Purpose
 
-The primary goal of LifeDrop is to build a community-driven platform that simplifies the blood donation process and helps save lives.
+The main purpose of the backend is to:
 
-- Connect blood donors with people who need blood.
-- Make blood donor searching easier and faster.
-- Simplify blood donation request management.
-- Organize donation activities through role-based dashboards.
-- Encourage community participation and voluntary blood donation.
-- Use technology to make blood donation information more accessible.
+- Provide reliable REST API services for the LifeDrop application.
+- Manage user authentication and authorization.
+- Store and manage blood donation-related information.
+- Protect private resources through JWT verification.
+- Handle funding and payment-related operations.
+- Support AI-powered blood donation assistance.
+- Maintain organized data management across different user roles.
 
 ---
 
-## 🌐 Live Application
+## 🌐 Live Application & Repositories
 
 | Resource | Link |
 |---|---|
@@ -62,187 +60,142 @@ The primary goal of LifeDrop is to build a community-driven platform that simpli
 
 ## ✨ Key Features
 
-### 🏠 1. Modern Public Website
+### 🔐 1. Authentication & Authorization
 
-- Attractive and responsive homepage.
-- Hero section with clear call-to-action buttons.
-- Featured blood donation requests.
-- How It Works section.
-- Contact form for user communication.
-- Responsive navigation and footer.
-- Light and dark theme support.
-
-### 🩸 2. Blood Donation Request Management
-
-- Browse publicly available pending donation requests.
-- View detailed donation request information.
-- Create new blood donation requests.
-- Manage personal donation requests.
-- Edit and delete donation requests.
-- Update and track donation request statuses.
-- View personal donation history.
-- Filter and paginate donation request records.
-
-### 🔍 3. Search Blood Donors
-
-- Search donors by blood group.
-- Filter donors by district.
-- Filter donors by upazila.
-- Find potential blood donors based on location.
-
-### 👤 4. Authentication & User Management
-
-- Secure user registration and login.
-- Better Auth authentication integration.
+- User authentication using Better Auth.
+- MongoDB authentication adapter.
 - JWT-based API authentication.
+- Protected API routes.
+- Role-based access control.
+- Support for Admin, Donor, and Volunteer roles.
 - Default donor role for newly registered users.
-- Role-based dashboard access.
-- Profile information management.
-- Email address cannot be edited from the profile.
 
-### 📊 5. Role-Based Dashboards
+### 👤 2. User & Profile Management
 
-LifeDrop provides separate dashboards based on user roles.
-
-#### 🩸 Donor Dashboard
-
-- View personal donation statistics.
-- Create blood donation requests.
-- Manage personal donation requests.
-- Track donation request statuses.
-- View donation history.
+- Retrieve authenticated user profiles.
 - Update profile information.
+- Manage user roles.
+- Activate or block user accounts.
+- Protect private user information.
 
-#### 👑 Admin Dashboard
+### 🩸 3. Blood Donation Request Management
 
-- View overall application statistics.
-- Monitor registered users and donors.
-- Manage user roles and account statuses.
+- Create blood donation requests.
+- Retrieve public pending requests.
+- Retrieve donation request details.
+- Manage personal donation requests.
+- Retrieve all donation requests for authorized users.
+- Update donation request information.
+- Delete donation requests.
+- Manage donation request statuses.
+- Record donation activities and history.
+
+### 🔍 4. Donor Management
+
+- Search registered blood donors.
+- Filter donors using blood group and location.
+- Retrieve donor information through API endpoints.
+
+### 👑 5. Admin Management
+
+- Retrieve application statistics.
+- Manage registered users.
+- Update user roles and account statuses.
 - Manage all blood donation requests.
-- Review volunteer applications.
-- View contact messages.
-- Access dashboard charts and statistics.
+- Retrieve volunteer statistics.
+- Access dashboard chart data.
+- Review contact messages.
+- Manage volunteer applications.
 
-#### 🤝 Volunteer Dashboard
+### 🤝 6. Volunteer Application Management
 
-- View all blood donation requests.
-- Filter and monitor donation requests.
-- Update donation request statuses.
-- Access volunteer-specific dashboard features.
+- Submit volunteer applications.
+- Retrieve personal application information.
+- Retrieve submitted applications for authorized management.
+- Review and update application status.
 
-### 💳 6. Funding & Payment System
+### 💳 7. Funding & Payment Integration
 
-- Dedicated funding page.
-- Stripe Checkout integration.
-- Secure payment processing integration.
-- Funding history.
-- PDF payment receipt generation.
+- Create Stripe Checkout sessions.
+- Retrieve personal funding history.
+- Retrieve funding records for authorized users.
+- Process Stripe webhook events.
+- Generate PDF payment receipts.
 
-### 🤖 7. AI-Powered Chatbot
+### 🤖 8. AI-Powered Chatbot
 
-- Interactive blood donation assistant.
-- Donor eligibility information.
-- Blood donation preparation guidance.
-- Information about the donation process.
+- AI-powered blood donation assistance.
+- Blood donor eligibility information.
+- Donation preparation guidance.
+- Blood donation process information.
 - After-donation care guidance.
-- AI-generated responses using Google Gemini.
+- Google Gemini API integration.
 
-### 🎨 8. Enhanced User Experience
+### 📩 9. Contact Message Management
 
-- Fully responsive design.
-- Modern and clean interface.
-- Light and dark theme support.
-- Consistent branding across pages.
-- Role-specific dashboard sidebars.
-- Toast notifications for user feedback.
-- Reusable UI components.
-- Smooth and intuitive navigation.
-
----
-
-## 🔑 Demo Login Credentials
-
-The following demo accounts are available for exploring different user roles.
-
-| Role | Email | Password |
-|---|---|---|
-| Volunteer | `lifedrop@volunteer.com` | `LifeDrop123!` |
-| Donor | `lifedrop@doner.com` | `LifeDrop123!` |
-| Admin | `lifedrop@admin.com` | Provided separately |
-
-**Important:** Demo credentials are intended for project evaluation. Administrator credentials should be shared privately rather than published in a public repository.
+- Receive contact form submissions.
+- Store messages in MongoDB.
+- Retrieve submitted messages through admin endpoints.
 
 ---
 
 ## 🛠️ Technology Stack
 
-### Frontend Technologies
-
-| Technology | Purpose |
-|---|---|
-| Next.js 16 | React framework and application routing |
-| React 19 | User interface development |
-| TypeScript | Type-safe development |
-| Tailwind CSS 4 | Styling and responsive design |
-| Better Auth | Authentication |
-| React Toastify | Toast notifications |
-
-### Backend Technologies
-
 | Technology | Purpose |
 |---|---|
 | Node.js | JavaScript runtime |
-| Express.js | REST API development |
+| Express.js 5 | Backend framework |
 | MongoDB | Database |
-| Better Auth | Authentication integration |
-| JWT | API authentication |
+| Better Auth | Authentication |
+| Better Auth Mongo Adapter | MongoDB authentication storage |
+| JOSE | JWT verification |
 | Stripe | Payment integration |
-| Google Gemini AI | AI chatbot integration |
+| Google Gemini AI | AI chatbot |
 | PDFKit | PDF receipt generation |
+| CORS | Cross-origin resource sharing |
+| Dotenv | Environment configuration |
 
 ---
 
 ## 📦 NPM Packages
 
-### Frontend Dependencies
+### Dependencies
 
 | Package | Purpose |
 |---|---|
-| `next` | Next.js framework |
-| `react` | UI library |
-| `react-dom` | React DOM rendering |
+| `express` | REST API development |
+| `mongodb` | MongoDB database operations |
 | `better-auth` | Authentication |
-| `react-toastify` | Toast notifications |
+| `@better-auth/mongo-adapter` | Better Auth MongoDB adapter |
+| `jose` | JWT verification |
+| `cors` | Cross-origin resource sharing |
+| `dotenv` | Environment variable management |
+| `stripe` | Payment integration |
+| `@google/genai` | Google Gemini AI integration |
+| `pdfkit` | PDF generation |
 
-### Frontend Development Dependencies
+### Development Dependencies
 
 | Package | Purpose |
 |---|---|
-| `tailwindcss` | Utility-first CSS framework |
-| `@tailwindcss/turbopack` | Tailwind CSS integration |
-| `typescript` | TypeScript support |
-| `eslint` | Code linting |
-| `eslint-config-next` | Next.js ESLint configuration |
-| `@types/node` | Node.js type definitions |
-| `@types/react` | React type definitions |
-| `@types/react-dom` | React DOM type definitions |
+| `nodemon` | Automatic server restart during development |
 
 ---
 
 ## 🚀 Getting Started
 
-Follow these steps to run the LifeDrop frontend application locally.
+Follow these steps to run the LifeDrop backend locally.
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/devnadiaa/lifedrop-client.git
+git clone https://github.com/devnadiaa/lifedrop-server.git
 ```
 
 ### 2. Navigate to the Project Directory
 
 ```bash
-cd lifedrop-client
+cd lifedrop-server
 ```
 
 ### 3. Install Dependencies
@@ -253,18 +206,36 @@ npm install
 
 ### 4. Configure Environment Variables
 
-Create a `.env.local` file in the root directory of the project.
+Create a `.env` file in the root directory of the server project.
 
 Add the following environment variables:
 
 ```env
-NEXT_PUBLIC_BACKEND_URL=your_backend_api_url
-NEXT_PUBLIC_IMGBB_API_KEY=your_imgbb_api_key
+PORT=5000
+
+MONGODB_URI=your_mongodb_connection_string
+DB_NAME=your_database_name
+
+BETTER_AUTH_SECRET=your_better_auth_secret
+BETTER_AUTH_URL=your_backend_url
+
+CLIENT_URL=your_frontend_url
+
+STRIPE_SECRET_KEY=your_stripe_secret_key
+STRIPE_WEBHOOK_SECRET=your_stripe_webhook_secret
+
+GEMINI_API_KEY=your_gemini_api_key
 ```
 
-Replace the placeholder values with your actual configuration.
+Replace the placeholder values with your actual credentials.
 
-**Security Note:** Never commit private API keys, credentials, or secret environment variables to a public GitHub repository.
+**Security Note:**
+
+- Never commit your `.env` file to GitHub.
+- Keep MongoDB credentials private.
+- Never expose Stripe secret keys.
+- Keep Better Auth secrets secure.
+- Protect your Google Gemini API key.
 
 ### 5. Start the Development Server
 
@@ -272,119 +243,186 @@ Replace the placeholder values with your actual configuration.
 npm run dev
 ```
 
-Open your browser and visit:
+The backend server will start using the configured port.
+
+For the default local configuration, visit:
 
 ```text
-http://localhost:3000
+http://localhost:5000
 ```
 
-### 6. Build for Production
+### 6. Start the Production Server
 
 ```bash
-npm run build
+npm start
 ```
 
-To start the production server locally:
+---
 
-```bash
-npm run start
-```
+## 🔗 API Endpoints
+
+The backend provides REST API endpoints organized into dedicated route modules.
+
+### Authentication
+
+| Method | Endpoint | Description |
+|---|---|---|
+| Better Auth | `/api/auth/*` | Authentication operations |
+
+### Profile Management
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/private/profile` | Retrieve user profile |
+| PATCH | `/api/private/profile` | Update user profile |
+
+### Donation Requests
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/donation-requests/public` | Retrieve public requests |
+| GET | `/api/donation-requests` | Retrieve donation requests |
+| GET | `/api/donation-requests/:id` | Retrieve request details |
+| POST | `/api/donation-requests` | Create donation request |
+| POST | `/api/donation-requests/:id/donate` | Submit donation information |
+| GET | `/api/donation-requests/history` | Retrieve donation history |
+| GET | `/api/donation-requests/manage/all` | Retrieve all requests |
+| PATCH | `/api/donation-requests/manage/:id/status` | Update managed request status |
+| DELETE | `/api/donation-requests/manage/:id` | Delete managed request |
+
+### Donor Search
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/donors/search` | Search blood donors |
+
+### Admin Management
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/admin/stats` | Retrieve dashboard statistics |
+| GET | `/api/admin/users` | Retrieve users |
+| PATCH | `/api/admin/users/:id/role` | Update user role |
+| PATCH | `/api/admin/users/:id/status` | Update account status |
+| GET | `/api/admin/charts` | Retrieve chart information |
+| GET | `/api/admin/contact-messages` | Retrieve contact messages |
+
+### Funding & Payments
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/funding/checkout` | Create checkout session |
+| GET | `/api/funding/history` | Retrieve funding history |
+| GET | `/api/funding/all-history` | Retrieve all funding records |
+| GET | `/api/funding/:paymentId/receipt` | Generate payment receipt |
+| POST | `/api/stripe/webhook` | Receive Stripe webhook events |
+
+### AI Chatbot
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/ai/chat` | Send chatbot message |
+
+### Contact Management
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/contact` | Submit contact message |
+
+### Volunteer Applications
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/volunteer-applications` | Submit volunteer application |
+| GET | `/api/volunteer-applications/my-application` | Retrieve personal application |
+| GET | `/api/volunteer-applications` | Retrieve applications |
+| PATCH | `/api/volunteer-applications/:id` | Update application |
+
+**Note:** Access to protected endpoints depends on authentication and authorization requirements.
+
+---
+
+## 🗄️ Database Collections
+
+LifeDrop uses MongoDB to store and manage application data.
+
+| Collection | Purpose |
+|---|---|
+| `user` | User accounts and profile information |
+| `donationRequests` | Blood donation requests |
+| `donationHistory` | Donation activity records |
+| `volunteerApplications` | Volunteer applications |
+| `payments` | Funding and payment records |
+| `contactMessages` | Contact form submissions |
 
 ---
 
 ## 📁 Project Structure
 
 ```text
-lifedrop-client/
-│
-├── public/
-│   ├── lifedrop-logo.png
-│   ├── lifedrop-logo2.png
-│   ├── lifedrop-hero.png
-│   ├── lifedrop-donation-illustration.png
-│   └── funding.png
+lifedrop-server/
 │
 ├── src/
 │   │
-│   ├── app/
-│   │   ├── dashboard/
-│   │   │   ├── all-blood-donation-request/
-│   │   │   ├── all-users/
-│   │   │   ├── become-volunteer/
-│   │   │   ├── contact-messages/
-│   │   │   ├── create-donation-request/
-│   │   │   ├── edit-donation-request/
-│   │   │   ├── funding-history/
-│   │   │   ├── my-donation-history/
-│   │   │   ├── my-donation-requests/
-│   │   │   ├── profile/
-│   │   │   ├── volunteer-applications/
-│   │   │   ├── DashboardClient.tsx
-│   │   │   ├── layout.tsx
-│   │   │   └── page.tsx
-│   │   │
-│   │   ├── donation-requests/
-│   │   ├── funding/
-│   │   ├── login/
-│   │   ├── register/
-│   │   ├── search-donors/
-│   │   ├── globals.css
-│   │   ├── layout.tsx
-│   │   └── page.tsx
+│   ├── config/
+│   │   ├── auth.js
+│   │   ├── db.js
+│   │   └── stripe.js
 │   │
-│   ├── components/
-│   │   ├── chatbot/
-│   │   ├── dashboard/
-│   │   │   ├── admin/
-│   │   │   ├── donor/
-│   │   │   └── volunteer/
-│   │   ├── donations/
-│   │   ├── home/
-│   │   ├── layout/
-│   │   └── providers/
+│   ├── knowledge/
+│   │   └── lifedropKnowledge.js
 │   │
-│   └── lib/
-│       ├── api.ts
-│       └── auth-client.ts
+│   ├── middleware/
+│   │   └── verifyToken.js
+│   │
+│   ├── routes/
+│   │   ├── adminRoutes.js
+│   │   ├── aiChatbotRoutes.js
+│   │   ├── contactRoutes.js
+│   │   ├── donationRoutes.js
+│   │   ├── donorRoutes.js
+│   │   ├── fundingRoutes.js
+│   │   ├── privateRoutes.js
+│   │   ├── stripeWebhookRoutes.js
+│   │   └── volunteerApplicationRoutes.js
+│   │
+│   └── index.js
 │
-├── .env.local
+├── .env
 ├── .gitignore
 ├── package.json
-├── tsconfig.json
+├── package-lock.json
 └── README.md
 ```
 
 ---
 
-## 🔐 Security & Authentication
+## 🔐 Security & API Protection
 
-LifeDrop uses authentication and role-based authorization to protect application resources.
+LifeDrop uses authentication and authorization mechanisms to protect backend resources.
 
-- Better Auth for user authentication.
-- JWT verification for protected API requests.
+- Better Auth for authentication.
+- JWT verification using JOSE.
+- Protected API endpoints.
 - Role-based access control.
-- Protected dashboard routes.
 - Environment variables for sensitive configuration.
-- Separate permissions for Admin, Donor, and Volunteer roles.
+- CORS configuration for frontend-backend communication.
+- Stripe webhook signature verification.
 
 ---
 
-## 🎨 Design Philosophy
+## 🔄 Frontend & Backend Integration
 
-LifeDrop focuses on creating a clean, modern, accessible, and user-friendly experience.
+The LifeDrop frontend communicates with the backend through REST API requests.
 
-### Brand Color Palette
+**Frontend:** Next.js, React, TypeScript  
+**Backend:** Node.js, Express.js  
+**Database:** MongoDB
 
-| Color | Hex Code |
-|---|---|
-| Primary Red | `#C8102E` |
-| Deep Red | `#A50D25` |
-| Accent Red | `#E63946` |
-| Light Background | `#FFF1F3` |
-| Dark Background | `#181818` |
-| Dark Surface | `#252525` |
+The backend provides the API services required by the frontend for authentication, user management, donation requests, funding, volunteer applications, and other application features.
 
-The application maintains a consistent layout across light and dark themes while adapting colors to provide a comfortable viewing experience.
+**Frontend Repository:**  
+https://github.com/devnadiaa/lifedrop-client
 
 ---
 
@@ -404,16 +442,14 @@ The application maintains a consistent layout across light and dark themes while
 
 ## ❤️ Our Mission
 
-Every drop of blood can make a difference.
+LifeDrop is built with the belief that technology can help make blood donation more accessible and organized.
 
-LifeDrop aims to bring donors and recipients closer through technology, community support, and compassion.
-
-Together, we can make blood donation easier, encourage more people to donate, and help save lives.
+By connecting donors and recipients through a reliable platform, LifeDrop aims to encourage voluntary blood donation and support people in need.
 
 <h3 align="center">
   🩸 Give Blood. Save Lives. Be Someone's Hero.
 </h3>
 
 <p align="center">
-  Made with ❤️ for a life-saving mission.
+  Made with ❤️ by Nadia Akter
 </p>
