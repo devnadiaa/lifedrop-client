@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import { apiRequest } from "@/lib/api";
 import { toast } from "react-toastify";
@@ -34,6 +35,18 @@ const DISTRICTS_URL =
 const UPAZILAS_URL =
   "https://raw.githubusercontent.com/nuhil/bangladesh-geocode/master/upazilas/upazilas.json";
 
+const emptyForm = {
+  recipientName: "",
+  recipientBloodGroup: "",
+  recipientDistrict: "",
+  recipientUpazila: "",
+  hospitalName: "",
+  fullAddress: "",
+  donationDate: "",
+  donationTime: "",
+  requestMessage: "",
+};
+
 function getLocationData(payload: unknown): LocationItem[] {
   if (!Array.isArray(payload)) return [];
 
@@ -49,20 +62,12 @@ function getLocationData(payload: unknown): LocationItem[] {
 
 export default function CreateDonationRequestPage() {
   const router = useRouter();
+  const pathname = usePathname();
+
   const { data: session, isPending } = authClient.useSession();
   const user = session?.user as UserWithProfile | undefined;
 
-  const [form, setForm] = useState({
-    recipientName: "",
-    recipientBloodGroup: "",
-    recipientDistrict: "",
-    recipientUpazila: "",
-    hospitalName: "",
-    fullAddress: "",
-    donationDate: "",
-    donationTime: "",
-    requestMessage: "",
-  });
+  const [form, setForm] = useState(emptyForm);
 
   const [districts, setDistricts] = useState<LocationItem[]>([]);
   const [allUpazilas, setAllUpazilas] = useState<LocationItem[]>([]);
@@ -71,6 +76,12 @@ export default function CreateDonationRequestPage() {
   const [locationsLoading, setLocationsLoading] = useState(true);
 
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    setForm({ ...emptyForm });
+    setSelectedDistrictId("");
+    setSelectedUpazilaId("");
+  }, [pathname]);
 
   useEffect(() => {
     const loadLocations = async () => {
@@ -189,6 +200,10 @@ export default function CreateDonationRequestPage() {
         }
       );
 
+      setForm({ ...emptyForm });
+      setSelectedDistrictId("");
+      setSelectedUpazilaId("");
+
       toast.success(
         result.message || "Donation request created successfully."
       );
@@ -260,6 +275,7 @@ export default function CreateDonationRequestPage() {
 
       <form
         onSubmit={handleSubmit}
+        autoComplete="off"
         className="space-y-7 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-[#202124] sm:p-8"
       >
         <section>
@@ -271,6 +287,7 @@ export default function CreateDonationRequestPage() {
               <input
                 value={user?.name || ""}
                 readOnly
+                autoComplete="off"
                 className={`${inputClass} bg-gray-50 dark:bg-[#292A2D]`}
               />
             </div>
@@ -280,6 +297,7 @@ export default function CreateDonationRequestPage() {
               <input
                 value={user?.email || ""}
                 readOnly
+                autoComplete="off"
                 className={`${inputClass} bg-gray-50 dark:bg-[#292A2D]`}
               />
             </div>
@@ -299,6 +317,7 @@ export default function CreateDonationRequestPage() {
                 name="recipientName"
                 value={form.recipientName}
                 onChange={updateField}
+                autoComplete="off"
                 required
                 maxLength={100}
                 placeholder="Enter recipient name"
@@ -388,6 +407,7 @@ export default function CreateDonationRequestPage() {
                 name="hospitalName"
                 value={form.hospitalName}
                 onChange={updateField}
+                autoComplete="off"
                 required
                 placeholder="Enter hospital name"
                 className={inputClass}
@@ -403,6 +423,7 @@ export default function CreateDonationRequestPage() {
                 name="fullAddress"
                 value={form.fullAddress}
                 onChange={updateField}
+                autoComplete="off"
                 required
                 rows={3}
                 placeholder="Enter complete address"
@@ -458,6 +479,7 @@ export default function CreateDonationRequestPage() {
             name="requestMessage"
             value={form.requestMessage}
             onChange={updateField}
+            autoComplete="off"
             rows={4}
             maxLength={500}
             placeholder="Add any additional information..."
