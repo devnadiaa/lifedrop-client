@@ -26,17 +26,36 @@ type DonationStatus = {
   count: number;
 };
 
+type DailyRequest = {
+  date: string;
+  total: number;
+};
+
+type WeeklyRequest = {
+  week: string;
+  total: number;
+};
+
 type MonthlyRequest = {
   month: string;
   total: number;
 };
 
+type ChartPeriod = "daily" | "weekly" | "monthly";
+
 type ChartsResponse = {
   success: boolean;
   charts: {
     donationStatus: DonationStatus[];
+    dailyRequests: DailyRequest[];
+    weeklyRequests: WeeklyRequest[];
     monthlyRequests: MonthlyRequest[];
   };
+};
+
+type ChartItem = {
+  label: string;
+  total: number;
 };
 
 const statusColors: Record<string, string> = {
@@ -59,7 +78,10 @@ export default function AdminDashboardHome() {
 
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [donationStatus, setDonationStatus] = useState<DonationStatus[]>([]);
+  const [dailyRequests, setDailyRequests] = useState<DailyRequest[]>([]);
+  const [weeklyRequests, setWeeklyRequests] = useState<WeeklyRequest[]>([]);
   const [monthlyRequests, setMonthlyRequests] = useState<MonthlyRequest[]>([]);
+  const [chartPeriod, setChartPeriod] = useState<ChartPeriod>("monthly");
   const [loading, setLoading] = useState(true);
   const [chartsLoading, setChartsLoading] = useState(true);
 
@@ -86,6 +108,8 @@ export default function AdminDashboardHome() {
 
         setStats(statsResult.stats);
         setDonationStatus(chartsResult.charts.donationStatus);
+        setDailyRequests(chartsResult.charts.dailyRequests);
+        setWeeklyRequests(chartsResult.charts.weeklyRequests);
         setMonthlyRequests(chartsResult.charts.monthlyRequests);
       } catch {
         toast.error("Could not load dashboard information.");
@@ -131,19 +155,65 @@ export default function AdminDashboardHome() {
     0
   );
 
-  const maxMonthlyRequests = Math.max(
-    ...monthlyRequests.map((item) => item.total),
+  const chartData: ChartItem[] =
+    chartPeriod === "daily"
+      ? dailyRequests.map((item) => ({
+          label: formatDate(item.date),
+          total: item.total,
+        }))
+      : chartPeriod === "weekly"
+        ? weeklyRequests.map((item) => ({
+            label: formatDate(item.week),
+            total: item.total,
+          }))
+        : monthlyRequests.map((item) => ({
+            label: formatMonth(item.month),
+            total: item.total,
+          }));
+
+  const maxRequests = Math.max(
+    ...chartData.map((item) => item.total),
     1
   );
 
-  const formatMonth = (month: string) => {
+  const chartInformation = {
+    daily: {
+      title: "Daily Donation Requests",
+      description: "Donation requests created during the last seven days.",
+    },
+    weekly: {
+      title: "Weekly Donation Requests",
+      description: "Donation requests created during the last eight weeks.",
+    },
+    monthly: {
+      title: "Monthly Donation Requests",
+      description: "Donation requests created during the last six months.",
+    },
+  };
+
+  function formatDate(dateString: string) {
+    const [year, month, day] = dateString.split("-").map(Number);
+
+    return new Date(
+      Date.UTC(year, month - 1, day)
+    ).toLocaleDateString("en-US", {
+      month: "short",
+      day: "2-digit",
+      timeZone: "UTC",
+    });
+  }
+
+  function formatMonth(month: string) {
     const [year, monthNumber] = month.split("-").map(Number);
 
-    return new Date(year, monthNumber - 1).toLocaleDateString("en-US", {
+    return new Date(
+      Date.UTC(year, monthNumber - 1, 1)
+    ).toLocaleDateString("en-US", {
       month: "short",
       year: "2-digit",
+      timeZone: "UTC",
     });
-  };
+  }
 
   const donutBackground = (() => {
     if (totalStatusRequests === 0) {
@@ -172,6 +242,13 @@ export default function AdminDashboardHome() {
     "font-extrabold tracking-tight text-gray-900 dark:text-white";
 
   const descriptionClass = "text-gray-500 dark:text-gray-400";
+
+  const periodButtonClass = (period: ChartPeriod) =>
+    `rounded-lg px-4 py-2 text-xs font-bold transition-all sm:text-sm ${
+      chartPeriod === period
+        ? "bg-[#C8102E] text-white shadow-sm"
+        : "text-gray-600 hover:bg-red-50 hover:text-[#C8102E] dark:text-gray-300 dark:hover:bg-red-500/10 dark:hover:text-red-400"
+    }`;
 
   return (
     <div className="mx-auto max-w-7xl space-y-8 text-gray-900 dark:text-gray-100">
@@ -345,24 +422,57 @@ export default function AdminDashboardHome() {
           </div>
 
           <div className={`${surfaceClass} p-6`}>
-            <h3 className="text-lg font-extrabold text-gray-900 dark:text-white">
-              Monthly Donation Requests
-            </h3>
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+              <div>
+                <h3 className="text-lg font-extrabold text-gray-900 dark:text-white">
+                  {chartInformation[chartPeriod].title}
+                </h3>
 
-            <p className={`mt-1 text-sm ${descriptionClass}`}>
-              Donation requests created during the last six months.
-            </p>
+                <p className={`mt-1 text-sm ${descriptionClass}`}>
+                  {chartInformation[chartPeriod].description}
+                </p>
+              </div>
+
+              <div className="inline-flex w-fit items-center gap-1 rounded-xl border border-gray-200 bg-gray-50 p-1 dark:border-white/10 dark:bg-white/[0.03]">
+                <button
+                  type="button"
+                  onClick={() => setChartPeriod("daily")}
+                  className={periodButtonClass("daily")}
+                  aria-pressed={chartPeriod === "daily"}
+                >
+                  Daily
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setChartPeriod("weekly")}
+                  className={periodButtonClass("weekly")}
+                  aria-pressed={chartPeriod === "weekly"}
+                >
+                  Weekly
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setChartPeriod("monthly")}
+                  className={periodButtonClass("monthly")}
+                  aria-pressed={chartPeriod === "monthly"}
+                >
+                  Monthly
+                </button>
+              </div>
+            </div>
 
             {chartsLoading ? (
-              <div className="flex h-72 items-center justify-center text-sm text-gray-400">
+              <div className="flex h-64 items-center justify-center text-sm text-gray-400">
                 Loading chart...
               </div>
             ) : (
-              <div className="mt-8 flex h-64 items-end justify-between gap-3 border-b border-gray-100 px-1 dark:border-white/10">
-                {monthlyRequests.map((item) => (
+              <div className="mt-8 flex h-64 items-end justify-between gap-2 border-b border-gray-100 px-1 dark:border-white/10 sm:gap-3">
+                {chartData.map((item, index) => (
                   <div
-                    key={item.month}
-                    className="flex h-full flex-1 flex-col items-center justify-end gap-3"
+                    key={`${chartPeriod}-${item.label}-${index}`}
+                    className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-3"
                   >
                     <span className="text-xs font-bold text-gray-700 dark:text-gray-300">
                       {item.total}
@@ -376,7 +486,7 @@ export default function AdminDashboardHome() {
                             item.total === 0
                               ? 0
                               : Math.max(
-                                  (item.total / maxMonthlyRequests) * 100,
+                                  (item.total / maxRequests) * 100,
                                   5
                                 )
                           }%`,
@@ -386,11 +496,17 @@ export default function AdminDashboardHome() {
                     </div>
 
                     <span className="whitespace-nowrap text-[10px] font-medium text-gray-500 dark:text-gray-400 sm:text-xs">
-                      {formatMonth(item.month)}
+                      {item.label}
                     </span>
                   </div>
                 ))}
               </div>
+            )}
+
+            {!chartsLoading && chartData.every((item) => item.total === 0) && (
+              <p className="mt-4 text-center text-xs text-gray-400">
+                No donation requests available for this period.
+              </p>
             )}
           </div>
         </div>
